@@ -9,42 +9,44 @@ Files are in the position they have in the closed robot, so they import already 
 
 | file | part | qty | material | made by | size, mm | closed mesh |
 |---|---|---|---|---|---|---|
-| `badge_FL.stl` | Petal ring inlay (as drawn: front left and rear right) | 2 | PETG, orange | 3D print flat, press fit | 36 x 34 x 34 | yes |
-| `badge_FR.stl` | Petal ring inlay (mirror: front right and rear left) | 2 | PETG, orange | 3D print flat, press fit | 36 x 34 x 34 | yes |
-| `eye_L.stl` | Eye lens | 2 | PETG, orange, over a 3 mm LED | 3D print | 7 x 7 x 7 | yes |
-| `head_L.stl` | Half head (left) | 1 | PETG | 3D print, flat face down | 54 x 41 x 32 | yes |
-| `head_R.stl` | Half head (right) | 1 | PETG | 3D print, flat face down | 54 x 41 x 32 | yes |
-| `head_cowl_L.stl` | Head-servo cowl (left) | 1 | PETG | 3D print | 36 x 26 x 21 | yes |
-| `head_cowl_R.stl` | Head-servo cowl (right) | 1 | PETG | 3D print | 36 x 26 x 21 | yes |
-| `head_mount_L.stl` | Head-servo shelf (left) | 1 | PETG | 3D print | 28 x 21 x 20 | yes |
-| `head_mount_R.stl` | Head-servo shelf (right) | 1 | PETG | 3D print | 28 x 21 x 20 | yes |
+| `badge_FL.stl` | Petal ring inlay (as drawn: front left and rear right) | 2 | PLA, orange | 3D print flat, press fit | 36 x 34 x 34 | yes |
+| `badge_FR.stl` | Petal ring inlay (mirror: front right and rear left) | 2 | PLA, orange | 3D print flat, press fit | 36 x 34 x 34 | yes |
+| `eye_L.stl` | Eye lens | 2 | PLA, orange, over a 3 mm LED | 3D print | 7 x 7 x 7 | yes |
+| `head_L.stl` | Half head (left) | 1 | PLA+ (or PETG) | 3D print, flat face down | 54 x 41 x 32 | yes |
+| `head_R.stl` | Half head (right) | 1 | PLA+ (or PETG) | 3D print, flat face down | 54 x 41 x 32 | yes |
+| `head_cowl_L.stl` | Head-servo cowl (left) | 1 | PLA+ (or PETG) | 3D print | 36 x 26 x 21 | yes |
+| `head_cowl_R.stl` | Head-servo cowl (right) | 1 | PLA+ (or PETG) | 3D print | 36 x 26 x 21 | yes |
+| `head_mount_L.stl` | Head-servo shelf (left) | 1 | PLA+ (or PETG) | 3D print | 28 x 21 x 20 | yes |
+| `head_mount_R.stl` | Head-servo shelf (right) | 1 | PLA+ (or PETG) | 3D print | 28 x 21 x 20 | yes |
 | `keel_L.stl` | Steel keel stack | 2 | mild steel, 3 x 3 mm plates each side | laser cut | 105 x 38 x 9 | yes |
-| `neck_L.stl` | Neck (left) | 1 | PETG | 3D print, flat side down | 64 x 29 x 13 | no: 95 bodies |
-| `neck_R.stl` | Neck (right) | 1 | PETG | 3D print, flat side down | 64 x 29 x 13 | no: 94 bodies |
-| `petal_FL.stl` | Petal shell (as drawn: front left and rear right) | 2 | PETG | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | no: open edges |
-| `petal_FR.stl` | Petal shell (mirror: front right and rear left) | 2 | PETG | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | no: 2 bodies |
+| `neck_L.stl` | Neck (left) | 1 | PLA+ (or PETG) | 3D print, flat side down | 64 x 29 x 13 | no: 95 bodies |
+| `neck_R.stl` | Neck (right) | 1 | PLA+ (or PETG) | 3D print, flat side down | 64 x 29 x 13 | no: 94 bodies |
+| `petal_FL.stl` | Petal shell (as drawn: front left and rear right) | 2 | PLA+ (or PETG) | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | no: open edges |
+| `petal_FR.stl` | Petal shell (mirror: front right and rear left) | 2 | PLA+ (or PETG) | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | no: 2 bodies |
 | `pinion_L.stl` | Drive pinion, 40 tooth | 2 | PETG or nylon | 3D print, 100% fill | 60 x 60 x 14 | yes |
-| `pod_L.stl` | Half shell (fender, belly, pylon) (left) | 1 | PETG | 3D print, fender face down | 242 x 242 x 81 | no: 92 bodies |
-| `pod_R.stl` | Half shell (fender, belly, pylon) (right) | 1 | PETG | 3D print, fender face down | 242 x 242 x 81 | no: 92 bodies |
-| `shield_FL.stl` | Shoulder shield (as drawn: front left and rear right) | 2 | PETG | 3D print | 64 x 33 x 30 | yes |
-| `shield_FR.stl` | Shoulder shield (mirror: front right and rear left) | 2 | PETG | 3D print | 64 x 33 x 30 | yes |
-| `spar_shin_FL.stl` | Shin panel (as drawn: front left and rear right) | 2 | PETG | 3D print flat | 63 x 28 x 9 | yes |
-| `spar_shin_FR.stl` | Shin panel (mirror: front right and rear left) | 2 | PETG | 3D print flat | 63 x 28 x 9 | yes |
-| `spar_FL.stl` | Leg spar (as drawn: front left and rear right) | 2 | PETG | 3D print on its side, 4 walls, 40% fill | 118 x 113 x 17 | yes |
-| `spar_FR.stl` | Leg spar (mirror: front right and rear left) | 2 | PETG | 3D print on its side, 4 walls, 40% fill | 118 x 113 x 17 | yes |
-| `spine.stl` | Spine plate | 1 | PETG | 3D print flat, 100% fill | 212 x 212 x 4 | yes |
-| `sternum_L.stl` | Sternum strip | 2 | PETG | 3D print flat | 40 x 15 x 3 | yes |
+| `pod_L.stl` | Half shell (fender, belly, pylon) (left) | 1 | PLA+ (or PETG) | 3D print, fender face down | 242 x 242 x 81 | no: 92 bodies |
+| `pod_R.stl` | Half shell (fender, belly, pylon) (right) | 1 | PLA+ (or PETG) | 3D print, fender face down | 242 x 242 x 81 | no: 92 bodies |
+| `shield_FL.stl` | Shoulder shield (as drawn: front left and rear right) | 2 | PLA+ (or PETG) | 3D print | 64 x 33 x 30 | yes |
+| `shield_FR.stl` | Shoulder shield (mirror: front right and rear left) | 2 | PLA+ (or PETG) | 3D print | 64 x 33 x 30 | yes |
+| `spar_shin_FL.stl` | Shin panel (as drawn: front left and rear right) | 2 | PLA+ (or PETG) | 3D print flat | 63 x 28 x 9 | yes |
+| `spar_shin_FR.stl` | Shin panel (mirror: front right and rear left) | 2 | PLA+ (or PETG) | 3D print flat | 63 x 28 x 9 | yes |
+| `spar_FL.stl` | Leg spar (as drawn: front left and rear right) | 2 | PLA+ (or PETG) | 3D print on its side, 4 walls, 40% fill | 118 x 113 x 17 | yes |
+| `spar_FR.stl` | Leg spar (mirror: front right and rear left) | 2 | PLA+ (or PETG) | 3D print on its side, 4 walls, 40% fill | 118 x 113 x 17 | yes |
+| `spine.stl` | Spine plate | 1 | PLA+ (or PETG) | 3D print flat, 100% fill | 212 x 212 x 4 | yes |
+| `sternum_L.stl` | Sternum strip | 2 | PLA+ (or PETG) | 3D print flat | 40 x 15 x 3 | yes |
 | `tail_weight_L.stl` | Tail weight | 2 | mild steel, 22 mm disc, 8 mm | saw or laser cut | 22 x 22 x 8 | yes |
-| `spar_thigh_FL.stl` | Thigh panel (as drawn: front left and rear right) | 2 | PETG | 3D print flat | 70 x 64 x 13 | no: 2 bodies |
-| `spar_thigh_FR.stl` | Thigh panel (mirror: front right and rear left) | 2 | PETG | 3D print flat | 70 x 64 x 13 | no: 2 bodies |
+| `spar_thigh_FL.stl` | Thigh panel (as drawn: front left and rear right) | 2 | PLA+ (or PETG) | 3D print flat | 70 x 64 x 13 | no: 2 bodies |
+| `spar_thigh_FR.stl` | Thigh panel (mirror: front right and rear left) | 2 | PLA+ (or PETG) | 3D print flat | 70 x 64 x 13 | no: 2 bodies |
 | `tire_L.stl` | Tyre ring with internal gear | 2 | PETG | 3D print as a ring | 252 x 252 x 26 | yes |
-| `tray.stl` | Battery tray | 1 | PETG | 3D print | 112 x 38 x 29 | yes |
+| `tray.stl` | Battery tray | 1 | PLA+ (or PETG) | 3D print | 112 x 38 x 29 | yes |
 | `tread_L.stl` | Tread band, angled grooves (left) | 1 | TPU 95A | 3D print as a ring, stretch over the tyre ring | 253 x 253 x 22 | yes |
 | `tread_R.stl` | Tread band, angled grooves (right) | 1 | TPU 95A | 3D print as a ring, stretch over the tyre ring | 253 x 253 x 22 | yes |
-| `visor_L.stl` | Visor (left) | 1 | PETG, black | 3D print, press fit | 25 x 19 x 8 | yes |
-| `visor_R.stl` | Visor (right) | 1 | PETG, black | 3D print, press fit | 25 x 19 x 8 | yes |
-| `yoke_FL.stl` | Yaw yoke (as drawn: front left and rear right) | 2 | PETG | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | no: 241 bodies |
-| `yoke_FR.stl` | Yaw yoke (mirror: front right and rear left) | 2 | PETG | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | no: 236 bodies |
+| `visor_L.stl` | Visor (left) | 1 | PLA, black | 3D print, press fit | 25 x 19 x 8 | yes |
+| `visor_R.stl` | Visor (right) | 1 | PLA, black | 3D print, press fit | 25 x 19 x 8 | yes |
+| `yoke_FL.stl` | Yaw yoke (as drawn: front left and rear right) | 2 | PLA+ (or PETG) | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | no: 241 bodies |
+| `yoke_FR.stl` | Yaw yoke (mirror: front right and rear left) | 2 | PLA+ (or PETG) | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | no: 236 bodies |
+
+**Material.** PLA+ (tough PLA) is fine for every printed part except the drive pinions. It is stiffer than PETG and prints cleaner, which suits the shells and armour. Its limits: it softens near 55 to 60 C, so do not leave the robot in a hot car, and it creeps under a tight screw, so use washers and do not over-tighten. Print the yokes and spars with 4 walls: they carry the leg loads. Print the pinions in PETG or nylon.
 
 Not exported: the stencilled marking (paint or vinyl, not a solid) and the ring gear teeth inside the tyre ring (154 teeth, module 1.5, not modelled yet).
 
@@ -70,10 +72,11 @@ Check price, seller and stock before ordering.
 | 2 | Orange 3 mm LED and resistor | [search](https://www.amazon.com/s?k=3mm+orange+LED+assortment+resistor) | The eyes. |
 | 1 | Metric screw and nut assortment, M2 to M5 | [search](https://www.amazon.com/s?k=M2+M2.5+M3+M4+M5+socket+head+screw+nut+assortment+kit) | See the fastener list below for exact sizes and counts. |
 | 1 | M2 self-tapping screw assortment | [search](https://www.amazon.com/s?k=M2+self+tapping+screw+assortment) | For the servo case bosses. |
-| 1 | PETG filament, olive green, 1 kg | [search](https://www.amazon.com/s?k=PETG+filament+olive+green+1kg) | Shells, half shells and armour. |
-| 1 | PETG filament, black or dark grey, 1 kg | [search](https://www.amazon.com/s?k=PETG+filament+black+1kg) | Tyre rings, yokes, spars, visor. |
+| 1 | PLA+ filament, olive green, 1 kg | [search](https://www.amazon.com/s?k=PLA%2B+filament+olive+green+1kg) | Shells, half shells, armour, head. PETG also works. |
+| 1 | PLA+ filament, black, 1 kg | [search](https://www.amazon.com/s?k=PLA%2B+filament+black+1kg) | Tyre rings, yokes, spars, visor, spine. |
+| 1 | PETG or nylon filament, black (small spool) | [search](https://www.amazon.com/s?k=PETG+filament+black) | The two drive pinions only: they sit on warm servos and carry the drive load. |
 | 1 | TPU 95A filament, grey | [search](https://www.amazon.com/s?k=TPU+95A+filament+grey) | Tread bands. |
-| 1 | PETG filament, orange (small spool) | [search](https://www.amazon.com/s?k=PETG+filament+orange) | Ring inlays and eyes. |
+| 1 | PLA filament, orange (small spool) | [search](https://www.amazon.com/s?k=PLA+filament+orange) | Ring inlays and eyes. |
 | 1 | Mild steel sheet, 3 mm, about 120 x 300 mm (or have it laser cut) | [search](https://www.amazon.com/s?k=mild+steel+sheet+3mm) | Six keel plates and two tail weights. |
 
 ## Fasteners

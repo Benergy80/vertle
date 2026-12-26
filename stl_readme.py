@@ -38,10 +38,11 @@ BUY = [
     (2, 'Orange 3 mm LED and resistor', '[search](%s)' % az('3mm orange LED assortment resistor'), 'The eyes.'),
     (1, 'Metric screw and nut assortment, M2 to M5', '[search](%s)' % az('M2 M2.5 M3 M4 M5 socket head screw nut assortment kit'), 'See the fastener list below for exact sizes and counts.'),
     (1, 'M2 self-tapping screw assortment', '[search](%s)' % az('M2 self tapping screw assortment'), 'For the servo case bosses.'),
-    (1, 'PETG filament, olive green, 1 kg', '[search](%s)' % az('PETG filament olive green 1kg'), 'Shells, half shells and armour.'),
-    (1, 'PETG filament, black or dark grey, 1 kg', '[search](%s)' % az('PETG filament black 1kg'), 'Tyre rings, yokes, spars, visor.'),
+    (1, 'Creality Hyper PLA, olive or army green, 1 kg', '[search](%s)' % az('Creality Hyper PLA filament green 1kg'), 'Shells, half shells, armour, head. PETG also works.'),
+    (1, 'Creality Hyper PLA, black, 1 kg', '[search](%s)' % az('Creality Hyper PLA filament black 1kg'), 'Tyre rings, yokes, spars, visor, spine.'),
+    (1, 'PETG or nylon filament, black (small spool)', '[search](%s)' % az('PETG filament black'), 'The two drive pinions only: they sit on warm servos and carry the drive load.'),
     (1, 'TPU 95A filament, grey', '[search](%s)' % az('TPU 95A filament grey'), 'Tread bands.'),
-    (1, 'PETG filament, orange (small spool)', '[search](%s)' % az('PETG filament orange'), 'Ring inlays and eyes.'),
+    (1, 'Creality Hyper PLA, orange', '[search](%s)' % az('Creality Hyper PLA filament orange'), 'Ring inlays and eyes.'),
     (1, 'Mild steel sheet, 3 mm, about 120 x 300 mm (or have it laser cut)', '[search](%s)' % az('mild steel sheet 3mm'), 'Six keel plates and two tail weights.'),
 ]
 out = ['# vertle. parts\n',
@@ -50,6 +51,7 @@ out = ['# vertle. parts\n',
        '## Printed and cut parts (%d files, millimetres)\n' % len(rows),
        'Files are in the position they have in the closed robot, so they import already aligned. Reorient for printing as the "made by" column says.\n',
        '| file | part | qty | material | made by | size, mm | closed mesh |', '|---|---|---|---|---|---|---|'] + rows
+out += ['', '**Material.** Hyper PLA (Creality's fast-printing PLA) is fine for every printed part except the drive pinions; PLA+ is a little tougher if a part cracks. PLA is stiffer than PETG and prints cleaner, which suits the shells and armour. Its limits: it softens near 55 to 60 C, so do not leave the robot in a hot car, and it creeps under a tight screw, so use washers and do not over-tighten. Print the yokes and spars with 4 walls: they carry the leg loads. Print the pinions in PETG or nylon.']
 out += ['', 'Not exported: the stencilled marking (paint or vinyl, not a solid) and the ring gear teeth inside the tyre ring (154 teeth, module 1.5, not modelled yet).', '']
 if bad:
     out += ['**Needs repair before slicing:** ' + ', '.join('`%s`' % b for b in bad) + '.', '']

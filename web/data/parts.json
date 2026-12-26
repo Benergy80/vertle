@@ -1823,7 +1823,7 @@
   "petal": {
    "label": "Petal shell",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print, 0.2 mm, shell side up on tree supports",
    "note": "Outer skin and foot. Two as drawn, two mirrored. Bolts to the spar flange with three M3 screws.",
    "qty": 4,
@@ -1847,7 +1847,7 @@
   "badge": {
    "label": "Petal ring inlay",
    "cls": "print",
-   "material": "PETG, orange",
+   "material": "PLA, orange",
    "process": "3D print flat, press fit",
    "note": "Second-colour ring so the roll reads from across the room.",
    "qty": 4,
@@ -1870,7 +1870,7 @@
   "spar": {
    "label": "Leg spar",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print on its side, 4 walls, 40% fill",
    "note": "Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.",
    "qty": 4,
@@ -1894,7 +1894,7 @@
   "yoke": {
    "label": "Yaw yoke",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print, 4 walls, 40% fill",
    "note": "Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.",
    "qty": 4,
@@ -1918,7 +1918,7 @@
   "pod": {
    "label": "Half shell (fender, belly, pylon)",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print, fender face down",
    "note": "The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored.",
    "qty": 2,
@@ -1983,7 +1983,7 @@
   "head": {
    "label": "Half head",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print, flat face down",
    "note": "Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.",
    "qty": 2,
@@ -2005,7 +2005,7 @@
   "neck": {
    "label": "Neck",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print, flat side down",
    "note": "A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.",
    "qty": 2,
@@ -2027,7 +2027,7 @@
   "visor": {
    "label": "Visor",
    "cls": "print",
-   "material": "PETG, black",
+   "material": "PLA, black",
    "process": "3D print, press fit",
    "note": "Black band across the face. Room behind it for a distance sensor.",
    "qty": 2,
@@ -2048,7 +2048,7 @@
   "eye": {
    "label": "Eye lens",
    "cls": "print",
-   "material": "PETG, orange, over a 3 mm LED",
+   "material": "PLA, orange, over a 3 mm LED",
    "process": "3D print",
    "note": "One per half.",
    "qty": 2,
@@ -2084,7 +2084,7 @@
   "headcowl": {
    "label": "Head-servo cowl",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print",
    "note": "Encloses the micro servo and its shelf. Its outer face follows the inside of the shell, so it fills the space and nothing bare shows.",
    "qty": 2,
@@ -2106,7 +2106,7 @@
   "sternum": {
    "label": "Sternum strip",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print flat",
    "note": "Rounded strip down the middle of each inner face, over the place where the two yaw servos meet.",
    "qty": 2,
@@ -2145,7 +2145,7 @@
   "headmount": {
    "label": "Head-servo shelf",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print",
    "note": "Screws to the fender.",
    "qty": 2,
@@ -2185,7 +2185,7 @@
   "thigh": {
    "label": "Thigh panel",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print flat",
    "note": "Body panel on the upper spar. Thickens it outward only, so the inner edge still clears the belly rim.",
    "qty": 4,
@@ -2209,7 +2209,7 @@
   "shin": {
    "label": "Shin panel",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print flat",
    "note": "Body panel on the lower spar, down to the ankle.",
    "qty": 4,
@@ -2233,7 +2233,7 @@
   "shield": {
    "label": "Shoulder shield",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print",
    "note": "Rides on the yoke and covers the yaw and lift servos from outside and from the front.",
    "qty": 4,
@@ -2257,7 +2257,7 @@
   "spine": {
    "label": "Spine plate",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print flat, 100% fill",
    "note": "The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts.",
    "qty": 1,
@@ -2277,7 +2277,7 @@
   "tray": {
    "label": "Battery tray",
    "cls": "print",
-   "material": "PETG",
+   "material": "Hyper PLA (or PLA+, PETG)",
    "process": "3D print",
    "note": "Holds the battery under the axle.",
    "qty": 1,

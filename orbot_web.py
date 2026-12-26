@@ -15,10 +15,10 @@ for d in ('models', 'data', 'stl', 'media', 'vendor'):
     os.makedirs(os.path.join(WEB, d), exist_ok=True)
 
 # ---------------------------------------------------------------- catalog: one entry per part design
-PETG = 'PETG'; TPU = 'PETG'
+PETG = 'Hyper PLA (or PLA+, PETG)'; TPU = 'PETG'   # PLA+ is the default print material; PETG where heat or impact matter
 CAT = {
     'petal':   dict(label='Petal shell', cls='print', material=PETG, process='3D print, 0.2 mm, shell side up on tree supports', note='Outer skin and foot. Two as drawn, two mirrored. Bolts to the spar flange with three M3 screws.'),
-    'badge':   dict(label='Petal ring inlay', cls='print', material='PETG, orange', process='3D print flat, press fit', note='Second-colour ring so the roll reads from across the room.'),
+    'badge':   dict(label='Petal ring inlay', cls='print', material='PLA, orange', process='3D print flat, press fit', note='Second-colour ring so the roll reads from across the room.'),
     'spar':    dict(label='Leg spar', cls='print', material=PETG, process='3D print on its side, 4 walls, 40% fill', note='Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.'),
     'yoke':    dict(label='Yaw yoke', cls='print', material=PETG, process='3D print, 4 walls, 40% fill', note='Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.'),
     'pod':     dict(label='Half shell (fender, belly, pylon)', cls='print', material=PETG, process='3D print, fender face down', note='The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored.'),
@@ -26,8 +26,8 @@ CAT = {
     'tread':   dict(label='Tread band, angled grooves', cls='print', material='TPU 95A', process='3D print as a ring, stretch over the tyre ring', note='45 degree slots through a 1 mm band, black ring showing through. Left and right are mirror images, so the pair reads as a chevron and shows which half is turning which way.'),
     'head':    dict(label='Half head', cls='print', material=PETG, process='3D print, flat face down', note='Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.'),
     'neck':    dict(label='Neck', cls='print', material=PETG, process='3D print, flat side down', note='A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.'),
-    'visor':   dict(label='Visor', cls='print', material='PETG, black', process='3D print, press fit', note='Black band across the face. Room behind it for a distance sensor.'),
-    'eye':     dict(label='Eye lens', cls='print', material='PETG, orange, over a 3 mm LED', process='3D print', note='One per half.'),
+    'visor':   dict(label='Visor', cls='print', material='PLA, black', process='3D print, press fit', note='Black band across the face. Room behind it for a distance sensor.'),
+    'eye':     dict(label='Eye lens', cls='print', material='PLA, orange, over a 3 mm LED', process='3D print', note='One per half.'),
     'headservo': dict(label='Micro servo, metal gear (head)', cls='buy', material='MG90S class, 22.8 x 12.4 x 28 mm, 5 V', process='buy', note='One per half. Fed from 12 V through a small 5 V regulator in each half.'),
     'headcowl': dict(label='Head-servo cowl', cls='print', material=PETG, process='3D print', note='Encloses the micro servo and its shelf. Its outer face follows the inside of the shell, so it fills the space and nothing bare shows.'),
     'sternum': dict(label='Sternum strip', cls='print', material=PETG, process='3D print flat', note='Rounded strip down the middle of each inner face, over the place where the two yaw servos meet.'),

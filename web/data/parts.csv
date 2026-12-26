@@ -1,26 +1,26 @@
 qty,part,how it is made,material or spec,size mm,mass each g,note
-4,Petal shell,"3D print, 0.2 mm, shell side up on tree supports",PETG,177.6 x 119.2 x 90,76.2,"Outer skin and foot. Two as drawn, two mirrored. Bolts to the spar flange with three M3 screws."
-4,Petal ring inlay,"3D print flat, press fit","PETG, orange",36.3 x 34.4 x 33.6,0.6,Second-colour ring so the roll reads from across the room.
-4,Leg spar,"3D print on its side, 4 walls, 40% fill",PETG,117.6 x 112.7 x 17,9.3,Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.
-4,Yaw yoke,"3D print, 4 walls, 40% fill",PETG,122.5 x 47.8 x 36.8,16.5,Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.
-2,"Half shell (fender, belly, pylon)","3D print, fender face down",PETG,241.9 x 241.9 x 81.1,167.5,"The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored."
+4,Petal shell,"3D print, 0.2 mm, shell side up on tree supports","Hyper PLA (or PLA+, PETG)",177.6 x 119.2 x 90,76.2,"Outer skin and foot. Two as drawn, two mirrored. Bolts to the spar flange with three M3 screws."
+4,Petal ring inlay,"3D print flat, press fit","PLA, orange",36.3 x 34.4 x 33.6,0.6,Second-colour ring so the roll reads from across the room.
+4,Leg spar,"3D print on its side, 4 walls, 40% fill","Hyper PLA (or PLA+, PETG)",117.6 x 112.7 x 17,9.3,Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.
+4,Yaw yoke,"3D print, 4 walls, 40% fill","Hyper PLA (or PLA+, PETG)",122.5 x 47.8 x 36.8,16.5,Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.
+2,"Half shell (fender, belly, pylon)","3D print, fender face down","Hyper PLA (or PLA+, PETG)",241.9 x 241.9 x 81.1,167.5,"The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored."
 2,Tyre ring with internal gear,3D print as a ring,PETG,252 x 252 x 26,131.5,"Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange."
 2,"Tread band, angled grooves","3D print as a ring, stretch over the tyre ring",TPU 95A,252.6 x 252.6 x 22,16.5,"45 degree slots through a 1 mm band, black ring showing through. Left and right are mirror images, so the pair reads as a chevron and shows which half is turning which way."
-2,Half head,"3D print, flat face down",PETG,54 x 41.3 x 31.8,29.9,Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.
-2,Neck,"3D print, flat side down",PETG,63.7 x 29.1 x 12.9,7.2,A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.
-2,Visor,"3D print, press fit","PETG, black",25.3 x 19.3 x 8.2,1.6,Black band across the face. Room behind it for a distance sensor.
-2,Eye lens,3D print,"PETG, orange, over a 3 mm LED",6.6 x 6.6 x 6.6,0.1,One per half.
+2,Half head,"3D print, flat face down","Hyper PLA (or PLA+, PETG)",54 x 41.3 x 31.8,29.9,Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.
+2,Neck,"3D print, flat side down","Hyper PLA (or PLA+, PETG)",63.7 x 29.1 x 12.9,7.2,A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.
+2,Visor,"3D print, press fit","PLA, black",25.3 x 19.3 x 8.2,1.6,Black band across the face. Room behind it for a distance sensor.
+2,Eye lens,3D print,"PLA, orange, over a 3 mm LED",6.6 x 6.6 x 6.6,0.1,One per half.
 2,"Micro servo, metal gear (head)",buy,"MG90S class, 22.8 x 12.4 x 28 mm, 5 V",30 x 23 x 12.5,14.0,One per half. Fed from 12 V through a small 5 V regulator in each half.
-2,Head-servo cowl,3D print,PETG,36.2 x 26.4 x 20.8,16.4,"Encloses the micro servo and its shelf. Its outer face follows the inside of the shell, so it fills the space and nothing bare shows."
-2,Sternum strip,3D print flat,PETG,40.5 x 15.2 x 3.3,1.5,"Rounded strip down the middle of each inner face, over the place where the two yaw servos meet."
+2,Head-servo cowl,3D print,"Hyper PLA (or PLA+, PETG)",36.2 x 26.4 x 20.8,16.4,"Encloses the micro servo and its shelf. Its outer face follows the inside of the shell, so it fills the space and nothing bare shows."
+2,Sternum strip,3D print flat,"Hyper PLA (or PLA+, PETG)",40.5 x 15.2 x 3.3,1.5,"Rounded strip down the middle of each inner face, over the place where the two yaw servos meet."
 2,Stencilled marking,stencil,"paint through a stencil, or cut vinyl",33 x 20.1 x 16.5,2.2,"VERTLE // SN: 0001 and a dot-matrix block, on the front left and rear right petals."
-2,Head-servo shelf,3D print,PETG,28 x 21.1 x 20,3.6,Screws to the fender.
+2,Head-servo shelf,3D print,"Hyper PLA (or PLA+, PETG)",28 x 21.1 x 20,3.6,Screws to the fender.
 2,Tail weight,saw or laser cut,"mild steel, 22 mm disc, 8 mm",22 x 22 x 8,23.6,Balances the head and its servo so each half stays even about the axle while rolling.
-4,Thigh panel,3D print flat,PETG,69.6 x 64 x 13,3.8,"Body panel on the upper spar. Thickens it outward only, so the inner edge still clears the belly rim."
-4,Shin panel,3D print flat,PETG,62.6 x 27.6 x 9.1,5.9,"Body panel on the lower spar, down to the ankle."
-4,Shoulder shield,3D print,PETG,63.9 x 33.1 x 29.8,6.1,Rides on the yoke and covers the yaw and lift servos from outside and from the front.
-1,Spine plate,"3D print flat, 100% fill",PETG,212 x 212 x 4,85.7,"The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts."
-1,Battery tray,3D print,PETG,112 x 38 x 29.2,13.5,Holds the battery under the axle.
+4,Thigh panel,3D print flat,"Hyper PLA (or PLA+, PETG)",69.6 x 64 x 13,3.8,"Body panel on the upper spar. Thickens it outward only, so the inner edge still clears the belly rim."
+4,Shin panel,3D print flat,"Hyper PLA (or PLA+, PETG)",62.6 x 27.6 x 9.1,5.9,"Body panel on the lower spar, down to the ankle."
+4,Shoulder shield,3D print,"Hyper PLA (or PLA+, PETG)",63.9 x 33.1 x 29.8,6.1,Rides on the yoke and covers the yaw and lift servos from outside and from the front.
+1,Spine plate,"3D print flat, 100% fill","Hyper PLA (or PLA+, PETG)",212 x 212 x 4,85.7,"The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts."
+1,Battery tray,3D print,"Hyper PLA (or PLA+, PETG)",112 x 38 x 29.2,13.5,Holds the battery under the axle.
 2,"Drive pinion, 40 tooth","3D print, 100% fill",PETG or nylon,59.6 x 59.6 x 14,19.8,Module 1.5. Screws to the drive-servo horn.
 8,ST3215 bus servo (legs),buy,"Waveshare ST3215, 12 V, 30 kg.cm, 45 rpm",45.2 x 35 x 24.7,55.0,"Four yaw, four lift. 45.2 x 24.7 x 35 mm, serial bus, position feedback."
 2,ST3215-HS bus servo (drive),buy,"Waveshare ST3215-HS, 12 V, 20 kg.cm, 106 rpm",45.2 x 35 x 24.7,55.0,Wheel mode. One per rolling half. Same case as the leg servo.
