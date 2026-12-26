@@ -20,6 +20,11 @@
   "joint": "drive servos to spine windows (servo case bosses)"
  },
  {
+  "qty": 2,
+  "spec": "M2.5 x 6 screw + nut",
+  "joint": "accelerometer board to the spine"
+ },
+ {
   "qty": 16,
   "spec": "M3 x 16 socket screw + M3 nut (captive in tyre ring)",
   "joint": "tyre ring to fender flange, 8 per half"

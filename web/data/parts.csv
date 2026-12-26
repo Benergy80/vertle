@@ -30,12 +30,14 @@ qty,part,how it is made,material or spec,size mm,mass each g,note
 4,"Bearing axle, M5 x 30",buy,button screw and nyloc nut,25 x 5 x 5,3.7,"One through each spine ear, a bearing each side."
 1,"Battery, 3S LiPo 2200 mAh",buy,"about 105 x 34 x 24 mm, XT60",105 x 34 x 24,185.0,Sits low in the core; part of the pendulum weight.
 1,Servo driver board with ESP32,buy,Waveshare serial bus servo driver,65 x 30 x 10,25.0,Add an IMU (MPU6050 or similar) for swing damping.
+1,Accelerometer and gyro (IMU),buy,"MPU6050 breakout, 21 x 16 mm, I2C",21 x 16 x 2.5,25.0,Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.
 2,Steel keel stack,laser cut,"mild steel, 3 x 3 mm plates each side",104.6 x 38.5 x 9,92.0,"Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws."
 2,"Capsule slip ring, 12.5 mm, 6 wire",buy,2 A per circuit,25 x 12.5 x 12.5,12.0,Carries 12 V and the servo bus from the core into each rolling half.
 3,M4 x 30 socket screw + nyloc nut,buy,,,,steel keel plates clamped through the spine
 2,"capsule slip ring 12.5 mm, 6 wire",buy,,,,"power + servo bus from the core to each rolling half, on the axle line"
 4,M5 x 30 button screw + nyloc nut,buy,,,,tyre support bearings (625-2RS x8) on spine ears
 8,M2 x 6 self-tapping,buy,,,,drive servos to spine windows (servo case bosses)
+2,M2.5 x 6 screw + nut,buy,,,,accelerometer board to the spine
 16,M3 x 16 socket screw + M3 nut (captive in tyre ring),buy,,,,"tyre ring to fender flange, 8 per half"
 8,M2 x 8 self-tapping,buy,,,,pylon top plates to yaw-servo case bosses
 8,M3 x 8 button + M3 nut,buy,,,,"shoulder shields to the yoke webs, 2 per leg"

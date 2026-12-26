@@ -86,6 +86,7 @@ Every joint is a screw and a nut. No glue, no heat-set inserts.
 | 2 | capsule slip ring 12.5 mm, 6 wire | power + servo bus from the core to each rolling half, on the axle line |
 | 4 | M5 x 30 button screw + nyloc nut | tyre support bearings (625-2RS x8) on spine ears |
 | 8 | M2 x 6 self-tapping | drive servos to spine windows (servo case bosses) |
+| 2 | M2.5 x 6 screw + nut | accelerometer board to the spine |
 | 16 | M3 x 16 socket screw + M3 nut (captive in tyre ring) | tyre ring to fender flange, 8 per half |
 | 8 | M2 x 8 self-tapping | pylon top plates to yaw-servo case bosses |
 | 8 | M3 x 8 button + M3 nut | shoulder shields to the yoke webs, 2 per leg |
@@ -131,5 +132,6 @@ Every joint is a screw and a nut. No glue, no heat-set inserts.
 - **Bearing axle, M5 x 30** (4): One through each spine ear, a bearing each side.
 - **Battery, 3S LiPo 2200 mAh** (1): Sits low in the core; part of the pendulum weight.
 - **Servo driver board with ESP32** (1): Add an IMU (MPU6050 or similar) for swing damping.
+- **Accelerometer and gyro (IMU)** (1): Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.
 - **Steel keel stack** (2): Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws.
 - **Capsule slip ring, 12.5 mm, 6 wire** (2): Carries 12 V and the servo bus from the core into each rolling half.

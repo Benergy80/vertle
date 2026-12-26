@@ -451,6 +451,24 @@
    ]
   },
   {
+   "id": "imu",
+   "type": "imu",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    21.0,
+    16.0,
+    2.5
+   ],
+   "center": [
+    -52.5,
+    3.35,
+    14.0
+   ]
+  },
+  {
    "id": "tray",
    "type": "tray",
    "group": "body",
@@ -2465,6 +2483,23 @@
     "controller"
    ]
   },
+  "imu": {
+   "label": "Accelerometer and gyro (IMU)",
+   "cls": "buy",
+   "material": "MPU6050 breakout, 21 x 16 mm, I2C",
+   "process": "buy",
+   "note": "Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.",
+   "qty": 1,
+   "each_g": 25.0,
+   "dims": [
+    21.0,
+    16.0,
+    2.5
+   ],
+   "ids": [
+    "imu"
+   ]
+  },
   "keel": {
    "label": "Steel keel stack",
    "cls": "cut",
@@ -2527,6 +2562,11 @@
    "joint": "drive servos to spine windows (servo case bosses)"
   },
   {
+   "qty": 2,
+   "spec": "M2.5 x 6 screw + nut",
+   "joint": "accelerometer board to the spine"
+  },
+  {
    "qty": 16,
    "spec": "M3 x 16 socket screw + M3 nut (captive in tyre ring)",
    "joint": "tyre ring to fender flange, 8 per half"
@@ -2584,9 +2624,9 @@
  ],
  "facts": {
   "diameter_mm": 253.0,
-  "mass_g": 2539,
-  "parts": 100,
-  "designs": 33,
+  "mass_g": 2564,
+  "parts": 101,
+  "designs": 34,
   "servos": 12,
   "head_swing": 210.0,
   "head_pivot": [

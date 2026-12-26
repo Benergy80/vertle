@@ -346,6 +346,9 @@ def build_core():
     # --- battery (3S LiPo 2200 mAh, 105x34x24) and controller board: everything here hangs from the axle
     reg(box('battery', (-52.5, -17, -68), (52.5, 17, -44)), 'body', 'cots', 'battery')
     reg(box('controller', (-32.5, -15, 43), (32.5, 15, 53)), 'body', 'cots', 'pcb')
+    # accelerometer + gyro (MPU6050 breakout, 21 x 16 mm) flat on the spine, close to the axle so it reads the core's swing cleanly
+    reg(box('imu', (-63.0, 2.1, 6.0), (-42.0, 4.6, 22.0)), 'body', 'cots', 'pcb')    # outside the ring the folded knees sweep
+    FASTENERS.append((2, 'M2.5 x 6 screw + nut', 'accelerometer board to the spine'))
     reg(union('tray', [box('tray', (-56, -19, -70.2), (56, 19, -68.2)), box('shelf', (20, -17, -43.5), (56, 17, -41)), box('shelf2', (-56, -17, -43.5), (-20, 17, -41)),
                        box('tw1', (-56, -19, -70.2), (-53.5, 19, -41)), box('tw2', (53.5, -19, -70.2), (56, 19, -41))]), 'body', 'print', 'frame')
     # --- steel keel: ballast as low as it will go, one stack each side of the spine

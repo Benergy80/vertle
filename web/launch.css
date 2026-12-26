@@ -205,3 +205,46 @@ body.solo #twin .stage{height:calc(100vh - 62px);max-height:none}
 .spine{display:none !important}
 .mark{display:inline-flex;align-items:center;gap:7px}
 .mark img{width:22px;height:22px;display:block}
+
+/* ---- subpages: development and build guide */
+.bar.solid{background:var(--paper);pointer-events:auto}
+.bar a[aria-current]{color:var(--orange)}
+main.sub{padding-top:calc(var(--m) * 2 + 1.6em)}
+main.sub .row{margin-top:var(--m)}
+.build{display:grid;grid-template-columns:1fr 1fr;align-items:start}
+.build .stage{position:sticky;top:0;height:100svh;background:#cfcec9}
+.build .stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.build .stage .cap{position:absolute;left:var(--m);right:var(--m);bottom:var(--m);margin:0;font-size:var(--cap);line-height:1.25}
+.build .stage .cap b{display:block;color:var(--orange)}
+.build .text{padding:calc(var(--m) * 4.4) var(--m) 30svh var(--m);max-width:calc(66ch + var(--m) * 2)}
+.build h1{margin:0 0 .3em;font-size:clamp(56px,7vw,112px);line-height:.85;letter-spacing:-.05em;color:var(--orange)}
+.build .intro p,.build #wiring p{max-width:56ch}
+.step{display:grid;grid-template-columns:3.2em 1fr;padding:14px 0 26px;border-top:1px solid var(--rule);opacity:.6;transition:opacity .25s;cursor:pointer}
+.step.on{opacity:1}
+.step .no{color:var(--orange);font-weight:700}
+.step h3{margin:0;font-size:inherit;font-weight:700}
+.step .need{margin:.15em 0 .6em;color:var(--soft);font-size:var(--cap)}
+.step ol{margin:0;padding-left:1.2em}
+.step li{margin:0 0 .4em}
+#steps{margin-top:var(--gap)}
+#wiring{margin-top:var(--gap);border-top:1px solid var(--rule);padding-top:9px}
+table.mini{border-collapse:collapse;width:100%;font-size:var(--cap);margin:1.2em 0}
+table.mini th{text-align:left;font-weight:400;color:var(--soft);border-bottom:1px solid var(--rule);padding:4px 8px 4px 0}
+table.mini td{border-bottom:1px solid var(--rule);padding:4px 8px 4px 0;vertical-align:top}
+table.mini td.id{color:var(--orange);font-weight:700;white-space:nowrap}
+#diagram svg{width:100%;height:auto;display:block;margin:1em 0;font:11px "Helvetica Neue",Helvetica,Arial,sans-serif}
+#diagram .zone{fill:none;stroke:var(--rule);stroke-dasharray:4 4}
+#diagram .zt{text-anchor:middle;fill:var(--soft)}
+#diagram .bx rect{fill:var(--paper);stroke:var(--ink)}
+#diagram .bx.hot rect{stroke:var(--orange);stroke-width:1.6}
+#diagram .bx text{text-anchor:middle;fill:var(--ink)}
+#diagram .bx .sub,#diagram .key text{fill:var(--soft);font-size:10px}
+#diagram .w{fill:none;stroke-width:2}
+#diagram .pwr{stroke:#c9372c}#diagram .pwr5{stroke:#e08a1e}#diagram .bus{stroke:#111214}#diagram .sig{stroke:#2a6fd6;stroke-dasharray:5 3}
+#diagram .wl{fill:var(--orange);font-weight:700;font-size:10px}
+@media (max-width:820px){
+  .build{grid-template-columns:1fr}
+  .build .stage{height:44svh;z-index:2}
+  .build .text{padding-top:var(--m)}
+  #wires th:nth-child(4),#wires td:nth-child(4){display:none}
+}

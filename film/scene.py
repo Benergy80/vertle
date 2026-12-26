@@ -78,7 +78,7 @@ def ex_type(n):
     if n.endswith("_horn"): return "yaw_horn" if n.startswith("yaw") else "lift_horn"
     if n.startswith("yaw_servo"): return "yaw_servo"
     if n.startswith("lift_servo"): return "lift_servo"
-    for k in ("mark", "head", "neck", "visor", "eye", "shield", "petal", "badge", "spar", "yoke", "pod", "tread", "tire", "spine", "tray", "pinion", "bearing", "battery", "controller", "keel", "slipring"):
+    for k in ("mark", "head", "neck", "visor", "eye", "shield", "petal", "badge", "spar", "yoke", "pod", "tread", "tire", "spine", "tray", "pinion", "bearing", "battery", "controller", "imu", "keel", "slipring"):
         if n.startswith(k): return k
     return "spine"
 EX = dict(petal=(0, lambda s, f: (f * 120, s * 520, 20)), mark=(0, lambda s, f: (f * 120, s * 520, 20)), badge=(0, lambda s, f: (f * 165, s * 590, 55)), spar=(1, lambda s, f: (f * 62, s * 415, -10)),
@@ -90,7 +90,7 @@ EX = dict(petal=(0, lambda s, f: (f * 120, s * 520, 20)), mark=(0, lambda s, f: 
           sternum=(2, lambda s, f: (0, s * 190, 60)), tailweight=(2, lambda s, f: (-40, s * 150, 70)),
           pod=(2, lambda s, f: (0, s * 112, 0)), tire=(2, lambda s, f: (0, s * 50, 0)), tread=(2, lambda s, f: (0, s * 50, 105)), slipring=(2, lambda s, f: (0, s * 64, 0)),
           drive=(3, lambda s, f: (s * 128, 0, -58)), drive_horn=(3, lambda s, f: (s * 128, s * 14, -58)), pinion=(3, lambda s, f: (s * 128, s * 34, -58)),
-          keel=(3, lambda s, f: (0, s * 16, -104)), battery=(3, lambda s, f: (0, 0, -196)), tray=(3, lambda s, f: (0, 0, -150)), controller=(3, lambda s, f: (0, 0, 128)),
+          keel=(3, lambda s, f: (0, s * 16, -104)), battery=(3, lambda s, f: (0, 0, -196)), tray=(3, lambda s, f: (0, 0, -150)), controller=(3, lambda s, f: (0, 0, 128)), imu=(3, lambda s, f: (-70, 40, 60)),
           bearing=(3, lambda s, f: (0, s * 10, 0)), bolt=(3, lambda s, f: (0, 0, 0)), spine=(3, lambda s, f: (0, 0, 0)))
 BASE = None
 def explode(k):

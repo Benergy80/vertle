@@ -6,6 +6,8 @@ Status: design model, simulation, renders and page. Nothing built. STLs are draf
 
 Page with the digital twin, parts list and films: https://benergy80.github.io/vertle/
 
+Step by step build guide with every servo, the controller, the accelerometer and every wire: https://benergy80.github.io/vertle/web/build.html
+
 STL files for every printed and cut part, with a component table, Amazon links for the bought parts and the fastener list: [stl/README.md](stl/README.md)
 
 The idea started from a small print-in-place toy, "Orbot Remake: Transforming Sphere". None of that model's files are here: everything in this repo was modelled from scratch at five times the size, around real servos.

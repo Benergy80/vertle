@@ -92,6 +92,7 @@ const EX = {
   battery: () => [3, [0, 0, -196]],
   tray: () => [3, [0, 0, -150]],
   controller: () => [3, [0, 0, 128]],
+  imu: () => [3, [-70, 40, 60]],
   bearing: (s) => [3, [0, s * 10, 0]],
   bearing_bolt: () => [3, [0, 0, 0]],
   spine: () => [3, [0, 0, 0]],
@@ -196,11 +197,11 @@ function select(type, fromList = false) {
 // ---- labels: one per design, on a left / front instance
 const labels = new Labels($("#twin .labels"), camera, canvas, { margin: 18, gap: 4 });
 const PREF = ["head_L", "visor_L", "neck_L", "head_cowl_L", "sternum_R", "head_servo_L", "spar_thigh_FL", "spar_shin_FL", "shield_FL", "tail_weight_R", "petal_FL", "badge_FL", "spar_FL", "yoke_FL", "lift_servo_FL", "yaw_servo_FL", "yaw_servo_FL_horn", "yaw_servo_FL_idler", "pod_R", "tire_R", "tread_R",
-  "slipring_R", "drive_servo_R", "pinion_R", "keel_R", "battery", "tray", "controller", "bearing_135_R", "bearing_bolt_135", "spine"];
+  "slipring_R", "drive_servo_R", "pinion_R", "keel_R", "battery", "tray", "controller", "imu", "bearing_135_R", "bearing_bolt_135", "spine"];
 const SHORT = { servo_leg: "leg servo", servo_drive: "drive servo", horn: "servo horn", idler: "idler horn", bearing_bolt: "bearing axle", pod: "half shell",
   tire: "tyre ring", tread: "tread band", petal: "petal", badge: "ring inlay", spar: "leg spar", yoke: "yaw yoke", spine: "spine plate", tray: "battery tray", pinion: "drive pinion",
   head: "half head", visor: "visor", neck: "neck arm", headservo: "head servo", thigh: "thigh panel", shin: "shin panel", shield: "shoulder shield", tailweight: "tail weight", headmount: "servo shelf", eye: "eye", headcowl: "servo cowl", sternum: "sternum", marking: "marking",
-  bearing: "bearing", battery: "battery", controller: "controller", keel: "steel keel", slipring: "slip ring" };
+  imu: "accelerometer", bearing: "bearing", battery: "battery", controller: "controller", keel: "steel keel", slipring: "slip ring" };
 for (const n of PREF) {
   const o = node(n); if (!o) continue;
   const it = labels.add(o, n.startsWith("lift_servo") ? "lift servo" : n.startsWith("yaw_servo_FL") && n.length === 12 ? "yaw servo" : SHORT[o.userData.type]);

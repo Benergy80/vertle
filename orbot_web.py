@@ -48,6 +48,7 @@ CAT = {
     'bearing_bolt': dict(label='Bearing axle, M5 x 30', cls='buy', material='button screw and nyloc nut', process='buy', note='One through each spine ear, a bearing each side.'),
     'battery': dict(label='Battery, 3S LiPo 2200 mAh', cls='buy', material='about 105 x 34 x 24 mm, XT60', process='buy', note='Sits low in the core; part of the pendulum weight.'),
     'controller': dict(label='Servo driver board with ESP32', cls='buy', material='Waveshare serial bus servo driver', process='buy', note='Add an IMU (MPU6050 or similar) for swing damping.'),
+    'imu':     dict(label='Accelerometer and gyro (IMU)', cls='buy', material='MPU6050 breakout, 21 x 16 mm, I2C', process='buy', note='Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.'),
     'keel':    dict(label='Steel keel stack', cls='cut', material='mild steel, 3 x 3 mm plates each side', process='laser cut', note='Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws.'),
     'slipring': dict(label='Capsule slip ring, 12.5 mm, 6 wire', cls='buy', material='2 A per circuit', process='buy', note='Carries 12 V and the servo bus from the core into each rolling half.'),
 }
@@ -65,7 +66,7 @@ def type_of(n):
     if n.startswith('drive_servo'): return 'servo_drive'
     if n.startswith('yaw_servo') or n.startswith('lift_servo'): return 'servo_leg'
     if n.startswith('bearing_bolt'): return 'bearing_bolt'
-    for k in ('head', 'neck', 'visor', 'eye', 'shield', 'petal', 'badge', 'spar', 'yoke', 'pod', 'tread', 'tire', 'spine', 'tray', 'pinion', 'bearing', 'battery', 'controller', 'keel', 'slipring'):
+    for k in ('head', 'neck', 'visor', 'eye', 'shield', 'petal', 'badge', 'spar', 'yoke', 'pod', 'tread', 'tire', 'spine', 'tray', 'pinion', 'bearing', 'battery', 'controller', 'imu', 'keel', 'slipring'):
         if n.startswith(k): return k
     raise KeyError(n)
 ROLE = {'yaw_servo': 'yaw servo', 'lift_servo': 'lift servo', 'drive_servo': 'drive servo'}
