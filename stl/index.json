@@ -1,0 +1,182 @@
+{
+ "petal_FL": {
+  "qty": 2,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "petal_FR": {
+  "qty": 2,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "badge_FL": {
+  "qty": 2,
+  "mat": "accent",
+  "kind": "print"
+ },
+ "badge_FR": {
+  "qty": 2,
+  "mat": "accent",
+  "kind": "print"
+ },
+ "spar_FL": {
+  "qty": 2,
+  "mat": "dark",
+  "kind": "print"
+ },
+ "spar_FR": {
+  "qty": 2,
+  "mat": "dark",
+  "kind": "print"
+ },
+ "yoke_FL": {
+  "qty": 2,
+  "mat": "dark",
+  "kind": "print"
+ },
+ "yoke_FR": {
+  "qty": 2,
+  "mat": "dark",
+  "kind": "print"
+ },
+ "spar_thigh_FL": {
+  "qty": 2,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "spar_thigh_FR": {
+  "qty": 2,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "spar_shin_FL": {
+  "qty": 2,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "spar_shin_FR": {
+  "qty": 2,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "shield_FL": {
+  "qty": 2,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "shield_FR": {
+  "qty": 2,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "pod_L": {
+  "qty": 1,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "pod_R": {
+  "qty": 1,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "tire_L": {
+  "qty": 2,
+  "mat": "tire",
+  "kind": "print"
+ },
+ "tread_L": {
+  "qty": 1,
+  "mat": "tread",
+  "kind": "print"
+ },
+ "tread_R": {
+  "qty": 1,
+  "mat": "tread",
+  "kind": "print"
+ },
+ "spine": {
+  "qty": 1,
+  "mat": "frame",
+  "kind": "print"
+ },
+ "tray": {
+  "qty": 1,
+  "mat": "frame",
+  "kind": "print"
+ },
+ "pinion_L": {
+  "qty": 2,
+  "mat": "gear",
+  "kind": "print"
+ },
+ "head_L": {
+  "qty": 1,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "head_R": {
+  "qty": 1,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "visor_L": {
+  "qty": 1,
+  "mat": "visor",
+  "kind": "print"
+ },
+ "visor_R": {
+  "qty": 1,
+  "mat": "visor",
+  "kind": "print"
+ },
+ "eye_L": {
+  "qty": 2,
+  "mat": "eyeglow",
+  "kind": "print"
+ },
+ "neck_L": {
+  "qty": 1,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "neck_R": {
+  "qty": 1,
+  "mat": "shell",
+  "kind": "print"
+ },
+ "head_mount_L": {
+  "qty": 1,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "head_mount_R": {
+  "qty": 1,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "head_cowl_L": {
+  "qty": 1,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "head_cowl_R": {
+  "qty": 1,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "sternum_L": {
+  "qty": 2,
+  "mat": "pod",
+  "kind": "print"
+ },
+ "keel_L": {
+  "qty": 2,
+  "mat": "steel",
+  "kind": "cots"
+ },
+ "tail_weight_L": {
+  "qty": 2,
+  "mat": "steel",
+  "kind": "cots"
+ }
+}

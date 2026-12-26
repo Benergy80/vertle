@@ -6,6 +6,8 @@ Status: design model, simulation, renders and page. Nothing built. STLs are draf
 
 Page with the digital twin, parts list and films: https://benergy80.github.io/vertle/
 
+STL files for every printed and cut part, with a component table, Amazon links for the bought parts and the fastener list: [stl/README.md](stl/README.md)
+
 The idea started from a small print-in-place toy, "Orbot Remake: Transforming Sphere". None of that model's files are here: everything in this repo was modelled from scratch at five times the size, around real servos.
 
 ## Layout
@@ -58,11 +60,11 @@ See `web/data/parts.csv` (generated). 8x ST3215, 2x ST3215-HS, 2x MG90S-class mi
 8x 625-2RS bearings, 2x 12.5 mm 6-wire slip rings, 6x 3 mm steel keel plates, 2x steel tail weights, screws and nuts. No glue, no inserts.
 
 ## Known gaps
-- STLs in `web/stl/` are drafts: yoke and petal meshes are not watertight; the marking is a zero-thickness skin; `stl/` and `orbot_closed.glb` at the top level are from v1.
+- STLs in `stl/` are drafts: 26 of 36 are closed meshes; the necks, petals, half shells, thigh panels and yokes still need mesh repair (listed in `stl/README.md`).
 - Ring gear teeth are not modelled. Head-servo hard stops, wiring paths, battery door and charge port are not designed.
 - Each half is carried only by 4 bearings in its tyre-ring groove; fit, assembly order and stiffness when walking are not worked out.
 - Stability margin is down to 7.7 mm with the head forward: heavier tail weights or a body shift tweak are worth doing before a build.
-- ST3215 availability on Amazon was not confirmed; Waveshare lists both servos.
+- Amazon lists both servos and the driver board (links in `stl/README.md`); prices and stock not checked.
 
 ## Files
 - Model and checks: `orbot_build.py`, `orbot_sim.py`, `orbot_roll.py`, `orbot_plot.py`, `fasteners.json`, `sim_report.json`, `roll_report.json`
