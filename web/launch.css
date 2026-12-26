@@ -248,3 +248,7 @@ table.mini td.id{color:var(--orange);font-weight:700;white-space:nowrap}
   .build .text{padding-top:var(--m)}
   #wires th:nth-child(4),#wires td:nth-child(4){display:none}
 }
+.zoomhint{position:absolute;left:50%;top:var(--m);transform:translateX(-50%);margin:0;padding:4px 10px;border-radius:999px;background:rgba(236,235,231,.85);color:var(--soft);font-size:var(--cap);pointer-events:none;white-space:nowrap}
+#twin .stage.armed{outline:1px solid var(--orange);outline-offset:-1px}
+#twin .stage.armed .zoomhint{color:var(--orange)}
+@media (max-width:820px){.zoomhint{display:none}}

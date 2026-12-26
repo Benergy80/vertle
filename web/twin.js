@@ -337,3 +337,18 @@ tb.querySelectorAll("tr[data-type]").forEach((r) => { r.onclick = () => { setExp
 $("#parts tbody.fast").innerHTML = data.fasteners.map((f) => `<tr><td class="q">${f.qty}</td><td><b>${f.spec}</b></td><td colspan="4">${f.joint}</td></tr>`).join("");
 $("#parts .total").textContent = `${data.facts.parts} modelled parts in ${data.facts.designs} designs, about ${(data.facts.mass_g / 1000).toFixed(2)} kg with fasteners and wiring.`;
 document.documentElement.dataset.twin = "ready";
+
+// Scrolling the page must not get caught by the twin: the wheel zooms only after a click on the panel, and lets go again
+// when the pointer leaves it, on Escape, or on a click elsewhere.
+{
+  const hint = document.createElement("p");
+  hint.className = "zoomhint"; wrap.appendChild(hint);
+  const arm = (on) => { controls.enableZoom = on; wrap.classList.toggle("armed", on); hint.textContent = on ? "scroll to zoom. move away to scroll the page." : "click to zoom. drag to turn."; };
+  arm(document.body.classList.contains("solo"));
+  canvas.addEventListener("pointerup", () => arm(true));
+  if (!document.body.classList.contains("solo")) {
+    wrap.addEventListener("pointerleave", () => arm(false));
+    addEventListener("keydown", (e) => { if (e.key === "Escape") arm(false); });
+    addEventListener("pointerdown", (e) => { if (!wrap.contains(e.target)) arm(false); });
+  }
+}
