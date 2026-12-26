@@ -29,6 +29,7 @@ P = dict(
     # head: half on each side, swings round the front on a micro servo and closes on the centre plane
     HEAD_P=(86.0, 47.0), HEAD_SWING=210.0, HEAD_C=(136.0, 75.0), HEAD_S=(30.0, 26.0, 17.0),
     GEAR_M=1.5, RING_N=154, PIN_N=40, DRIVE_X=20.0,
+    BEAR_A=(45, 135, 232, 308),   # tyre support bearings. Uneven on purpose: the ring's bayonet lip only lets go at one angle per turn
     TRACK=32.0,         # distance between the two tyre crowns (contact lines)
     KEEL_T=9.0,         # steel keel thickness each side of the spine (3 x 3 mm plates)
 )
@@ -154,9 +155,9 @@ def convex(name, planes, size=700.0):
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     return _link(name, bm)
 
-def boolean(a, b, op, keep_b=False):
+def boolean(a, b, op, keep_b=False, solver='EXACT'):
     m = a.modifiers.new('b', 'BOOLEAN')
-    m.operation = op; m.object = b; m.solver = 'EXACT'
+    m.operation = op; m.object = b; m.solver = solver
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(a.evaluated_get(dg))
     a.modifiers.clear()
@@ -165,10 +166,10 @@ def boolean(a, b, op, keep_b=False):
         bpy.data.objects.remove(b, do_unlink=True)
     return a
 
-def union(name, objs):
+def union(name, objs, solver='EXACT'):
     a = objs[0]
     for b in objs[1:]:
-        boolean(a, b, 'UNION')
+        boolean(a, b, 'UNION', solver=solver)
     a.name = name; a.data.name = name
     return a
 
@@ -232,6 +233,43 @@ def arc_block(name, cx, cy, r0, r1, a0, a1, z0, z1):
     a0, a1 = math.radians(a0), math.radians(a1)
     return boolean(ring, convex(name + 'w', [((cx, cy, 0), (-math.sin(a0), math.cos(a0), 0)), ((cx, cy, 0), (math.sin(a1), -math.cos(a1), 0))]), 'INTERSECT')
 
+def involute_half(N, m, r, backlash=0.0, pa=20.0):
+    """Half angle of an external involute tooth of an N-tooth gear at radius r."""
+    rp = m * N / 2; rb = rp * math.cos(math.radians(pa)); inv = lambda x: math.tan(x) - x
+    r = max(r, rb)
+    return math.pi / (2 * N) + inv(math.radians(pa)) - inv(math.acos(rb / r)) - backlash / (2 * rp)
+
+def prism_xz(bm, pts, y0, y1):
+    """Closed prism from an x-z outline (list of (x, z)), between y0 and y1, added to bm."""
+    a = [bm.verts.new((x, y0, z)) for x, z in pts]; b = [bm.verts.new((x, y1, z)) for x, z in pts]; n = len(pts)
+    bm.faces.new(a); bm.faces.new(b[::-1])
+    for i in range(n):
+        j = (i + 1) % n; bm.faces.new((a[i], b[i], b[j], a[j]))
+
+def spur_gear(name, N, m, c, y0, y1, phase, backlash=0.08):
+    """External involute spur gear about a y axis through c = (x, z); a tooth points at angle phase."""
+    rp = m * N / 2; tip = rp + m; root = rp - 1.25 * m; pts = []
+    rs = [root + (tip - root) * i / 7 for i in range(8)]
+    for k in range(N):
+        a = phase + 2 * math.pi * k / N
+        for r in rs: pts.append((c[0] + r * math.cos(a - involute_half(N, m, r, backlash)), c[1] + r * math.sin(a - involute_half(N, m, r, backlash))))
+        for r in rs[::-1]: pts.append((c[0] + r * math.cos(a + involute_half(N, m, r, backlash)), c[1] + r * math.sin(a + involute_half(N, m, r, backlash))))
+    bm = bmesh.new(); prism_xz(bm, pts, min(y0, y1), max(y0, y1))
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _link(name, bm)
+
+def ring_spaces(name, N, m, y0, y1, phase, backlash=0.10):
+    """Cutter for an internal gear: one prism per tooth space (the shape of the mating external tooth, a little fat)."""
+    rp = m * N / 2; r0 = rp - m - 0.15; r1 = rp + 1.25 * m; bm = bmesh.new()
+    rs = [r0 + (r1 - r0) * i / 4 for i in range(5)]
+    for k in range(N):
+        a = phase + 2 * math.pi * k / N
+        pts = [(r * math.cos(a - involute_half(N, m, r, -backlash)), r * math.sin(a - involute_half(N, m, r, -backlash))) for r in rs]
+        pts += [(r * math.cos(a + involute_half(N, m, r, -backlash)), r * math.sin(a + involute_half(N, m, r, -backlash))) for r in rs[::-1]]
+        prism_xz(bm, pts, y0, y1)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    return _link(name, bm)
+
 def hole(ob, p0, p1, r):
     return boolean(ob, cyl('h', r, p0, p1, 20), 'DIFFERENCE')
 
@@ -287,6 +325,12 @@ def build_core():
     prof = [(rc(y0), y0), (rc(ya), ya)] + [(rc(y) - TB, y) for y in ys] + [(rc(yb), yb), (rc(y1), y1)]
     prof += [(tip, y1), (tip, 12.0), (117.15, 12.0), (117.15, 4.5), (113.0, 4.5), (113.0, y0)]
     tl = reg(spin('tire_L', prof), 'half_L', 'print', 'tire')
+    dx = P['DRIVE_X']; ra = rp - m * P['PIN_N'] / 2; dz = -math.sqrt(ra * ra - dx * dx)
+    mesh_a = math.atan2(dz, dx)                             # where the left pinion meets the ring
+    boolean(tl, ring_spaces('teeth', P['RING_N'], m, 11.9, y1 + 0.2, mesh_a), 'DIFFERENCE')      # 154 internal teeth, module 1.5
+    for a in P['BEAR_A']:                                   # bayonet: four gaps in the inner lip, one per bearing
+        cx, cz = 109 * math.cos(math.radians(a)), 109 * math.sin(math.radians(a))
+        boolean(tl, cyl('notch', 10.3, (cx, 2.5, cz), (cx, 4.52, cz), 32), 'DIFFERENCE')
     reg(mirrored(tl, 'tire_R', sy=-1), 'half_R', 'print', 'tire')
     # --- tread band (TPU): angled slots through a 1 mm band, so the black ring shows in the grooves and you can see which half turns which way.
     # Rib tops stay on the crown radius; the right band is the mirror image, so the pair reads as a chevron.
@@ -318,22 +362,42 @@ def build_core():
     # --- spine plate with bearing ears and servo windows
     sp = cyl('spine', 106.0, (0, -2, 0), (0, 2, 0), 96)
     ears = []
-    for a in (45, 135, 225, 315):
+    for a in P['BEAR_A']:
         cx, cz = 109 * math.cos(math.radians(a)), 109 * math.sin(math.radians(a))
         ears.append(cyl('ear%d' % a, 7.0, (cx, -2, cz), (cx, 2, cz), 24))
         for s in (1, -1):
             reg(cyl('bearing_%d_%s' % (a, 'L' if s > 0 else 'R'), 8.0, (cx, s * 5.5, cz), (cx, s * 10.5, cz), 32), 'body', 'cots', 'steel')
         reg(cyl('bearing_bolt_%d' % a, 2.5, (cx, -12.5, cz), (cx, 12.5, cz), 16), 'body', 'cots', 'steel')
     sp = union('spine', [sp] + ears)
-    dx = P['DRIVE_X']; ra = rp - m * P['PIN_N'] / 2
-    dz = -math.sqrt(ra * ra - dx * dx)
     for s in (1, -1):
         boolean(sp, box('w', (min(s * 8.5, s * 56.5), -5, dz - 13.5), (max(s * 8.5, s * 56.5), 5, dz + 13.5)), 'DIFFERENCE')
     boolean(sp, box('w', (-40, -5, 28), (40, 5, 60)), 'DIFFERENCE')        # wiring window
     kt = P['KEEL_T']; kz = dz - P['S_W'] / 2 - 1.8          # keel top: just under the drive servos and horns
     for kx in (-40, 0, 40):
         hole(sp, (kx, -5, -102 if kx else -82), (kx, 5, -102 if kx else -82), 2.2)
+    for a in (90, 210, 330):                                # axle hub screws
+        hole(sp, (9.5 * math.cos(math.radians(a)), -5, 9.5 * math.sin(math.radians(a))), (9.5 * math.cos(math.radians(a)), 5, 9.5 * math.sin(math.radians(a))), 1.7)
+    boolean(sp, box('swn', (-4.6, -3, 103.4), (4.6, 3, 107)), 'DIFFERENCE')     # seat for the power slide switch, top of the rim
     reg(sp, 'body', 'print', 'frame')
+    # --- axle hubs: carry the slip rings on the axle line; one each side, clamped through the spine by three shared screws
+    for s, nm in ((1, 'L'), (-1, 'R')):
+        ya, yb = sorted((s * 2.05, s * 21.0))
+        hb = cyl('axle_hub_' + nm, 12.5, (0, ya, 0), (0, yb, 0), 48)
+        boolean(hb, cyl('bore', 6.4, (0, ya - 1, 0), (0, yb + 1, 0), 32), 'DIFFERENCE')
+        wa, wb = sorted((s * 2.0, s * 9.0))
+        boolean(hb, box('wslot', (0, wa - 0.1, -2.6), (14, wb, 2.6)), 'DIFFERENCE')          # the ring's fixed leads leave here, along the spine
+        for a in (90, 210, 330):
+            hole(hb, (9.5 * math.cos(math.radians(a)), ya - 1, 9.5 * math.sin(math.radians(a))), (9.5 * math.cos(math.radians(a)), yb + 1, 9.5 * math.sin(math.radians(a))), 1.7)
+        hole(hb, (0, s * 16.0, 5), (0, s * 16.0, 14), 1.3)                                    # M3 set screw onto the slip ring body
+        reg(hb, 'body', 'print', 'frame')
+    FASTENERS.append((3, 'M3 x 45 socket screw + nyloc nut', 'both axle hubs clamped through the spine'))
+    FASTENERS.append((2, 'M3 x 6 set screw (cuts its own thread)', 'slip ring body held in its axle hub'))
+    # --- power: protection board, electronic switch, slide switch with a printed finger tab that stands in the gap between the tyres
+    reg(box('bms', (45.0, 2.1, 4.0), (95.0, 5.6, 20.0)), 'body', 'cots', 'pcb')
+    reg(box('powerboard', (-95.0, 2.1, 4.0), (-72.0, 6.1, 19.0)), 'body', 'cots', 'pcb')
+    reg(box('switch', (-4.3, -1.85, 103.6), (4.3, 1.85, 108.5)), 'body', 'cots', 'pcb')
+    reg(union('switch_tab', [box('st1', (-2.0, -1.4, 108.6), (2.0, 1.4, 124.0)), box('st2', (-3.2, -1.4, 108.6), (3.2, 1.4, 111.0))]), 'body', 'print', 'pla')
+    FASTENERS.append((4, 'M2.5 x 6 screw + nut', 'battery protection board and electronic switch to the spine'))
     FASTENERS.append((3, 'M4 x 30 socket screw + nyloc nut', 'steel keel plates clamped through the spine'))
     FASTENERS.append((2, 'capsule slip ring 12.5 mm, 6 wire', 'power + servo bus from the core to each rolling half, on the axle line'))
     FASTENERS.append((4, 'M5 x 30 button screw + nyloc nut', 'tyre support bearings (625-2RS x8) on spine ears'))
@@ -342,7 +406,12 @@ def build_core():
     for s, nm in ((1, 'L'), (-1, 'R')):
         c = Vector((s * dx, s * -10.0, dz))
         servo('drive_servo_' + nm, c, (0, s, 0), (s, 0, 0), 'body', horn_group='body')
-        reg(cyl('pinion_' + nm, m * P['PIN_N'] / 2 - 0.2, (s * dx, s * 13, dz), (s * dx, s * 27, dz), 60), 'body', 'print', 'gear')
+        ph = mesh_a
+        if s < 0:                                           # the right ring is the mirror image: find its nearest tooth space and turn the pinion to match
+            want = math.pi - mesh_a; step = 2 * math.pi / P['RING_N']
+            near = mesh_a + round((want - mesh_a) / step) * step
+            ph = want + (near - want) * P['RING_N'] / P['PIN_N']
+        reg(spur_gear('pinion_' + nm, P['PIN_N'], m, (s * dx, dz), s * 13, s * 24, ph), 'body', 'print', 'gear')
     # --- battery (3S LiPo 2200 mAh, 105x34x24) and controller board: everything here hangs from the axle
     reg(box('battery', (-52.5, -17, -68), (52.5, 17, -44)), 'body', 'cots', 'battery')
     reg(box('controller', (-32.5, -15, 43), (32.5, 15, 53)), 'body', 'cots', 'pcb')
@@ -389,8 +458,12 @@ def build_side_fixed():
           box('py_bot', (-8.5, f1 - 0.5, z0 - 3.3), (8.5, yw + w + 0.5, z0 - 0.3)),
           box('py_back', (-22, f1 - 0.5, z0 - 0.3), (22, yw - w - 0.3, z1 + 3.3))]
     pod = union('pod_L', [pod] + py)
+    hole(pod, (-60, f0 - 1, 75), (-60, f1 + 1, 75), 4.2)       # charge socket wires (the right half has the same hole, unused)
     reg(pod, 'half_L', 'print', 'pod')
     reg(mirrored(pod, 'pod_R', sy=-1), 'half_R', 'print', 'pod')
+    ub = reg(box('ubec_L', (-48.0, f1 + 0.1, 56.0), (-18.0, f1 + 8.0, 68.0)), 'half_L', 'cots', 'pcb')     # 5 V regulator, stuck to the fender
+    reg(mirrored(ub, 'ubec_R', sy=-1), 'half_R', 'cots', 'pcb')
+    reg(cyl('charge_jack', 5.5, (-60, f1 + 0.1, 75), (-60, f1 + 13.0, 75), 24), 'half_L', 'cots', 'pcb')      # 5.5 x 2.1 mm socket, reached with the rear left petal open
 
 def build_leg():
     """Front-left leg at the closed pose. Returns nothing; registers parts in groups
@@ -443,7 +516,7 @@ def build_leg():
     by, bz = hy + rb * math.cos(a_bar), hz + rb * math.sin(a_bar)
     yk += [box('yk_stopbar', (xs0, by - 2.5, bz - 2.5), (xw, by + 2.5, bz + 2.5)),
            plate_yz('yk_stoparm', [(yw + 16.3, ltop + 4.0), (by, bz)], 6.0, xw - 4, xw)]
-    yoke = union('yoke_FL', yk)
+    yoke = union('yoke_FL', yk, solver='MANIFOLD')     # the exact solver leaves loose faces on this stack of plates
     for k_ in range(4):
         ang = math.radians(45 + 90 * k_)
         hole(yoke, (xw + 7 * math.cos(ang), yw + 7 * math.sin(ang), zt - 1), (xw + 7 * math.cos(ang), yw + 7 * math.sin(ang), zt + 4), 1.6)
@@ -561,7 +634,7 @@ def build_head():
     hx, hy_ = cx - 6.0, 11.0                                       # where the neck runs into the underside of the head
     # a slim, low link from the pivot (it has to pass under the shell and beside the fender), rising into a fuller neck
     neck = union('neck_L', limb('nk_a', (px, py), (qx, qy), 8.0, 2.6, 2.4) + knuckle('nk_p', (px, py), 10.0, 2.6, 2.2) + knuckle('nk_q', (qx, qy)) + limb('nk_b', (qx, qy), (qx + 1.0, hy_)) + knuckle('nk_r', (qx + 1.0, hy_))
-                           + limb('nk_c', (qx + 1.0, hy_), (hx, hy_)))
+                           + limb('nk_c', (qx + 1.0, hy_), (hx, hy_)), solver='MANIFOLD')
     for o in (head, visor, eye, neck):
         rotz(o, (px, py), sw)
     reg(head, 'swing_L', 'print', 'shell'); reg(visor, 'swing_L', 'print', 'visor'); reg(eye, 'swing_L', 'print', 'eyeglow'); reg(neck, 'swing_L', 'print', 'shell')

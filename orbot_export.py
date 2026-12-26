@@ -18,6 +18,7 @@ PARTS = {
     'head_L': 1, 'head_R': 1, 'visor_L': 1, 'visor_R': 1, 'eye_L': 2, 'neck_L': 1, 'neck_R': 1,
     'head_mount_L': 1, 'head_mount_R': 1, 'head_cowl_L': 1, 'head_cowl_R': 1, 'sternum_L': 2,
     'keel_L': 2, 'tail_weight_L': 2,
+    'axle_hub_L': 2, 'switch_tab': 1,
 }
 done = {}
 for n, q in PARTS.items():

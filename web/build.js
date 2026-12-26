@@ -20,30 +20,40 @@ const STEPS = [
   { t: "spine and bearings", scope: "core", view: [0.9, -1, 0.5], add: (p) => p.id === "spine" || /^bearing/.test(p.id),
     parts: "spine plate, 8 bearings 625-2RS, 4 screws M5 x 30 with nyloc nuts",
     do: ["Put one bearing on each side of each of the four ears of the spine and run an M5 screw through the pair.",
+         "The two lower ears sit closer together than the two upper ones. That is on purpose: it is what makes the twist-lock in step 15 safe.",
          "Tighten the nyloc nut until the bearings stop rattling and still spin freely."] },
   { t: "drive servos and pinions", scope: "core", view: [1, -0.8, 0.4], add: (p) => /^drive_servo|^pinion/.test(p.id),
     parts: "2 ST3215-HS (numbers 1 and 2), 2 pinions, 8 screws M2 x 6 self-tapping, 8 horn screws M3 x 6",
     do: ["Lay each drive servo in its window in the spine, output shaft pointing out sideways, and fix it with four M2 screws into the case bosses.",
-         "Screw a pinion to each servo horn with four M3 screws from the horn kit, then press the horn on the shaft and fit its centre screw."] },
+         "Screw a pinion to each servo horn with four M3 screws from the horn kit, then press the horn on the shaft and fit its centre screw. The pinion has 40 teeth, module 1.5; print it in PETG or nylon."] },
   { t: "battery tray, battery and keel", scope: "core", view: [0.8, -1, -0.2], add: (p) => /^tray$|^battery$|^keel/.test(p.id),
     parts: "tray, 3S battery, 6 steel plates 3 mm, 3 screws M4 x 30 with nyloc nuts",
     do: ["Stack three steel plates on each side of the spine at the bottom and clamp both stacks through the spine with three M4 screws.",
-         "Slide the tray on under the spine and strap the battery into it. Leave the battery unplugged.",
+         "Slide the tray on under the spine and strap the battery into it. Leave the battery unplugged until step 6.",
          "The steel and the battery are what the drive servos push against: they must hang low."] },
   { t: "controller and accelerometer", scope: "core", view: [-0.5, 1, 0.7], add: (p) => p.id === "controller" || p.id === "imu",
     parts: "ESP32 servo driver board, MPU6050 board, 2 screws M2.5 x 6 with nuts, 4 jumper wires",
     do: ["Fix the driver board on top of the spine.",
          "Screw the accelerometer board flat to the spine, next to the axle, with its X arrow pointing forward.",
-         "Run four jumper wires from it to the driver board: wires J1 to J4 in the wire list.",
+         "Solder four jumper wires from it to the four pins of the driver board's little display (power, ground, data, clock): wires J1 to J4. The display and the accelerometer share those two signal lines.",
          "Plug the two drive servos into the board's two bus sockets with the cables that came with them (B1, B2)."] },
-  { t: "slip rings", scope: "core", view: [0.2, -1, 0.3], add: (p) => /^slipring/.test(p.id),
-    parts: "2 capsule slip rings 12.5 mm, 6 wire",
-    do: ["Press one slip ring into each end of the axle bore, body in the spine, turning end pointing out.",
-         "On the core side, solder the leads of each ring to a three-pin servo plug and one signal wire (S1 to S6 in the wire list) and plug it into the free socket of that side's drive servo."] },
+  { t: "power: protection board, switch and finger tab", scope: "core", view: [-0.3, 1, 0.8], add: (p) => /^bms$|^powerboard$|^switch/.test(p.id),
+    parts: "3S protection and balance board, electronic switch board, miniature slide switch, printed finger tab, 4 screws M2.5 x 6 with nuts",
+    do: ["Screw the protection board and the electronic switch board flat to the spine, either side of the accelerometer.",
+         "Push the slide switch into the notch at the very top of the spine rim and solder its two wires to the outside-switch pads of the switch board (P4).",
+         "Press the printed tab onto the switch lever. It stands up in the gap between the tyres, 2.5 mm below the tread, where a fingertip can slide it. The core always hangs upright, so the tab is always at the top.",
+         "Wire battery to protection board to switch board to the driver board's power plug (P1 to P3), and plug the battery's balance lead into the protection board. Leave the slide switch off."] },
+  { t: "axle hubs and slip rings", scope: "core", view: [0.2, -1, 0.3], add: (p) => /^slipring|^axle_hub/.test(p.id),
+    parts: "2 axle hubs, 2 capsule slip rings 12.5 mm 6 wire, 3 screws M3 x 45 with nyloc nuts, 2 set screws M3 x 6",
+    do: ["Put one hub on each side of the spine, on the axle line, and clamp both with three long M3 screws that pass through the spine.",
+         "Slide a slip ring into each hub, turning end pointing out, with its fixed leads coming out of the slot at the base of the hub. Pinch the ring with the set screw: just snug, the body is thin.",
+         "Solder the fixed leads of each ring to a three-pin servo plug (S1 to S5) and plug it into the free socket of that side's drive servo.",
+         "Join wire 6 of both rings to one jumper and plug it onto the signal pin of the driver board's RGB port (S6). Both heads move together, so they share one signal."] },
   { t: "half shell, tyre ring and tread", scope: "half", view: [0.5, 1, 0.3], add: (p) => /^pod_|^tire_|^tread_|^tail_weight|^sternum/.test(p.id),
     parts: "half shell, tyre ring, tread band, tail weight, sternum strip, 8 screws M3 x 16 with nuts, 1 screw M3 x 10",
     do: ["Build two halves, mirror images of each other. The view shows the left one from the outside.",
          "Drop eight M3 nuts into the pockets of the tyre ring, then screw the half shell's flange to it with eight M3 x 16 screws.",
+         "The ring has 154 teeth inside and a lip with four gaps on its inner edge: that lip is the twist-lock.",
          "Stretch the tread band over the ring. The stripes point the same way on both halves when seen from the front, making a chevron.",
          "Screw the tail weight inside the rear of the fender."] },
   { t: "yaw servos", scope: "half", view: [0.5, 1, 0.3], add: (p) => /^yaw_servo/.test(p.id),
@@ -68,39 +78,49 @@ const STEPS = [
     parts: "per half: micro servo, shelf, cowl, neck, half head, visor, eye lens, LED, 2 screws M3 x 8 with nuts, 2 screws M2 x 8",
     do: ["Screw the shelf to the top front of the fender and the micro servo to the shelf.",
          "Push the LED into the eye lens from behind, run its two wires down the neck, and clip the visor and eye into the half head.",
-         "Press the neck onto the micro servo horn with the head stowed, tucked back inside the ball (the shell is drawn see-through here), then fit the cowl over the servo."] },
-  { t: "wire the half", scope: "half", view: [0.5, 1, 0.3], add: () => false, glow: (p) => /servo/.test(p.type),
-    parts: "3 servo cables, 5 V regulator, 220 ohm resistor, the loose end of a slip ring",
+         "Press the neck onto the micro servo horn with the head stowed, tucked back inside the ball (the shell is drawn see-through here), then fit the cowl over the servo.",
+         "The head has two natural stops: stowed, the neck rests on the cowl; out, the two half heads meet on the centre line. Set the servo travel in software 3 degrees short of each so it never pushes against them."] },
+  { t: "wire the half", scope: "half", view: [-0.5, 1, 0.5], add: (p) => /^ubec|^charge_jack/.test(p.id), glow: (p) => /servo/.test(p.type),
+    parts: "3 servo cables, 5 V regulator, 220 ohm resistor, charge socket (left half only), 6 small cable ties",
     do: ["Chain the four leg servos with the cables that came with them: front yaw, front lift, rear yaw, rear lift (H1 to H3).",
-         "Stick the 5 V regulator inside the fender. Its input taps 12 V and ground; its output feeds the micro servo and, through the resistor, the eye LED (H4 to H8).",
+         "Stick the 5 V regulator to the fender above the pylon, toward the rear. Its input taps 12 V and ground; its output feeds the micro servo and, through the resistor, the eye LED (H4 to H10).",
+         "Left half only: push the charge socket's wires through the hole in the fender, upper rear, fix the socket there and join it to 12 V and ground (C1, C2).",
          "Leave a three-pin socket and one signal socket hanging at the centre of the half for the slip ring.",
-         "Tie the cables to the pylon so nothing can reach the folded legs."] },
+         "Cable path: everything runs along the fender face and up the back wall of the pylon, tied at three points each side. Nothing may hang below the pylon, where the legs fold.",
+         "The slip ring's turning leads come through the centre hole of the fender and are tied to the pylon: that tie is what turns the ring."] },
   { t: "join the halves to the core", scope: "all", view: [1, -0.9, 0.45], add: () => false, glow: (p) => /^pod_|^tire_/.test(p.id),
     parts: "the core, both halves",
-    do: ["Plug the slip ring into the half, then seat the half so the groove inside its tyre ring rides on the core's four bearings on that side and the ring gear meshes with the pinion.",
+    do: ["Feed the slip ring's turning leads through the centre hole of the fender and plug them in.",
+         "Turn the half until the four gaps in its lip line up with the four bearings. Because the lower bearings sit closer together, this happens at one angle only: the mark on the lip goes to the top.",
+         "Push the half on until the bearings are inside the groove and the teeth slide into the pinion, then turn it a quarter turn. It is now locked: at any other angle at least two bearings are behind the lip.",
          "Do the same on the other side.",
-         "This fit is the least finished part of the design: how the ring gets over the bearings, and how stiff it is when standing, is not worked out yet."] },
+         "The firmware never parks a half at the release angle, and passes through it only while rolling. Not yet tested: how stiff the two halves are on four bearings each when the robot stands on its legs."] },
   { t: "first power-up", scope: "all", view: [1, -0.9, 0.45], add: () => false, glow: (p) => p.id === "controller" || p.id === "imu" || p.id === "battery",
     parts: "a stand that holds the ball off the table",
-    do: ["On the stand, legs folded, plug in the battery. Scan the bus: ten servos must answer, each with its own number.",
+    do: ["First, with a meter: plug the charger into the charge socket with the slide switch on and check 12.6 V arrives at the protection board's output pads. Current has to pass backward through the driver board and the switch board; if either blocks it, run two extra wires from the slip ring plug straight to the protection board.",
+         "On the stand, legs folded, slide the tab to on. Scan the bus: ten servos must answer, each with its own number.",
          "Read the accelerometer: tilt the core by hand and check forward and back read with opposite signs.",
          "Set the software limits before moving anything: yaw 0 to 48 degrees, lift 0 to 106 degrees, and no yaw below a lift of the interlock table in the README.",
-         "Turn each half slowly. The core should hang still while the shell turns round it."] },
+         "Turn each half slowly. The core should hang still while the shell turns round it.",
+         "To charge: stand the robot up, open the rear left petal by hand or by command, and plug a 12.6 V 3S charger (1 to 2 A) into the socket. The slide switch stays on while charging."] },
 ];
 
 // ---------------------------------------------------------------- wires
 const WIRES = [
-  ["P1", "battery XT60", "inline switch, then the driver board's DC socket (5.5 x 2.1 mm plug)", "red and black, 18 AWG", "12 V for everything"],
-  ["B1", "driver board, bus socket 1", "drive servo 1 (left)", "3-pin servo cable, in the servo box", "12 V, ground, bus data"],
-  ["B2", "driver board, bus socket 2", "drive servo 2 (right)", "3-pin servo cable", "12 V, ground, bus data"],
-  ["J1", "accelerometer VCC", "driver board 3V3", "jumper, red", "sensor power"],
-  ["J2", "accelerometer GND", "driver board GND", "jumper, black", "sensor ground"],
-  ["J3", "accelerometer SDA", "driver board GPIO 21 (SDA)", "jumper, blue", "I2C data, shared with the board's display"],
-  ["J4", "accelerometer SCL", "driver board GPIO 22 (SCL)", "jumper, yellow", "I2C clock"],
+  ["P1", "battery XT60", "protection board B+ and B-; balance lead to its balance plug", "red and black 16 AWG, plus the pack's own balance lead", "battery, protected"],
+  ["P2", "protection board P+ and P-", "electronic switch board, input", "red and black, 16 AWG", "12 V, switched next"],
+  ["P3", "electronic switch board, output", "driver board DC socket (5.5 x 2.1 mm plug)", "red and black, 18 AWG", "12 V for everything"],
+  ["P4", "slide switch, 2 legs", "electronic switch board, outside-switch pads", "2 thin wires, 26 AWG", "on or off"],
+  ["B1", "driver board, bus socket", "drive servo 1 (left)", "3-pin servo cable, in the servo box", "12 V, ground, bus data"],
+  ["B2", "driver board, bus socket", "drive servo 2 (right)", "3-pin servo cable", "12 V, ground, bus data"],
+  ["J1", "accelerometer VCC", "display pin VCC (3.3 V)", "jumper, red, soldered", "sensor power"],
+  ["J2", "accelerometer GND", "display pin GND", "jumper, black, soldered", "sensor ground"],
+  ["J3", "accelerometer SDA", "display pin SDA (GPIO 21)", "jumper, blue, soldered", "I2C data"],
+  ["J4", "accelerometer SCL", "display pin SCL (GPIO 22)", "jumper, yellow, soldered", "I2C clock"],
   ["S1, S2", "drive servo's second socket, 12 V pin", "slip ring wires 1 and 2", "two ring wires in parallel", "12 V into the half, 2 A per wire"],
   ["S3, S4", "drive servo's second socket, ground pin", "slip ring wires 3 and 4", "two ring wires in parallel", "ground"],
   ["S5", "drive servo's second socket, data pin", "slip ring wire 5", "one ring wire", "servo bus"],
-  ["S6", "driver board, a free GPIO pad (one per side)", "slip ring wire 6", "jumper, white", "head servo signal"],
+  ["S6", "driver board RGB port, signal pin (GPIO 23)", "wire 6 of both slip rings", "one jumper, white, split in two", "head servo signal, both heads"],
   ["H1", "slip ring, turning end (wires 1 to 5)", "front yaw servo", "3-pin plug soldered to the ring leads", "12 V, ground, bus data"],
   ["H2", "front yaw servo", "front lift servo", "3-pin servo cable", "bus chain"],
   ["H3", "front lift servo", "rear yaw servo, then rear lift servo", "2 servo cables, one may need a 20 cm extension", "bus chain"],
@@ -108,6 +128,7 @@ const WIRES = [
   ["H6, H7", "5 V regulator output", "micro servo red and brown", "2 short wires", "head servo power"],
   ["H8", "slip ring wire 6", "micro servo orange", "1 wire", "head servo signal"],
   ["H9, H10", "5 V regulator output, through a 220 ohm resistor", "eye LED", "2 thin wires down the neck", "the eye is lit whenever the robot is on"],
+  ["C1, C2", "charge socket (left half only)", "12 V and ground at the slip ring plug", "2 wires, 20 AWG", "12.6 V in, when charging"],
 ];
 const tb = $("#wires tbody");
 for (const w of WIRES) tb.insertAdjacentHTML("beforeend", "<tr>" + w.map((c, i) => `<td${i === 0 ? ' class="id"' : ""}>${c}</td>`).join("") + "</tr>");
@@ -118,10 +139,10 @@ for (const w of WIRES) tb.insertAdjacentHTML("beforeend", "<tr>" + w.map((c, i) 
   const box = (x, y, w, h, label, sub, cls = "") => o.push(`<g class="bx ${cls}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5"/><text x="${x + w / 2}" y="${y + h / 2 - (sub ? 3 : -4)}">${label}</text>${sub ? `<text class="sub" x="${x + w / 2}" y="${y + h / 2 + 12}">${sub}</text>` : ""}</g>`);
   const wire = (pts, cls, label, lx, ly) => { o.push(`<polyline class="w ${cls}" points="${pts.map((p) => p.join(",")).join(" ")}"/>`); if (label) o.push(`<text class="wl" x="${lx}" y="${ly}">${label}</text>`); };
   o.push(`<rect class="zone" x="330" y="20" width="340" height="560" rx="8"/><text class="zt" x="500" y="42">core (hangs still)</text>`);
-  box(440, 60, 120, 44, "battery", "3S, 11.1 V"); box(440, 128, 120, 34, "switch");
-  box(410, 196, 180, 62, "ESP32 servo driver", "bus x2, I2C, free GPIO", "hot");
+  box(440, 52, 120, 34, "battery", "3S, 11.1 V"); box(425, 100, 150, 32, "protection board", "3S, balance"); box(425, 146, 150, 32, "switch board", "+ slide switch at the rim");
+  box(410, 196, 180, 62, "ESP32 servo driver", "bus, I2C, RGB port", "hot");
   box(440, 296, 120, 44, "accelerometer", "MPU6050", "hot");
-  wire([[500, 104], [500, 128]], "pwr"); wire([[500, 162], [500, 196]], "pwr", "P1", 508, 184);
+  wire([[500, 86], [500, 100]], "pwr", "P1", 508, 97); wire([[500, 132], [500, 146]], "pwr", "P2", 508, 143); wire([[500, 178], [500, 196]], "pwr", "P3", 508, 191);
   wire([[470, 258], [470, 296]], "sig"); wire([[490, 258], [490, 296]], "sig"); wire([[510, 258], [510, 296]], "sig"); wire([[530, 258], [530, 296]], "sig", "J1 to J4", 540, 282);
   for (const s of [-1, 1]) {
     const L = s < 0, X = (x) => 500 + s * x, name = L ? "left" : "right", n = L ? 10 : 20;
@@ -131,7 +152,7 @@ for (const w of WIRES) tb.insertAdjacentHTML("beforeend", "<tr>" + w.map((c, i) 
     wire([[X(90), 227], [X(120), 227], [X(120), 386]], "bus", L ? "B1" : "B2", X(120) + (L ? -24 : 8), 320);
     box(bx(40, 110), 470, 110, 40, "slip ring", "6 wires");
     wire([[X(95), 436], [X(95), 470]], "bus", L ? "S1 to S5" : "S1 to S5", X(95) + (L ? -62 : 8), 458);
-    wire([[X(90), 240], [X(160), 240], [X(160), 500], [X(150), 500]], "sig", "S6", X(160) + (L ? -22 : 6), 360);
+    wire([[X(90), 246], [X(160), 246], [X(160), 500], [X(150), 500]], "sig", "S6", X(160) + (L ? -22 : 6), 360);
     const hx = (x) => X(190 + x);
     wire([[X(150), 490], [X(250), 490], [X(250), 100]], "bus", "H1", X(250) + (L ? 6 : -22), 470);
     const sv = ["front yaw " + (n + 1), "front lift " + (n + 2), "rear yaw " + (n + 3), "rear lift " + (n + 4)];
@@ -142,10 +163,11 @@ for (const w of WIRES) tb.insertAdjacentHTML("beforeend", "<tr>" + w.map((c, i) 
     wire([[X(380), 330], [X(380), 280]], "pwr5", "H6, H7", X(380) + (L ? -52 : 8), 312);
     wire([[X(150), 506], [X(470), 506], [X(470), 260], [X(450), 260]], "sig", "H8", X(430), 500);
     box(bx(330, 120), 160, 120, 34, "eye LED", "+ 220 ohm");
+    if (L) { box(bx(330, 120), 446, 120, 34, "charge socket", "5.5 x 2.1 mm"); wire([[X(390), 446], [X(390), 420]], "pwr", "C1, C2", X(390) + 8, 438); }
     wire([[X(410), 330], [X(410), 300], [X(462), 300], [X(462), 177], [X(450), 177]], "pwr5", "H9, H10", X(400) + (L ? -4 : -44), 222);
   }
   o.push(`<g class="key"><line class="w pwr" x1="356" y1="553" x2="386" y2="553"/><text x="392" y="557">12 V and ground</text><line class="w bus" x1="356" y1="569" x2="386" y2="569"/><text x="392" y="573">servo bus</text><line class="w pwr5" x1="520" y1="553" x2="550" y2="553"/><text x="556" y="557">5 V</text><line class="w sig" x1="520" y1="569" x2="550" y2="569"/><text x="556" y="573">signal</text></g>`);
-  $("#diagram").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wiring diagram: battery, switch, driver board and accelerometer in the core; a drive servo and slip ring on each side; four leg servos, a 5 volt regulator, a head servo and an eye LED in each half">${o.join("")}</svg>`;
+  $("#diagram").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Wiring diagram: battery, protection board, switch board, driver board and accelerometer in the core; a drive servo and slip ring on each side; four leg servos, a 5 volt regulator, a head servo and an eye LED in each half">${o.join("")}</svg>`;
 })();
 
 // ---------------------------------------------------------------- step text

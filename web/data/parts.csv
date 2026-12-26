@@ -2,9 +2,9 @@ qty,part,how it is made,material or spec,size mm,mass each g,note
 4,Petal shell,"3D print, 0.2 mm, shell side up on tree supports","Hyper PLA (or PLA+, PETG)",177.6 x 119.2 x 90,76.2,"Outer skin and foot. Two as drawn, two mirrored. Bolts to the spar flange with three M3 screws."
 4,Petal ring inlay,"3D print flat, press fit","PLA, orange",36.3 x 34.4 x 33.6,0.6,Second-colour ring so the roll reads from across the room.
 4,Leg spar,"3D print on its side, 4 walls, 40% fill","Hyper PLA (or PLA+, PETG)",117.6 x 112.7 x 17,9.3,Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.
-4,Yaw yoke,"3D print, 4 walls, 40% fill","Hyper PLA (or PLA+, PETG)",122.5 x 47.8 x 36.8,16.5,Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.
-2,"Half shell (fender, belly, pylon)","3D print, fender face down","Hyper PLA (or PLA+, PETG)",241.9 x 241.9 x 81.1,167.5,"The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored."
-2,Tyre ring with internal gear,3D print as a ring,PETG,252 x 252 x 26,131.5,"Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange."
+4,Yaw yoke,"3D print, 4 walls, 40% fill","Hyper PLA (or PLA+, PETG)",123 x 47.8 x 36.8,10.5,Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.
+2,"Half shell (fender, belly, pylon)","3D print, fender face down","Hyper PLA (or PLA+, PETG)",241.9 x 241.9 x 81.1,167.4,"The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored."
+2,Tyre ring with internal gear,3D print as a ring,PETG,252 x 252 x 26,118.0,"Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange."
 2,"Tread band, angled grooves","3D print as a ring, stretch over the tyre ring",TPU 95A,252.6 x 252.6 x 22,16.5,"45 degree slots through a 1 mm band, black ring showing through. Left and right are mirror images, so the pair reads as a chevron and shows which half is turning which way."
 2,Half head,"3D print, flat face down","Hyper PLA (or PLA+, PETG)",54 x 41.3 x 31.8,29.9,Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.
 2,Neck,"3D print, flat side down","Hyper PLA (or PLA+, PETG)",63.7 x 29.1 x 12.9,7.2,A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.
@@ -19,20 +19,30 @@ qty,part,how it is made,material or spec,size mm,mass each g,note
 4,Thigh panel,3D print flat,"Hyper PLA (or PLA+, PETG)",69.6 x 64 x 13,3.8,"Body panel on the upper spar. Thickens it outward only, so the inner edge still clears the belly rim."
 4,Shin panel,3D print flat,"Hyper PLA (or PLA+, PETG)",62.6 x 27.6 x 9.1,5.9,"Body panel on the lower spar, down to the ankle."
 4,Shoulder shield,3D print,"Hyper PLA (or PLA+, PETG)",63.9 x 33.1 x 29.8,6.1,Rides on the yoke and covers the yaw and lift servos from outside and from the front.
-1,Spine plate,"3D print flat, 100% fill","Hyper PLA (or PLA+, PETG)",212 x 212 x 4,85.7,"The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts."
+1,Spine plate,"3D print flat, 100% fill","Hyper PLA (or PLA+, PETG)",212 x 211.8 x 4,85.5,"The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts."
 1,Battery tray,3D print,"Hyper PLA (or PLA+, PETG)",112 x 38 x 29.2,13.5,Holds the battery under the axle.
-2,"Drive pinion, 40 tooth","3D print, 100% fill",PETG or nylon,59.6 x 59.6 x 14,19.8,Module 1.5. Screws to the drive-servo horn.
+2,"Drive pinion, 40 tooth","3D print, 100% fill",PETG or nylon,62.9 x 62.9 x 11,15.6,Module 1.5. Screws to the drive-servo horn.
 8,ST3215 bus servo (legs),buy,"Waveshare ST3215, 12 V, 30 kg.cm, 45 rpm",45.2 x 35 x 24.7,55.0,"Four yaw, four lift. 45.2 x 24.7 x 35 mm, serial bus, position feedback."
 2,ST3215-HS bus servo (drive),buy,"Waveshare ST3215-HS, 12 V, 20 kg.cm, 106 rpm",45.2 x 35 x 24.7,55.0,Wheel mode. One per rolling half. Same case as the leg servo.
 10,"Servo horn, 25 mm metal",buy,comes with each servo,25 x 25 x 4.7,0.0,Four M3 on a 14 mm circle.
 4,Servo rear idler horn,buy,comes with each servo,20 x 20 x 4.2,0.0,Supports the yoke on the back of the yaw servo.
 8,625-2RS ball bearing,buy,5 x 16 x 5 mm,16 x 16 x 5,3.5,Eight carry the two tyre rings on the spine ears.
 4,"Bearing axle, M5 x 30",buy,button screw and nyloc nut,25 x 5 x 5,3.7,"One through each spine ear, a bearing each side."
-1,"Battery, 3S LiPo 2200 mAh",buy,"about 105 x 34 x 24 mm, XT60",105 x 34 x 24,185.0,Sits low in the core; part of the pendulum weight.
-1,Servo driver board with ESP32,buy,Waveshare serial bus servo driver,65 x 30 x 10,25.0,Add an IMU (MPU6050 or similar) for swing damping.
+1,"Battery, 3S LiPo 2200 mAh",buy,"about 105 x 34 x 24 mm, XT60",105 x 34 x 24,185.0,Sits low in the core; part of the pendulum weight. Its balance lead plugs into the protection board.
+1,Servo driver board with ESP32,buy,Waveshare serial bus servo driver,65 x 30 x 10,25.0,"Servo bus on GPIO 18 and 19, display and accelerometer on I2C (GPIO 21, 22), head servo signal from the RGB port (GPIO 23): numbers from the firmware Waveshare publishes for this board."
 1,Accelerometer and gyro (IMU),buy,"MPU6050 breakout, 21 x 16 mm, I2C",21 x 16 x 2.5,25.0,Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.
+2,Axle hub,"3D print, bore upright","Hyper PLA (or PLA+, PETG)",25 x 25 x 19,4.3,"One each side of the spine, on the axle line. Holds the slip ring with a set screw; a slot lets its fixed leads out along the spine. Three long screws clamp both hubs through the spine."
+1,"Battery protection and balance board, 3S",buy,"3S 12.6 V BMS with balance, 10 A or more",50 x 16 x 3.5,25.0,Between the battery and everything else. It lets the pack be charged at 12.6 V through the charge socket and stops over-discharge.
+1,Electronic power switch,buy,"MOSFET switch board, 16 A or more, with pads for an outside switch",23 x 15 x 4,25.0,Carries the full current. The small slide switch only tells it on or off.
+1,"Slide switch, miniature",buy,"SS12D00 or SS12F15, under 4 mm thick",8.6 x 4.9 x 3.7,25.0,"Sits in a notch at the top of the spine rim, in the gap between the tyres. The core always hangs upright, so the switch is always at the top."
+1,Switch finger tab,3D print flat,"Hyper PLA (or PLA+, PETG)",15.4 x 6.4 x 2.8,0.1,"Presses onto the slide switch lever and stands up between the tyres, 2.5 mm below the tread, so a fingertip can slide it."
+1,Charge socket,buy,5.5 x 2.1 mm panel socket,12.9 x 11 x 11,25.0,"In the left half, inside the rear leg bay: open the rear left petal to reach it. Wired to the 12 V line, so charging current goes through the slip ring to the protection board."
+2,5 V regulator,buy,"UBEC, 3 A",30 x 12 x 7.9,25.0,"One in each half, stuck to the fender above the pylon. Feeds the head servo and the eye LED."
 2,Steel keel stack,laser cut,"mild steel, 3 x 3 mm plates each side",104.6 x 38.5 x 9,92.0,"Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws."
-2,"Capsule slip ring, 12.5 mm, 6 wire",buy,2 A per circuit,25 x 12.5 x 12.5,12.0,Carries 12 V and the servo bus from the core into each rolling half.
+2,"Capsule slip ring, 12.5 mm, 6 wire",buy,2 A per circuit,25 x 12.5 x 12.5,12.0,"Carries 12 V, the servo bus and the head signal from the core into each rolling half. Held in an axle hub."
+3,M3 x 45 socket screw + nyloc nut,buy,,,,both axle hubs clamped through the spine
+2,M3 x 6 set screw (cuts its own thread),buy,,,,slip ring body held in its axle hub
+4,M2.5 x 6 screw + nut,buy,,,,battery protection board and electronic switch to the spine
 3,M4 x 30 socket screw + nyloc nut,buy,,,,steel keel plates clamped through the spine
 2,"capsule slip ring 12.5 mm, 6 wire",buy,,,,"power + servo bus from the core to each rolling half, on the axle line"
 4,M5 x 30 button screw + nyloc nut,buy,,,,tyre support bearings (625-2RS x8) on spine ears

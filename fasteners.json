@@ -1,6 +1,21 @@
 [
  {
   "qty": 3,
+  "spec": "M3 x 45 socket screw + nyloc nut",
+  "joint": "both axle hubs clamped through the spine"
+ },
+ {
+  "qty": 2,
+  "spec": "M3 x 6 set screw (cuts its own thread)",
+  "joint": "slip ring body held in its axle hub"
+ },
+ {
+  "qty": 4,
+  "spec": "M2.5 x 6 screw + nut",
+  "joint": "battery protection board and electronic switch to the spine"
+ },
+ {
+  "qty": 3,
   "spec": "M4 x 30 socket screw + nyloc nut",
   "joint": "steel keel plates clamped through the spine"
  },

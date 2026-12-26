@@ -62,9 +62,9 @@ See `web/data/parts.csv` (generated). 8x ST3215, 2x ST3215-HS, 2x MG90S-class mi
 8x 625-2RS bearings, 2x 12.5 mm 6-wire slip rings, 6x 3 mm steel keel plates, 2x steel tail weights, screws and nuts. No glue, no inserts.
 
 ## Known gaps
-- STLs in `stl/` are drafts: 26 of 36 are closed meshes; the necks, petals, half shells, thigh panels and yokes still need mesh repair (listed in `stl/README.md`).
-- Ring gear teeth are not modelled. Head-servo hard stops, wiring paths, battery door and charge port are not designed.
-- Each half is carried only by 4 bearings in its tyre-ring groove; fit, assembly order and stiffness when walking are not worked out.
+- STLs in `stl/`: all 38 files are closed meshes (checked by `stl_readme.py`, which also welds and repairs at export). None has been sliced or printed.
+- Designed on Dec 25 for the build guide, none of it tested: involute teeth on the tyre rings (154) and pinions (40); a twist-lock lip on each tyre ring with four gaps that meet the four bearings at one angle only (bearings at 45, 135, 232, 308 degrees); axle hubs that hold the slip rings; a slide switch with a finger tab in the gap between the tyres, driving an electronic switch board; a 3S protection board; a charge socket in the left half (charging current runs back through the slip ring: check with a meter that the driver board and switch board pass it); 5 V regulators on the fenders; cable path up the pylon back wall.
+- Each half is carried only by 4 bearings in its tyre-ring groove; stiffness when walking is not worked out. The twist-lock releases at one angle per turn: firmware must never park there.
 - Stability margin is down to 7.7 mm with the head forward: heavier tail weights or a body shift tweak are worth doing before a build.
 - Amazon lists both servos and the driver board (links in `stl/README.md`); prices and stock not checked.
 

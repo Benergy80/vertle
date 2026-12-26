@@ -30,7 +30,7 @@
   <div class="text">
     <section class="intro">
       <h1>build it</h1>
-      <p>fifteen steps, in the order the parts go together. the picture follows the step you are reading: new parts in colour, parts already on in pale grey. drag to turn it.</p>
+      <p>sixteen steps, in the order the parts go together. the picture follows the step you are reading: new parts in colour, parts already on in pale grey. drag to turn it.</p>
       <p class="soft">this is a design draft. nothing here has been built or test-fitted yet, so read it as the intended order, not as a tested manual. download <a href="vertle_stl.zip" download>all the stl files as one zip</a>; the shopping list with links is in the <a href="https://github.com/Benergy80/vertle/tree/main/stl">stl folder</a>. print in Hyper PLA, pinions in PETG or nylon.</p>
       <table class="mini"><thead><tr><th>servo number</th><th>job</th><th>model</th><th>mode</th></tr></thead><tbody>
       <tr><td>1</td><td>drive, left</td><td>ST3215-HS</td><td>wheel</td></tr>
@@ -49,10 +49,10 @@
     <section id="steps"></section>
     <section id="wiring">
       <h2>wiring</h2>
-      <p>every wire in the robot. the core holds the battery, the driver board and the accelerometer; each rolling half gets power, the servo bus and one signal wire through its slip ring.</p>
+      <p>every wire in the robot. the core holds the battery, the driver board and the accelerometer; each rolling half gets power, the servo bus and one signal wire through its slip ring. charging comes in through a socket in the left half.</p>
       <div id="diagram"></div>
       <table id="wires" class="mini"><thead><tr><th>wire</th><th>from</th><th>to</th><th>what it is</th><th>carries</th></tr></thead><tbody></tbody></table>
-      <p class="soft">pin numbers 21 and 22 for the accelerometer are the I2C pins Waveshare's example code uses for the board's display; check them, and pick the two free pads for the head signal, against the board's schematic before soldering. if the board has no free pads broken out, use Waveshare's larger general driver board for robots instead: it has the accelerometer built in and spare pins on a header. no firmware has been written yet.</p>
+      <p class="soft">pin numbers are the ones in the firmware Waveshare publishes for this board: servo bus on GPIO 18 and 19, display on 21 and 22, RGB port on 23. the accelerometer is soldered to the display's own four pins because the board has no other I2C connector that its documents show. the board's schematic could not be read to confirm, so check with a meter before soldering. no firmware for vertle has been written yet.</p>
       <p class="soft">each leg servo can draw 2.7 A when stalled and each slip ring wire is rated 2 A, which is why power and ground each use two ring wires. four servos stalling at once in one half would still exceed that, so the firmware must limit servo torque.</p>
     </section>
   </div>

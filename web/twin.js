@@ -93,6 +93,8 @@ const EX = {
   tray: () => [3, [0, 0, -150]],
   controller: () => [3, [0, 0, 128]],
   imu: () => [3, [-70, 40, 60]],
+  hub: (s) => [3, [0, s * 62, 0]], bms: () => [3, [80, 40, 60]], powerboard: () => [3, [-120, 40, 30]],
+  switch: () => [3, [0, 0, 150]], switchtab: () => [3, [0, 0, 185]], jack: (s) => [2, [-70, s * 150, 80]], ubec: (s) => [2, [-30, s * 150, 110]],
   bearing: (s) => [3, [0, s * 10, 0]],
   bearing_bolt: () => [3, [0, 0, 0]],
   spine: () => [3, [0, 0, 0]],
@@ -201,7 +203,7 @@ const PREF = ["head_L", "visor_L", "neck_L", "head_cowl_L", "sternum_R", "head_s
 const SHORT = { servo_leg: "leg servo", servo_drive: "drive servo", horn: "servo horn", idler: "idler horn", bearing_bolt: "bearing axle", pod: "half shell",
   tire: "tyre ring", tread: "tread band", petal: "petal", badge: "ring inlay", spar: "leg spar", yoke: "yaw yoke", spine: "spine plate", tray: "battery tray", pinion: "drive pinion",
   head: "half head", visor: "visor", neck: "neck arm", headservo: "head servo", thigh: "thigh panel", shin: "shin panel", shield: "shoulder shield", tailweight: "tail weight", headmount: "servo shelf", eye: "eye", headcowl: "servo cowl", sternum: "sternum", marking: "marking",
-  imu: "accelerometer", bearing: "bearing", battery: "battery", controller: "controller", keel: "steel keel", slipring: "slip ring" };
+  imu: "accelerometer", hub: "axle hub", bms: "battery protection", powerboard: "power switch board", switch: "slide switch", switchtab: "switch tab", jack: "charge socket", ubec: "5 V regulator", bearing: "bearing", battery: "battery", controller: "controller", keel: "steel keel", slipring: "slip ring" };
 for (const n of PREF) {
   const o = node(n); if (!o) continue;
   const it = labels.add(o, n.startsWith("lift_servo") ? "lift servo" : n.startsWith("yaw_servo_FL") && n.length === 12 ? "yaw servo" : SHORT[o.userData.type]);

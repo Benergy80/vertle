@@ -46,11 +46,18 @@ CAT = {
     'idler':   dict(label='Servo rear idler horn', cls='buy', material='comes with each servo', process='buy', note='Supports the yoke on the back of the yaw servo.'),
     'bearing': dict(label='625-2RS ball bearing', cls='buy', material='5 x 16 x 5 mm', process='buy', note='Eight carry the two tyre rings on the spine ears.'),
     'bearing_bolt': dict(label='Bearing axle, M5 x 30', cls='buy', material='button screw and nyloc nut', process='buy', note='One through each spine ear, a bearing each side.'),
-    'battery': dict(label='Battery, 3S LiPo 2200 mAh', cls='buy', material='about 105 x 34 x 24 mm, XT60', process='buy', note='Sits low in the core; part of the pendulum weight.'),
-    'controller': dict(label='Servo driver board with ESP32', cls='buy', material='Waveshare serial bus servo driver', process='buy', note='Add an IMU (MPU6050 or similar) for swing damping.'),
+    'battery': dict(label='Battery, 3S LiPo 2200 mAh', cls='buy', material='about 105 x 34 x 24 mm, XT60', process='buy', note='Sits low in the core; part of the pendulum weight. Its balance lead plugs into the protection board.'),
+    'controller': dict(label='Servo driver board with ESP32', cls='buy', material='Waveshare serial bus servo driver', process='buy', note='Servo bus on GPIO 18 and 19, display and accelerometer on I2C (GPIO 21, 22), head servo signal from the RGB port (GPIO 23): numbers from the firmware Waveshare publishes for this board.'),
     'imu':     dict(label='Accelerometer and gyro (IMU)', cls='buy', material='MPU6050 breakout, 21 x 16 mm, I2C', process='buy', note='Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.'),
+    'hub':     dict(label='Axle hub', cls='print', material=PETG, process='3D print, bore upright', note='One each side of the spine, on the axle line. Holds the slip ring with a set screw; a slot lets its fixed leads out along the spine. Three long screws clamp both hubs through the spine.'),
+    'bms':     dict(label='Battery protection and balance board, 3S', cls='buy', material='3S 12.6 V BMS with balance, 10 A or more', process='buy', note='Between the battery and everything else. It lets the pack be charged at 12.6 V through the charge socket and stops over-discharge.'),
+    'powerboard': dict(label='Electronic power switch', cls='buy', material='MOSFET switch board, 16 A or more, with pads for an outside switch', process='buy', note='Carries the full current. The small slide switch only tells it on or off.'),
+    'switch':  dict(label='Slide switch, miniature', cls='buy', material='SS12D00 or SS12F15, under 4 mm thick', process='buy', note='Sits in a notch at the top of the spine rim, in the gap between the tyres. The core always hangs upright, so the switch is always at the top.'),
+    'switchtab': dict(label='Switch finger tab', cls='print', material=PETG, process='3D print flat', note='Presses onto the slide switch lever and stands up between the tyres, 2.5 mm below the tread, so a fingertip can slide it.'),
+    'jack':    dict(label='Charge socket', cls='buy', material='5.5 x 2.1 mm panel socket', process='buy', note='In the left half, inside the rear leg bay: open the rear left petal to reach it. Wired to the 12 V line, so charging current goes through the slip ring to the protection board.'),
+    'ubec':    dict(label='5 V regulator', cls='buy', material='UBEC, 3 A', process='buy', note='One in each half, stuck to the fender above the pylon. Feeds the head servo and the eye LED.'),
     'keel':    dict(label='Steel keel stack', cls='cut', material='mild steel, 3 x 3 mm plates each side', process='laser cut', note='Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws.'),
-    'slipring': dict(label='Capsule slip ring, 12.5 mm, 6 wire', cls='buy', material='2 A per circuit', process='buy', note='Carries 12 V and the servo bus from the core into each rolling half.'),
+    'slipring': dict(label='Capsule slip ring, 12.5 mm, 6 wire', cls='buy', material='2 A per circuit', process='buy', note='Carries 12 V, the servo bus and the head signal from the core into each rolling half. Held in an axle hub.'),
 }
 def type_of(n):
     if n.startswith('mark_'): return 'marking'
@@ -66,6 +73,11 @@ def type_of(n):
     if n.startswith('drive_servo'): return 'servo_drive'
     if n.startswith('yaw_servo') or n.startswith('lift_servo'): return 'servo_leg'
     if n.startswith('bearing_bolt'): return 'bearing_bolt'
+    if n.startswith('axle_hub'): return 'hub'
+    if n.startswith('switch_tab'): return 'switchtab'
+    if n.startswith('charge_jack'): return 'jack'
+    for k in ('bms', 'powerboard', 'switch', 'ubec'):
+        if n.startswith(k): return k
     for k in ('head', 'neck', 'visor', 'eye', 'shield', 'petal', 'badge', 'spar', 'yoke', 'pod', 'tread', 'tire', 'spine', 'tray', 'pinion', 'bearing', 'battery', 'controller', 'imu', 'keel', 'slipring'):
         if n.startswith(k): return k
     raise KeyError(n)

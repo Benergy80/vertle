@@ -6,23 +6,47 @@ H = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(H, 'stl')
 idx = json.load(open(os.path.join(S, 'index.json'))); data = json.load(open(os.path.join(H, 'web', 'data', 'parts.json')))
 T = data['types']
 def type_of(n):
-    for pre, t in (('head_servo', 'headservo'), ('head_mount', 'headmount'), ('head_cowl', 'headcowl'), ('sternum', 'sternum'), ('tail_weight', 'tailweight'),
+    for pre, t in (('axle_hub', 'hub'), ('switch_tab', 'switchtab'), ('head_servo', 'headservo'), ('head_mount', 'headmount'), ('head_cowl', 'headcowl'), ('sternum', 'sternum'), ('tail_weight', 'tailweight'),
                    ('spar_thigh', 'thigh'), ('spar_shin', 'shin'), ('badge', 'badge'), ('petal', 'petal'), ('spar', 'spar'), ('yoke', 'yoke'), ('shield', 'shield'),
                    ('pod', 'pod'), ('tread', 'tread'), ('tire', 'tire'), ('spine', 'spine'), ('tray', 'tray'), ('pinion', 'pinion'), ('head', 'head'), ('visor', 'visor'),
                    ('eye', 'eye'), ('neck', 'neck'), ('keel', 'keel')):
         if n.startswith(pre): return t
 SIDE = {'FL': 'as drawn: front left and rear right', 'FR': 'mirror: front right and rear left', 'L': 'left', 'R': 'right'}
 rows = []; bad = []
+def heal(path):
+    """Weld the seams Blender leaves, then fuse overlapping closed bodies into one. Writes the file back only if the result is one closed body."""
+    m = trimesh.load(path, force='mesh'); m.merge_vertices(digits_vertex=3); m.update_faces(m.nondegenerate_faces()); m.update_faces(m.unique_faces()); m.remove_unreferenced_vertices()
+    bs = [b for b in m.split(only_watertight=False) if len(b.faces) >= 4]
+    if len(bs) > 1 and all(b.is_watertight for b in bs):
+        for b in bs:
+            if b.volume < 0: b.invert()
+        m = trimesh.boolean.union(bs, engine='manifold')
+    elif len(bs) == 1: m = bs[0]
+    if not m.is_watertight: trimesh.repair.fill_holes(m)
+    if not (m.is_watertight and len(m.split(only_watertight=False)) == 1):
+        try:
+            import pymeshfix, numpy as np
+            f = pymeshfix.MeshFix(np.asarray(m.vertices), np.asarray(m.faces)); f.repair(joincomp=True, remove_smallest_components=False)
+            r = trimesh.Trimesh(f.points, f.faces)
+            d = trimesh.proximity.closest_point(r, m.sample(4000))[1].max()          # the repaired skin must still be the same shape
+            if r.is_watertight and d < 0.08 and abs(abs(r.volume) / max(abs(m.volume), 1) - 1) < 0.03: m = r
+        except ImportError: pass
+    ok = bool(m.is_watertight) and len(m.split(only_watertight=False)) == 1
+    if ok:
+        trimesh.repair.fix_normals(m); m.export(path)
+    return ok
 for n in sorted(idx, key=lambda k: (type_of(k), k)):
-    m = trimesh.load(os.path.join(S, n + '.stl'), force='mesh')
+    healed = heal(os.path.join(S, n + '.stl'))
+    m = trimesh.load(os.path.join(S, n + '.stl'), force='mesh'); m.merge_vertices(digits_vertex=3)
     bodies = len(m.split(only_watertight=False)) if len(m.faces) < 200000 else 1
-    ok = bool(m.is_watertight) and bodies == 1
+    two = n.startswith('spar_thigh') and bodies == 2 and all(b.is_watertight for b in m.split(only_watertight=False))     # thigh cowl and knee plate: two separate pieces in one file
+    ok = (bool(m.is_watertight) and bodies == 1) or two
     if not ok: bad.append(n)
     e = T[type_of(n)]; suf = n.rsplit('_', 1)[-1]
     ext = m.extents
     rows.append('| `%s.stl` | %s | %d | %s | %s | %.0f x %.0f x %.0f | %s |' % (
         n, e['label'] + (' (%s)' % SIDE[suf] if suf in SIDE and idx[n]['qty'] < e['qty'] else ''), idx[n]['qty'], e['material'], e['process'],
-        *sorted(ext, reverse=True), 'yes' if ok else ('no: %d bodies' % bodies if bodies > 1 else 'no: open edges')))
+        *sorted(ext, reverse=True), 'yes, 2 pieces' if two else 'yes' if ok else ('no: %d bodies' % bodies if bodies > 1 else 'no: open edges')))
 az = lambda q: 'https://www.amazon.com/s?k=' + urllib.parse.quote_plus(q)
 BUY = [
     (8, 'Waveshare ST3215 serial bus servo, 12 V, 30 kg.cm (legs)', '[listing](https://www.amazon.com/waveshare-Servo-ST3215-Serial-Bus/dp/B0B6P9271Q) or [this one](https://www.amazon.com/waveshare-Precision-Programmable-Magnetic-Switchable/dp/B0CFY52HVV)', 'Four yaw, four lift. Buy the 12 V version.'),
@@ -33,7 +57,12 @@ BUY = [
     (2, 'Capsule slip ring, 12.5 mm, 6 wire, 2 A', '[search](%s)' % az('capsule slip ring 12.5mm 6 wire 2A'), 'Carries power and signal into each rolling half.'),
     (2, '5 V step-down regulator (UBEC), 3 A', '[search](%s)' % az('5V 3A UBEC step down'), 'One in each half for the head servo and eye LED.'),
     (1, '3S LiPo battery, 2200 mAh, about 105 x 34 x 24 mm, XT60', '[search](%s)' % az('3S 2200mAh lipo XT60'), 'Check the size before buying: the tray is 105 x 34 x 24 mm.'),
-    (1, 'LiPo balance charger', '[search](%s)' % az('3S lipo balance charger'), ''),
+    (1, '3S battery protection board with balance, 12.6 V, 10 A or more', '[search](%s)' % az('3S 12.6V BMS balance 10A lithium protection board'), 'Lets the pack charge through the socket and stops over-discharge.'),
+    (1, 'Electronic power switch board (MOSFET), 16 A or more, with pads for an outside switch', '[search](%s)' % az('Pololu big MOSFET slide switch reverse voltage protection'), 'Carries the current; the miniature slide switch controls it.'),
+    (1, 'Miniature slide switch, SS12D00 or SS12F15', '[search](%s)' % az('SS12D00 mini slide switch'), 'Sits in the notch at the top of the spine rim.'),
+    (1, 'DC panel socket, 5.5 x 2.1 mm', '[search](%s)' % az('5.5 x 2.1mm DC panel mount socket'), 'The charge socket, in the left half.'),
+    (1, 'Charger for 3S lithium packs, 12.6 V, 1 to 2 A, 5.5 x 2.1 mm plug', '[search](%s)' % az('12.6V 2A 3S lithium battery charger 5.5 2.1'), 'Plugs into the charge socket.'),
+    (1, 'XT60 pigtail and a 5.5 x 2.1 mm plug pigtail', '[search](%s)' % az('XT60 pigtail 16AWG'), 'Battery to protection board, switch board to driver board.'),
     (8, '625-2RS ball bearing, 5 x 16 x 5 mm', '[search](%s)' % az('625-2RS bearing 5x16x5'), 'Usually sold in tens.'),
     (2, 'Orange 3 mm LED and resistor', '[search](%s)' % az('3mm orange LED assortment resistor'), 'The eyes.'),
     (1, 'Metric screw and nut assortment, M2 to M5', '[search](%s)' % az('M2 M2.5 M3 M4 M5 socket head screw nut assortment kit'), 'See the fastener list below for exact sizes and counts.'),
@@ -52,7 +81,7 @@ out = ['# vertle. parts\n',
        'Files are in the position they have in the closed robot, so they import already aligned. Reorient for printing as the "made by" column says.\n',
        '| file | part | qty | material | made by | size, mm | closed mesh |', '|---|---|---|---|---|---|---|'] + rows
 out += ['', '**Material.** Hyper PLA (the fast-printing PLA from Creality) is fine for every printed part except the drive pinions; PLA+ is a little tougher if a part cracks. PLA is stiffer than PETG and prints cleaner, which suits the shells and armour. Its limits: it softens near 55 to 60 C, so do not leave the robot in a hot car, and it creeps under a tight screw, so use washers and do not over-tighten. Print the yokes and spars with 4 walls: they carry the leg loads. Print the pinions in PETG or nylon.']
-out += ['', 'Not exported: the stencilled marking (paint or vinyl, not a solid) and the ring gear teeth inside the tyre ring (154 teeth, module 1.5, not modelled yet).', '']
+out += ['', 'Not exported: the stencilled marking (paint or vinyl, not a solid). The tyre ring carries its 154 internal teeth (module 1.5) and the twist-lock lip; the pinion has 40 involute teeth.', '']
 if bad:
     out += ['**Needs repair before slicing:** ' + ', '.join('`%s`' % b for b in bad) + '.', '']
 out += ['## Parts to buy\n',

@@ -178,5 +178,15 @@
   "qty": 2,
   "mat": "steel",
   "kind": "cots"
+ },
+ "axle_hub_L": {
+  "qty": 2,
+  "mat": "frame",
+  "kind": "print"
+ },
+ "switch_tab": {
+  "qty": 1,
+  "mat": "pla",
+  "kind": "print"
  }
 }

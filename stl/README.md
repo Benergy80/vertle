@@ -3,7 +3,7 @@
 Everything needed to make one vertle: the printed and cut parts in this folder, and the parts to buy.
 This is a design draft. Nothing has been built or test-printed yet, and the files below marked "no" still need mesh repair before slicing.
 
-## Printed and cut parts (36 files, millimetres)
+## Printed and cut parts (38 files, millimetres)
 
 Files are in the position they have in the closed robot, so they import already aligned. Reorient for printing as the "made by" column says.
 
@@ -18,14 +18,15 @@ Files are in the position they have in the closed robot, so they import already 
 | `head_cowl_R.stl` | Head-servo cowl (right) | 1 | Hyper PLA (or PLA+, PETG) | 3D print | 36 x 26 x 21 | yes |
 | `head_mount_L.stl` | Head-servo shelf (left) | 1 | Hyper PLA (or PLA+, PETG) | 3D print | 28 x 21 x 20 | yes |
 | `head_mount_R.stl` | Head-servo shelf (right) | 1 | Hyper PLA (or PLA+, PETG) | 3D print | 28 x 21 x 20 | yes |
+| `axle_hub_L.stl` | Axle hub | 2 | Hyper PLA (or PLA+, PETG) | 3D print, bore upright | 25 x 25 x 19 | yes |
 | `keel_L.stl` | Steel keel stack | 2 | mild steel, 3 x 3 mm plates each side | laser cut | 105 x 38 x 9 | yes |
-| `neck_L.stl` | Neck (left) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, flat side down | 64 x 29 x 13 | no: 95 bodies |
-| `neck_R.stl` | Neck (right) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, flat side down | 64 x 29 x 13 | no: 94 bodies |
-| `petal_FL.stl` | Petal shell (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | no: open edges |
-| `petal_FR.stl` | Petal shell (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | no: 2 bodies |
-| `pinion_L.stl` | Drive pinion, 40 tooth | 2 | PETG or nylon | 3D print, 100% fill | 60 x 60 x 14 | yes |
-| `pod_L.stl` | Half shell (fender, belly, pylon) (left) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, fender face down | 242 x 242 x 81 | no: 92 bodies |
-| `pod_R.stl` | Half shell (fender, belly, pylon) (right) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, fender face down | 242 x 242 x 81 | no: 92 bodies |
+| `neck_L.stl` | Neck (left) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, flat side down | 64 x 29 x 13 | yes |
+| `neck_R.stl` | Neck (right) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, flat side down | 64 x 29 x 13 | yes |
+| `petal_FL.stl` | Petal shell (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | yes |
+| `petal_FR.stl` | Petal shell (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 0.2 mm, shell side up on tree supports | 178 x 119 x 90 | yes |
+| `pinion_L.stl` | Drive pinion, 40 tooth | 2 | PETG or nylon | 3D print, 100% fill | 63 x 63 x 11 | yes |
+| `pod_L.stl` | Half shell (fender, belly, pylon) (left) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, fender face down | 242 x 242 x 81 | yes |
+| `pod_R.stl` | Half shell (fender, belly, pylon) (right) | 1 | Hyper PLA (or PLA+, PETG) | 3D print, fender face down | 242 x 242 x 81 | yes |
 | `shield_FL.stl` | Shoulder shield (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print | 64 x 33 x 30 | yes |
 | `shield_FR.stl` | Shoulder shield (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print | 64 x 33 x 30 | yes |
 | `spar_shin_FL.stl` | Shin panel (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print flat | 63 x 28 x 9 | yes |
@@ -34,23 +35,22 @@ Files are in the position they have in the closed robot, so they import already 
 | `spar_FR.stl` | Leg spar (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print on its side, 4 walls, 40% fill | 118 x 113 x 17 | yes |
 | `spine.stl` | Spine plate | 1 | Hyper PLA (or PLA+, PETG) | 3D print flat, 100% fill | 212 x 212 x 4 | yes |
 | `sternum_L.stl` | Sternum strip | 2 | Hyper PLA (or PLA+, PETG) | 3D print flat | 40 x 15 x 3 | yes |
+| `switch_tab.stl` | Switch finger tab | 1 | Hyper PLA (or PLA+, PETG) | 3D print flat | 15 x 6 x 3 | yes |
 | `tail_weight_L.stl` | Tail weight | 2 | mild steel, 22 mm disc, 8 mm | saw or laser cut | 22 x 22 x 8 | yes |
-| `spar_thigh_FL.stl` | Thigh panel (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print flat | 70 x 64 x 13 | no: 2 bodies |
-| `spar_thigh_FR.stl` | Thigh panel (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print flat | 70 x 64 x 13 | no: 2 bodies |
+| `spar_thigh_FL.stl` | Thigh panel (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print flat | 70 x 64 x 13 | yes, 2 pieces |
+| `spar_thigh_FR.stl` | Thigh panel (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print flat | 70 x 64 x 13 | yes, 2 pieces |
 | `tire_L.stl` | Tyre ring with internal gear | 2 | PETG | 3D print as a ring | 252 x 252 x 26 | yes |
 | `tray.stl` | Battery tray | 1 | Hyper PLA (or PLA+, PETG) | 3D print | 112 x 38 x 29 | yes |
 | `tread_L.stl` | Tread band, angled grooves (left) | 1 | TPU 95A | 3D print as a ring, stretch over the tyre ring | 253 x 253 x 22 | yes |
 | `tread_R.stl` | Tread band, angled grooves (right) | 1 | TPU 95A | 3D print as a ring, stretch over the tyre ring | 253 x 253 x 22 | yes |
 | `visor_L.stl` | Visor (left) | 1 | PLA, black | 3D print, press fit | 25 x 19 x 8 | yes |
 | `visor_R.stl` | Visor (right) | 1 | PLA, black | 3D print, press fit | 25 x 19 x 8 | yes |
-| `yoke_FL.stl` | Yaw yoke (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | no: 241 bodies |
-| `yoke_FR.stl` | Yaw yoke (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | no: 236 bodies |
+| `yoke_FL.stl` | Yaw yoke (as drawn: front left and rear right) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | yes |
+| `yoke_FR.stl` | Yaw yoke (mirror: front right and rear left) | 2 | Hyper PLA (or PLA+, PETG) | 3D print, 4 walls, 40% fill | 123 x 48 x 37 | yes |
 
 **Material.** Hyper PLA (the fast-printing PLA from Creality) is fine for every printed part except the drive pinions; PLA+ is a little tougher if a part cracks. PLA is stiffer than PETG and prints cleaner, which suits the shells and armour. Its limits: it softens near 55 to 60 C, so do not leave the robot in a hot car, and it creeps under a tight screw, so use washers and do not over-tighten. Print the yokes and spars with 4 walls: they carry the leg loads. Print the pinions in PETG or nylon.
 
-Not exported: the stencilled marking (paint or vinyl, not a solid) and the ring gear teeth inside the tyre ring (154 teeth, module 1.5, not modelled yet).
-
-**Needs repair before slicing:** `neck_L`, `neck_R`, `petal_FL`, `petal_FR`, `pod_L`, `pod_R`, `spar_thigh_FL`, `spar_thigh_FR`, `yoke_FL`, `yoke_FR`.
+Not exported: the stencilled marking (paint or vinyl, not a solid). The tyre ring carries its 154 internal teeth (module 1.5) and the twist-lock lip; the pinion has 40 involute teeth.
 
 ## Parts to buy
 
@@ -67,7 +67,12 @@ Check price, seller and stock before ordering.
 | 2 | Capsule slip ring, 12.5 mm, 6 wire, 2 A | [search](https://www.amazon.com/s?k=capsule+slip+ring+12.5mm+6+wire+2A) | Carries power and signal into each rolling half. |
 | 2 | 5 V step-down regulator (UBEC), 3 A | [search](https://www.amazon.com/s?k=5V+3A+UBEC+step+down) | One in each half for the head servo and eye LED. |
 | 1 | 3S LiPo battery, 2200 mAh, about 105 x 34 x 24 mm, XT60 | [search](https://www.amazon.com/s?k=3S+2200mAh+lipo+XT60) | Check the size before buying: the tray is 105 x 34 x 24 mm. |
-| 1 | LiPo balance charger | [search](https://www.amazon.com/s?k=3S+lipo+balance+charger) |  |
+| 1 | 3S battery protection board with balance, 12.6 V, 10 A or more | [search](https://www.amazon.com/s?k=3S+12.6V+BMS+balance+10A+lithium+protection+board) | Lets the pack charge through the socket and stops over-discharge. |
+| 1 | Electronic power switch board (MOSFET), 16 A or more, with pads for an outside switch | [search](https://www.amazon.com/s?k=Pololu+big+MOSFET+slide+switch+reverse+voltage+protection) | Carries the current; the miniature slide switch controls it. |
+| 1 | Miniature slide switch, SS12D00 or SS12F15 | [search](https://www.amazon.com/s?k=SS12D00+mini+slide+switch) | Sits in the notch at the top of the spine rim. |
+| 1 | DC panel socket, 5.5 x 2.1 mm | [search](https://www.amazon.com/s?k=5.5+x+2.1mm+DC+panel+mount+socket) | The charge socket, in the left half. |
+| 1 | Charger for 3S lithium packs, 12.6 V, 1 to 2 A, 5.5 x 2.1 mm plug | [search](https://www.amazon.com/s?k=12.6V+2A+3S+lithium+battery+charger+5.5+2.1) | Plugs into the charge socket. |
+| 1 | XT60 pigtail and a 5.5 x 2.1 mm plug pigtail | [search](https://www.amazon.com/s?k=XT60+pigtail+16AWG) | Battery to protection board, switch board to driver board. |
 | 8 | 625-2RS ball bearing, 5 x 16 x 5 mm | [search](https://www.amazon.com/s?k=625-2RS+bearing+5x16x5) | Usually sold in tens. |
 | 2 | Orange 3 mm LED and resistor | [search](https://www.amazon.com/s?k=3mm+orange+LED+assortment+resistor) | The eyes. |
 | 1 | Metric screw and nut assortment, M2 to M5 | [search](https://www.amazon.com/s?k=M2+M2.5+M3+M4+M5+socket+head+screw+nut+assortment+kit) | See the fastener list below for exact sizes and counts. |
@@ -85,6 +90,9 @@ Every joint is a screw and a nut. No glue, no heat-set inserts.
 
 | qty | fastener | where |
 |---|---|---|
+| 3 | M3 x 45 socket screw + nyloc nut | both axle hubs clamped through the spine |
+| 2 | M3 x 6 set screw (cuts its own thread) | slip ring body held in its axle hub |
+| 4 | M2.5 x 6 screw + nut | battery protection board and electronic switch to the spine |
 | 3 | M4 x 30 socket screw + nyloc nut | steel keel plates clamped through the spine |
 | 2 | capsule slip ring 12.5 mm, 6 wire | power + servo bus from the core to each rolling half, on the axle line |
 | 4 | M5 x 30 button screw + nyloc nut | tyre support bearings (625-2RS x8) on spine ears |
@@ -133,8 +141,15 @@ Every joint is a screw and a nut. No glue, no heat-set inserts.
 - **Servo rear idler horn** (4): Supports the yoke on the back of the yaw servo.
 - **625-2RS ball bearing** (8): Eight carry the two tyre rings on the spine ears.
 - **Bearing axle, M5 x 30** (4): One through each spine ear, a bearing each side.
-- **Battery, 3S LiPo 2200 mAh** (1): Sits low in the core; part of the pendulum weight.
-- **Servo driver board with ESP32** (1): Add an IMU (MPU6050 or similar) for swing damping.
+- **Battery, 3S LiPo 2200 mAh** (1): Sits low in the core; part of the pendulum weight. Its balance lead plugs into the protection board.
+- **Servo driver board with ESP32** (1): Servo bus on GPIO 18 and 19, display and accelerometer on I2C (GPIO 21, 22), head servo signal from the RGB port (GPIO 23): numbers from the firmware Waveshare publishes for this board.
 - **Accelerometer and gyro (IMU)** (1): Sits flat on the spine near the axle. Tells the controller how far the core is swinging and which way is down: used to damp the rocking when rolling and to know when the legs are underneath.
+- **Axle hub** (2): One each side of the spine, on the axle line. Holds the slip ring with a set screw; a slot lets its fixed leads out along the spine. Three long screws clamp both hubs through the spine.
+- **Battery protection and balance board, 3S** (1): Between the battery and everything else. It lets the pack be charged at 12.6 V through the charge socket and stops over-discharge.
+- **Electronic power switch** (1): Carries the full current. The small slide switch only tells it on or off.
+- **Slide switch, miniature** (1): Sits in a notch at the top of the spine rim, in the gap between the tyres. The core always hangs upright, so the switch is always at the top.
+- **Switch finger tab** (1): Presses onto the slide switch lever and stands up between the tyres, 2.5 mm below the tread, so a fingertip can slide it.
+- **Charge socket** (1): In the left half, inside the rear leg bay: open the rear left petal to reach it. Wired to the 12 V line, so charging current goes through the slip ring to the protection board.
+- **5 V regulator** (2): One in each half, stuck to the fender above the pylon. Feeds the head servo and the eye LED.
 - **Steel keel stack** (2): Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws.
-- **Capsule slip ring, 12.5 mm, 6 wire** (2): Carries 12 V and the servo bus from the core into each rolling half.
+- **Capsule slip ring, 12.5 mm, 6 wire** (2): Carries 12 V, the servo bus and the head signal from the core into each rolling half. Held in an axle hub.

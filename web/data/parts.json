@@ -6,7 +6,7 @@
    "group": "half_L",
    "where": "left",
    "role": "",
-   "mass_g": 131.5,
+   "mass_g": 118.0,
    "dims": [
     252.0,
     252.0,
@@ -24,7 +24,7 @@
    "group": "half_R",
    "where": "right",
    "role": "",
-   "mass_g": 131.5,
+   "mass_g": 118.0,
    "dims": [
     252.0,
     252.0,
@@ -78,16 +78,16 @@
    "group": "body",
    "where": "",
    "role": "",
-   "mass_g": 85.7,
+   "mass_g": 85.5,
    "dims": [
     212.0,
-    212.0,
+    211.8,
     4.0
    ],
    "center": [
     0.0,
     0.0,
-    0.0
+    -0.08
    ]
   },
   {
@@ -199,7 +199,7 @@
    ]
   },
   {
-   "id": "bearing_225_L",
+   "id": "bearing_232_L",
    "type": "bearing",
    "group": "body",
    "where": "left",
@@ -211,13 +211,13 @@
     5.0
    ],
    "center": [
-    -77.07,
+    -67.11,
     8.0,
-    -77.07
+    -85.89
    ]
   },
   {
-   "id": "bearing_225_R",
+   "id": "bearing_232_R",
    "type": "bearing",
    "group": "body",
    "where": "right",
@@ -229,13 +229,13 @@
     5.0
    ],
    "center": [
-    -77.07,
+    -67.11,
     -8.0,
-    -77.07
+    -85.89
    ]
   },
   {
-   "id": "bearing_bolt_225",
+   "id": "bearing_bolt_232",
    "type": "bearing_bolt",
    "group": "body",
    "where": "",
@@ -247,13 +247,13 @@
     5.0
    ],
    "center": [
-    -77.07,
+    -67.11,
     0.0,
-    -77.07
+    -85.89
    ]
   },
   {
-   "id": "bearing_315_L",
+   "id": "bearing_308_L",
    "type": "bearing",
    "group": "body",
    "where": "left",
@@ -265,13 +265,13 @@
     5.0
    ],
    "center": [
-    77.07,
+    67.11,
     8.0,
-    -77.07
+    -85.89
    ]
   },
   {
-   "id": "bearing_315_R",
+   "id": "bearing_308_R",
    "type": "bearing",
    "group": "body",
    "where": "right",
@@ -283,13 +283,13 @@
     5.0
    ],
    "center": [
-    77.07,
+    67.11,
     -8.0,
-    -77.07
+    -85.89
    ]
   },
   {
-   "id": "bearing_bolt_315",
+   "id": "bearing_bolt_308",
    "type": "bearing_bolt",
    "group": "body",
    "where": "",
@@ -301,9 +301,117 @@
     5.0
    ],
    "center": [
-    77.07,
+    67.11,
     0.0,
-    -77.07
+    -85.89
+   ]
+  },
+  {
+   "id": "axle_hub_L",
+   "type": "hub",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 4.3,
+   "dims": [
+    25.0,
+    25.0,
+    19.0
+   ],
+   "center": [
+    0.0,
+    11.52,
+    0.0
+   ]
+  },
+  {
+   "id": "axle_hub_R",
+   "type": "hub",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 4.3,
+   "dims": [
+    25.0,
+    25.0,
+    19.0
+   ],
+   "center": [
+    0.0,
+    -11.52,
+    0.0
+   ]
+  },
+  {
+   "id": "bms",
+   "type": "bms",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    50.0,
+    16.0,
+    3.5
+   ],
+   "center": [
+    70.0,
+    3.85,
+    12.0
+   ]
+  },
+  {
+   "id": "powerboard",
+   "type": "powerboard",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    23.0,
+    15.0,
+    4.0
+   ],
+   "center": [
+    -83.5,
+    4.1,
+    11.5
+   ]
+  },
+  {
+   "id": "switch",
+   "type": "switch",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    8.6,
+    4.9,
+    3.7
+   ],
+   "center": [
+    0.0,
+    0.0,
+    106.05
+   ]
+  },
+  {
+   "id": "switch_tab",
+   "type": "switchtab",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 0.1,
+   "dims": [
+    15.4,
+    6.4,
+    2.8
+   ],
+   "center": [
+    0.0,
+    0.0,
+    116.3
    ]
   },
   {
@@ -348,15 +456,15 @@
    "group": "body",
    "where": "left",
    "role": "",
-   "mass_g": 19.8,
+   "mass_g": 15.6,
    "dims": [
-    59.6,
-    59.6,
-    14.0
+    62.9,
+    62.9,
+    11.0
    ],
    "center": [
     20.0,
-    20.0,
+    18.5,
     -83.13
    ]
   },
@@ -402,15 +510,15 @@
    "group": "body",
    "where": "right",
    "role": "",
-   "mass_g": 19.8,
+   "mass_g": 15.6,
    "dims": [
-    59.6,
-    59.6,
-    14.0
+    63.0,
+    63.0,
+    11.0
    ],
    "center": [
     -20.0,
-    -20.0,
+    -18.5,
     -83.13
    ]
   },
@@ -564,7 +672,7 @@
    "group": "half_L",
    "where": "left",
    "role": "",
-   "mass_g": 167.5,
+   "mass_g": 167.4,
    "dims": [
     241.9,
     241.9,
@@ -582,7 +690,7 @@
    "group": "half_R",
    "where": "right",
    "role": "",
-   "mass_g": 167.5,
+   "mass_g": 167.4,
    "dims": [
     241.9,
     241.9,
@@ -592,6 +700,60 @@
     0.0,
     -69.46,
     0.0
+   ]
+  },
+  {
+   "id": "ubec_L",
+   "type": "ubec",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    30.0,
+    12.0,
+    7.9
+   ],
+   "center": [
+    -33.0,
+    38.05,
+    62.0
+   ]
+  },
+  {
+   "id": "ubec_R",
+   "type": "ubec",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    30.0,
+    12.0,
+    7.9
+   ],
+   "center": [
+    -33.0,
+    -38.05,
+    62.0
+   ]
+  },
+  {
+   "id": "charge_jack",
+   "type": "jack",
+   "group": "half_L",
+   "where": "",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    12.9,
+    11.0,
+    11.0
+   ],
+   "center": [
+    -60.0,
+    40.55,
+    75.0
    ]
   },
   {
@@ -690,16 +852,16 @@
    "group": "yaw_FL",
    "where": "front left",
    "role": "",
-   "mass_g": 16.5,
+   "mass_g": 10.5,
    "dims": [
-    122.5,
+    123.0,
     47.8,
     36.8
    ],
    "center": [
     32.9,
     63.89,
-    -6.26
+    -6.51
    ]
   },
   {
@@ -924,16 +1086,16 @@
    "group": "yaw_FR",
    "where": "front right",
    "role": "",
-   "mass_g": 16.5,
+   "mass_g": 10.5,
    "dims": [
-    122.5,
+    123.0,
     47.8,
     36.8
    ],
    "center": [
     32.9,
     -63.89,
-    -6.26
+    -6.51
    ]
   },
   {
@@ -1140,16 +1302,16 @@
    "group": "yaw_RL",
    "where": "rear left",
    "role": "",
-   "mass_g": 16.5,
+   "mass_g": 10.5,
    "dims": [
-    122.5,
+    123.0,
     47.8,
     36.8
    ],
    "center": [
     -32.9,
     63.89,
-    -6.26
+    -6.51
    ]
   },
   {
@@ -1356,16 +1518,16 @@
    "group": "yaw_RR",
    "where": "rear right",
    "role": "",
-   "mass_g": 16.5,
+   "mass_g": 10.5,
    "dims": [
-    122.5,
+    123.0,
     47.8,
     36.8
    ],
    "center": [
     -32.9,
     -63.89,
-    -6.26
+    -6.51
    ]
   },
   {
@@ -1898,9 +2060,9 @@
    "process": "3D print, 4 walls, 40% fill",
    "note": "Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.",
    "qty": 4,
-   "each_g": 16.5,
+   "each_g": 10.5,
    "dims": [
-    122.5,
+    123.0,
     47.8,
     36.8
    ],
@@ -1922,7 +2084,7 @@
    "process": "3D print, fender face down",
    "note": "The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored.",
    "qty": 2,
-   "each_g": 167.5,
+   "each_g": 167.4,
    "dims": [
     241.9,
     241.9,
@@ -1944,7 +2106,7 @@
    "process": "3D print as a ring",
    "note": "Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange.",
    "qty": 2,
-   "each_g": 131.5,
+   "each_g": 118.0,
    "dims": [
     252.0,
     252.0,
@@ -2261,10 +2423,10 @@
    "process": "3D print flat, 100% fill",
    "note": "The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts.",
    "qty": 1,
-   "each_g": 85.7,
+   "each_g": 85.5,
    "dims": [
     212.0,
-    212.0,
+    211.8,
     4.0
    ],
    "ids": [
@@ -2301,11 +2463,11 @@
    "process": "3D print, 100% fill",
    "note": "Module 1.5. Screws to the drive-servo horn.",
    "qty": 2,
-   "each_g": 19.8,
+   "each_g": 15.6,
    "dims": [
-    59.6,
-    59.6,
-    14.0
+    62.9,
+    62.9,
+    11.0
    ],
    "ids": [
     "pinion_L",
@@ -2423,10 +2585,10 @@
     "bearing_45_R",
     "bearing_135_L",
     "bearing_135_R",
-    "bearing_225_L",
-    "bearing_225_R",
-    "bearing_315_L",
-    "bearing_315_R"
+    "bearing_232_L",
+    "bearing_232_R",
+    "bearing_308_L",
+    "bearing_308_R"
    ]
   },
   "bearing_bolt": {
@@ -2445,8 +2607,8 @@
    "ids": [
     "bearing_bolt_45",
     "bearing_bolt_135",
-    "bearing_bolt_225",
-    "bearing_bolt_315"
+    "bearing_bolt_232",
+    "bearing_bolt_308"
    ]
   },
   "battery": {
@@ -2454,7 +2616,7 @@
    "cls": "buy",
    "material": "about 105 x 34 x 24 mm, XT60",
    "process": "buy",
-   "note": "Sits low in the core; part of the pendulum weight.",
+   "note": "Sits low in the core; part of the pendulum weight. Its balance lead plugs into the protection board.",
    "qty": 1,
    "each_g": 185.0,
    "dims": [
@@ -2471,7 +2633,7 @@
    "cls": "buy",
    "material": "Waveshare serial bus servo driver",
    "process": "buy",
-   "note": "Add an IMU (MPU6050 or similar) for swing damping.",
+   "note": "Servo bus on GPIO 18 and 19, display and accelerometer on I2C (GPIO 21, 22), head servo signal from the RGB port (GPIO 23): numbers from the firmware Waveshare publishes for this board.",
    "qty": 1,
    "each_g": 25.0,
    "dims": [
@@ -2500,6 +2662,127 @@
     "imu"
    ]
   },
+  "hub": {
+   "label": "Axle hub",
+   "cls": "print",
+   "material": "Hyper PLA (or PLA+, PETG)",
+   "process": "3D print, bore upright",
+   "note": "One each side of the spine, on the axle line. Holds the slip ring with a set screw; a slot lets its fixed leads out along the spine. Three long screws clamp both hubs through the spine.",
+   "qty": 2,
+   "each_g": 4.3,
+   "dims": [
+    25.0,
+    25.0,
+    19.0
+   ],
+   "ids": [
+    "axle_hub_L",
+    "axle_hub_R"
+   ]
+  },
+  "bms": {
+   "label": "Battery protection and balance board, 3S",
+   "cls": "buy",
+   "material": "3S 12.6 V BMS with balance, 10 A or more",
+   "process": "buy",
+   "note": "Between the battery and everything else. It lets the pack be charged at 12.6 V through the charge socket and stops over-discharge.",
+   "qty": 1,
+   "each_g": 25.0,
+   "dims": [
+    50.0,
+    16.0,
+    3.5
+   ],
+   "ids": [
+    "bms"
+   ]
+  },
+  "powerboard": {
+   "label": "Electronic power switch",
+   "cls": "buy",
+   "material": "MOSFET switch board, 16 A or more, with pads for an outside switch",
+   "process": "buy",
+   "note": "Carries the full current. The small slide switch only tells it on or off.",
+   "qty": 1,
+   "each_g": 25.0,
+   "dims": [
+    23.0,
+    15.0,
+    4.0
+   ],
+   "ids": [
+    "powerboard"
+   ]
+  },
+  "switch": {
+   "label": "Slide switch, miniature",
+   "cls": "buy",
+   "material": "SS12D00 or SS12F15, under 4 mm thick",
+   "process": "buy",
+   "note": "Sits in a notch at the top of the spine rim, in the gap between the tyres. The core always hangs upright, so the switch is always at the top.",
+   "qty": 1,
+   "each_g": 25.0,
+   "dims": [
+    8.6,
+    4.9,
+    3.7
+   ],
+   "ids": [
+    "switch"
+   ]
+  },
+  "switchtab": {
+   "label": "Switch finger tab",
+   "cls": "print",
+   "material": "Hyper PLA (or PLA+, PETG)",
+   "process": "3D print flat",
+   "note": "Presses onto the slide switch lever and stands up between the tyres, 2.5 mm below the tread, so a fingertip can slide it.",
+   "qty": 1,
+   "each_g": 0.1,
+   "dims": [
+    15.4,
+    6.4,
+    2.8
+   ],
+   "ids": [
+    "switch_tab"
+   ]
+  },
+  "jack": {
+   "label": "Charge socket",
+   "cls": "buy",
+   "material": "5.5 x 2.1 mm panel socket",
+   "process": "buy",
+   "note": "In the left half, inside the rear leg bay: open the rear left petal to reach it. Wired to the 12 V line, so charging current goes through the slip ring to the protection board.",
+   "qty": 1,
+   "each_g": 25.0,
+   "dims": [
+    12.9,
+    11.0,
+    11.0
+   ],
+   "ids": [
+    "charge_jack"
+   ]
+  },
+  "ubec": {
+   "label": "5 V regulator",
+   "cls": "buy",
+   "material": "UBEC, 3 A",
+   "process": "buy",
+   "note": "One in each half, stuck to the fender above the pylon. Feeds the head servo and the eye LED.",
+   "qty": 2,
+   "each_g": 25.0,
+   "dims": [
+    30.0,
+    12.0,
+    7.9
+   ],
+   "ids": [
+    "ubec_L",
+    "ubec_R"
+   ]
+  },
   "keel": {
    "label": "Steel keel stack",
    "cls": "cut",
@@ -2526,7 +2809,7 @@
    "cls": "buy",
    "material": "2 A per circuit",
    "process": "buy",
-   "note": "Carries 12 V and the servo bus from the core into each rolling half.",
+   "note": "Carries 12 V, the servo bus and the head signal from the core into each rolling half. Held in an axle hub.",
    "qty": 2,
    "each_g": 12.0,
    "dims": [
@@ -2541,6 +2824,21 @@
   }
  },
  "fasteners": [
+  {
+   "qty": 3,
+   "spec": "M3 x 45 socket screw + nyloc nut",
+   "joint": "both axle hubs clamped through the spine"
+  },
+  {
+   "qty": 2,
+   "spec": "M3 x 6 set screw (cuts its own thread)",
+   "joint": "slip ring body held in its axle hub"
+  },
+  {
+   "qty": 4,
+   "spec": "M2.5 x 6 screw + nut",
+   "joint": "battery protection board and electronic switch to the spine"
+  },
   {
    "qty": 3,
    "spec": "M4 x 30 socket screw + nyloc nut",
@@ -2624,9 +2922,9 @@
  ],
  "facts": {
   "diameter_mm": 253.0,
-  "mass_g": 2564,
-  "parts": 101,
-  "designs": 34,
+  "mass_g": 2663,
+  "parts": 110,
+  "designs": 41,
   "servos": 12,
   "head_swing": 210.0,
   "head_pivot": [
