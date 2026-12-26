@@ -97,13 +97,13 @@
   </div>
 </section>
 
-<!-- the river: a Higgsfield film as a full-window background that plays only while the page is being scrolled -->
+<!-- the river: a Higgsfield film as a full-window background, pinned while the band scrolls past; it plays whenever it is on screen -->
 <section id="river" class="river">
   <div class="pin">
-    <video muted loop playsinline preload="auto" poster="media/river_poster.jpg"><source src="media/river.mp4" type="video/mp4"></video>
+    <video muted loop playsinline autoplay preload="auto" poster="media/river_poster.jpg" data-autoplay><source src="media/river.mp4" type="video/mp4"></video>
     <div class="say">
       <h2>the river</h2>
-      <p>keep scrolling. vertle rolls down a park trail, meets a river, opens up and walks across it like a pond skater, then closes and rolls on.</p>
+      <p>vertle rolls down a park trail, meets a river, opens up and walks across it like a pond skater, then closes and rolls on.</p>
       <p class="soft">a what-if film, made with Higgsfield from four pictures of the real model. the real one cannot walk on water. <a href="media/river_sound.mp4">watch it with sound</a></p>
     </div>
   </div>
@@ -214,19 +214,12 @@
 const films = document.querySelectorAll('video[data-autoplay]');
 const watch = new IntersectionObserver((entries) => {
   for (const e of entries) {
-    if (e.isIntersecting && e.intersectionRatio >= 0.4) e.target.play().catch(() => {});
+    if (e.isIntersecting && e.intersectionRatio >= (e.target.closest('.river') ? 0.05 : 0.4)) e.target.play().catch(() => {});
     else e.target.pause();
   }
-}, { threshold: [0, 0.4, 0.8] });
+}, { threshold: [0, 0.05, 0.4, 0.8] });
 films.forEach(v => watch.observe(v));
 
-// the river film runs only while the page moves: scrolling plays it, stopping pauses it.
-{
-  const band = document.querySelector('#river'), v = band.querySelector('video'); let idle = 0, seen = false;
-  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (!seen) v.pause(); }, { threshold: 0.05 }).observe(band);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  addEventListener('scroll', () => { if (!seen || calm) return; if (v.paused) v.play().catch(() => {}); clearTimeout(idle); idle = setTimeout(() => v.pause(), 260); }, { passive: true });
-}
 // a film that is not there yet takes its whole band away instead of leaving a grey box
 document.querySelectorAll('.film video source').forEach((s) => s.addEventListener('error', () => { s.closest('section').hidden = true; }));
 
