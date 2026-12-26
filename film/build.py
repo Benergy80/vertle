@@ -1,4 +1,4 @@
-"""Cuts the film: rendered shots + title cards + the synth track -> film/vertle.mp4 (1920x1080, 24 fps).
+"""Cuts the film: rendered shots + title cards + the music (a Mureka take, film/music/; make_audio.py is the older synth track) -> film/vertle.mp4 (1920x1080, 24 fps).
 
     python3 build.py            (needs film/out/f_*/ frames and work/track.wav)
 """
