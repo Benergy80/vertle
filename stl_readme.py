@@ -51,7 +51,7 @@ out = ['# vertle. parts\n',
        '## Printed and cut parts (%d files, millimetres)\n' % len(rows),
        'Files are in the position they have in the closed robot, so they import already aligned. Reorient for printing as the "made by" column says.\n',
        '| file | part | qty | material | made by | size, mm | closed mesh |', '|---|---|---|---|---|---|---|'] + rows
-out += ['', '**Material.** Hyper PLA (Creality's fast-printing PLA) is fine for every printed part except the drive pinions; PLA+ is a little tougher if a part cracks. PLA is stiffer than PETG and prints cleaner, which suits the shells and armour. Its limits: it softens near 55 to 60 C, so do not leave the robot in a hot car, and it creeps under a tight screw, so use washers and do not over-tighten. Print the yokes and spars with 4 walls: they carry the leg loads. Print the pinions in PETG or nylon.']
+out += ['', '**Material.** Hyper PLA (the fast-printing PLA from Creality) is fine for every printed part except the drive pinions; PLA+ is a little tougher if a part cracks. PLA is stiffer than PETG and prints cleaner, which suits the shells and armour. Its limits: it softens near 55 to 60 C, so do not leave the robot in a hot car, and it creeps under a tight screw, so use washers and do not over-tighten. Print the yokes and spars with 4 walls: they carry the leg loads. Print the pinions in PETG or nylon.']
 out += ['', 'Not exported: the stencilled marking (paint or vinyl, not a solid) and the ring gear teeth inside the tyre ring (154 teeth, module 1.5, not modelled yet).', '']
 if bad:
     out += ['**Needs repair before slicing:** ' + ', '.join('`%s`' % b for b in bad) + '.', '']
