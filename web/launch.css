@@ -252,3 +252,5 @@ table.mini td.id{color:var(--orange);font-weight:700;white-space:nowrap}
 #twin .stage.armed{outline:1px solid var(--orange);outline-offset:-1px}
 #twin .stage.armed .zoomhint{color:var(--orange)}
 @media (max-width:820px){.zoomhint{display:none}}
+/* on touch screens a vertical swipe over the twin scrolls the page until the twin has been tapped */
+#twin .stage:not(.armed) canvas{touch-action:pan-y !important}
