@@ -13,3 +13,5 @@ __pycache__/
 # first-version leftovers kept only on disk
 /orbot_anim.blend
 /orbot_closed.glb
+# raw Higgsfield downloads (the joined film is higgs/river.mp4)
+higgs/clips/

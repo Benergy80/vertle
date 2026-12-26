@@ -1,0 +1,3 @@
+file 'clips/c1_trail.mp4'
+file 'clips/c2_water.mp4'
+file 'clips/c3_far.mp4'

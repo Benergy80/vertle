@@ -182,7 +182,7 @@ SHOTS = dict(
     walk_step=("living", 458, (2760, 1000, 70), (1962, 1727, 100), 66),
     walk_neck=("living", 432, (2420, 1500, 300), (2040, 1727, 190), 85),
     walk_leg=("living", 432, (2330, 1250, 330), (1975, 1640, 35), 70),
-    roll_film=("workshop", (236, 420), None, None, 50),     # at speed, brake, pirouette to line up, unfold, head out
+    roll_film=("workshop", (236, 480), None, None, 50),     # at speed, brake, pirouette to line up, unfold, head out
     walk_film=("living", (372, 566), None, None, 55),
 )
 room, frame, cpos, ctgt, lens = SHOTS[SHOT]
@@ -243,9 +243,10 @@ else:
         p = root.matrix_world.translation.copy(); p.z = 115
         tg = p if tg is None else tg + (p - tg) * (0.3 if SHOT == 'roll_film' else 0.12)            # the camera trails the robot
         u = k / max(1, int((f1 - f0) / SIM_FPS * FPS))
+        if SHOT == 'roll_film': u = k / 220.0                 # the first 221 frames keep their camera; past 1.0 the move carries on round the standing robot
         if SHOT == "roll_film":
             # low and wide, ahead of the ball as it charges in; a close orbit while it brakes and pirouettes; a push-in as it unfolds
-            KEYS = [(0.00, 47, 900, 50, 30), (0.16, 44, 360, 58, 30), (0.30, 20, 470, 90, 34), (0.55, -35, 560, 150, 38), (0.74, -62, 640, 170, 42), (0.86, -40, 800, 190, 46), (1.00, -28, 760, 150, 50)]
+            KEYS = [(0.00, 47, 900, 50, 30), (0.16, 44, 360, 58, 30), (0.30, 20, 470, 90, 34), (0.55, -35, 560, 150, 38), (0.74, -62, 640, 170, 42), (0.86, -40, 800, 190, 46), (1.00, -28, 760, 150, 50), (1.33, -2, 700, 128, 56)]
             for (u0, a0, r0, h0, l0), (u1, a1, r1, h1, l1) in zip(KEYS, KEYS[1:]):
                 if u <= u1:
                     t_ = max(0.0, (u - u0) / (u1 - u0)); t_ = t_ * t_ * (3 - 2 * t_)

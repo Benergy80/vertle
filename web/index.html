@@ -16,6 +16,7 @@
   <nav>
     <a href="#roll">the roll</a>
     <a href="#walk">the surprise</a>
+    <a href="#river">the river</a>
     <a href="#how">how it works</a>
     <a href="#twin">digital twin</a>
     <a href="#parts">parts list</a>
@@ -82,6 +83,18 @@
     <figure><img src="media/walk_4.jpg" alt="Leg armour close up"><figcaption><b>armour</b>crowned plates lapped like a suit of armour: a leaf-shaped pauldron over the shoulder, a cap on the hip, a thigh cowl over a knee plate, and a paddle-shaped shin that runs past the ankle.</figcaption></figure>
     <figure><img src="media/walk_5.jpg" alt="vertle taking a step"><figcaption><b>04 walk</b>a crawl: one leg at a time, body shifted first so the other three always hold it.</figcaption></figure>
     <figure><img src="media/walk_6.jpg" alt="vertle from the front"><figcaption><b>the face</b>a black visor, two orange eyes, and the chevron tread running up behind it.</figcaption></figure>
+  </div>
+</section>
+
+<!-- the river: a Higgsfield film as a full-window background that plays only while the page is being scrolled -->
+<section id="river" class="river">
+  <div class="pin">
+    <video muted loop playsinline preload="auto" poster="media/river_poster.jpg"><source src="media/river.mp4" type="video/mp4"></video>
+    <div class="say">
+      <h2>the river</h2>
+      <p>keep scrolling. vertle rolls down a park trail, meets a river, opens up and walks across it like a pond skater, then closes and rolls on.</p>
+      <p class="soft">a what-if film, made with Higgsfield from four pictures of the real model. the real one cannot walk on water. <a href="media/river_sound.mp4">watch it with sound</a></p>
+    </div>
   </div>
 </section>
 
@@ -195,6 +208,16 @@ const watch = new IntersectionObserver((entries) => {
   }
 }, { threshold: [0, 0.4, 0.8] });
 films.forEach(v => watch.observe(v));
+
+// the river film runs only while the page moves: scrolling plays it, stopping pauses it.
+{
+  const band = document.querySelector('#river'), v = band.querySelector('video'); let idle = 0, seen = false;
+  new IntersectionObserver((es) => { seen = es[0].isIntersecting; if (!seen) v.pause(); }, { threshold: 0.05 }).observe(band);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  addEventListener('scroll', () => { if (!seen || calm) return; if (v.paused) v.play().catch(() => {}); clearTimeout(idle); idle = setTimeout(() => v.pause(), 260); }, { passive: true });
+}
+// a film that is not there yet takes its whole band away instead of leaving a grey box
+document.querySelectorAll('.film video source').forEach((s) => s.addEventListener('error', () => { s.closest('section').hidden = true; }));
 
 // the header is two lines of text over the cover. past the cover it gets a paper band.
 const bar = document.querySelector('.bar'), cover = document.querySelector('#top img');
