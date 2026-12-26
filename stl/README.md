@@ -117,7 +117,7 @@ Every joint is a screw and a nut. No glue, no heat-set inserts.
 - **Leg spar** (4): Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.
 - **Yaw yoke** (4): Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.
 - **Half shell (fender, belly, pylon)** (2): The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored.
-- **Tyre ring with internal gear** (2): Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange.
+- **Tyre ring with internal gear** (2): Runs on four bearings in its groove, held by a twist-lock lip. 154-tooth internal ring, module 1.5. Bolts to the fender flange.
 - **Tread band, angled grooves** (2): 45 degree slots through a 1 mm band, black ring showing through. Left and right are mirror images, so the pair reads as a chevron and shows which half is turning which way.
 - **Half head** (2): Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.
 - **Neck** (2): A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.

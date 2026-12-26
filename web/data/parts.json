@@ -2104,7 +2104,7 @@
    "cls": "print",
    "material": "PETG",
    "process": "3D print as a ring",
-   "note": "Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange.",
+   "note": "Runs on four bearings in its groove, held by a twist-lock lip. 154-tooth internal ring, module 1.5. Bolts to the fender flange.",
    "qty": 2,
    "each_g": 118.0,
    "dims": [
@@ -2936,8 +2936,8 @@
   "clearance": 23.8,
   "lift_max": 106.0,
   "yaw_max": 48.0,
-  "lift_torque": 0.964,
-  "margin": 7.701,
+  "lift_torque": 1.015,
+  "margin": 9.818,
   "interlock": {
    "0": 0,
    "6": 27,

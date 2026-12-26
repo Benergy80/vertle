@@ -16,3 +16,4 @@ __pycache__/
 # raw Higgsfield downloads (the joined film is higgs/river.mp4)
 higgs/clips/
 higgs/motion/f_*/
+web/_phone.html
