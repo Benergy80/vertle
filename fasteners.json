@@ -1,0 +1,77 @@
+[
+ {
+  "qty": 3,
+  "spec": "M4 x 30 socket screw + nyloc nut",
+  "joint": "steel keel plates clamped through the spine"
+ },
+ {
+  "qty": 2,
+  "spec": "capsule slip ring 12.5 mm, 6 wire",
+  "joint": "power + servo bus from the core to each rolling half, on the axle line"
+ },
+ {
+  "qty": 4,
+  "spec": "M5 x 30 button screw + nyloc nut",
+  "joint": "tyre support bearings (625-2RS x8) on spine ears"
+ },
+ {
+  "qty": 8,
+  "spec": "M2 x 6 self-tapping",
+  "joint": "drive servos to spine windows (servo case bosses)"
+ },
+ {
+  "qty": 16,
+  "spec": "M3 x 16 socket screw + M3 nut (captive in tyre ring)",
+  "joint": "tyre ring to fender flange, 8 per half"
+ },
+ {
+  "qty": 8,
+  "spec": "M2 x 8 self-tapping",
+  "joint": "pylon top plates to yaw-servo case bosses"
+ },
+ {
+  "qty": 8,
+  "spec": "M3 x 8 button + M3 nut",
+  "joint": "shoulder shields to the yoke webs, 2 per leg"
+ },
+ {
+  "qty": 16,
+  "spec": "M2.5 x 8 self-tapping",
+  "joint": "thigh and shin panels to the spars, 2 each"
+ },
+ {
+  "qty": 12,
+  "spec": "M3 x 10 countersunk + M3 hex nut (captive in flange)",
+  "joint": "petal shell to spar flange, 3 per leg"
+ },
+ {
+  "qty": 16,
+  "spec": "M3 x 6 button (horn kit)",
+  "joint": "spar hub to lift-servo horn, 4 per leg"
+ },
+ {
+  "qty": 16,
+  "spec": "M3 x 6 button (horn kit)",
+  "joint": "yoke top plate to yaw-servo horn, 4 per leg"
+ },
+ {
+  "qty": 8,
+  "spec": "M2 x 8 self-tapping",
+  "joint": "yoke cheek ears to lift-servo case bosses, 2 per leg"
+ },
+ {
+  "qty": 4,
+  "spec": "M3 x 8 button + M3 nut",
+  "joint": "head-servo shelves to the fenders, 2 per half"
+ },
+ {
+  "qty": 4,
+  "spec": "M2 x 8 self-tapping",
+  "joint": "micro servos to their shelves"
+ },
+ {
+  "qty": 2,
+  "spec": "M3 x 10 countersunk + M3 nut",
+  "joint": "tail weights to the fenders"
+ }
+]

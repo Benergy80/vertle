@@ -1,0 +1,53 @@
+{
+ "servo": {
+  "name": "ST3215-HS",
+  "stall": 1.96,
+  "noload": 11.100294042683936
+ },
+ "gear_ratio": 3.85,
+ "mass_kg": 2.539,
+ "core_mass_kg": 0.735,
+ "core_cg_below_axle_mm": 58.0,
+ "pendulum_torque_max_Nm": 0.418,
+ "ring_stall_torque_Nm": 7.55,
+ "top_speed_m_s": 0.364,
+ "max_slope_deg": 7.6,
+ "max_accel_m_s2": 1.0,
+ "run": {
+  "peak_speed_m_s": 0.365,
+  "peak_core_swing_deg": 20.7,
+  "peak_ring_torque_Nm": 0.213,
+  "peak_torque_fraction_of_stall": 0.028,
+  "time_at_torque_limit_s": 0.18,
+  "friction_needed": 0.132,
+  "friction_available": 0.7,
+  "peak_lateral_accel_m_s2": 0.196,
+  "lateral_accel_limit_m_s2": 1.24,
+  "park_error_deg": [
+   0.0,
+   0.0
+  ],
+  "final_core_swing_deg": 0.05,
+  "brake_to_settled_s": 5.93,
+  "settled_at_s": 19.2265,
+  "align_start_s": 14.868,
+  "distance_m": 3.18,
+  "heading_change_deg": -0.0,
+  "shell_turns": [
+   4.0,
+   4.0
+  ]
+ },
+ "controller": {
+  "kw": 6.0,
+  "k_phi": -6.0,
+  "k_dphi": 0.0,
+  "accel": 0.3,
+  "kp_pos": 1.3,
+  "kp_spin": 3.0,
+  "spin_cap": 0.38,
+  "washout": 1.2,
+  "crr": 0.015,
+  "mu": 0.7
+ }
+}

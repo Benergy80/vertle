@@ -1,0 +1,16 @@
+# render scratch and frames (rebuilt by the scripts)
+frames/
+frames_v1/
+render/out/
+render/ways/
+render/test/
+film/out/
+film/work/
+web/_before_cargo/
+*.blend1
+__pycache__/
+.DS_Store
+# first-version leftovers kept only on disk
+/orbot_anim.blend
+/orbot_closed.glb
+/stl/

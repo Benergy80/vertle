@@ -1,0 +1,207 @@
+/* vertle. the page is laid out like an open book: two pages either side of a fold down the middle of the window.
+   pictures snap to the fold and to the edges in halves, thirds and quarters of a page. one text size for nearly everything,
+   section names sit against the fold, their text starts just past it. */
+
+:root{
+  --ink:#111214;--soft:#6c6f75;--paper:#ecebe7;--orange:#ff4f12;
+  --rule:rgba(17,18,20,.16);--well:#dddcd7;
+  --m:14px;                               /* page inset */
+  --gx:7px;                               /* gutter in the picture indexes */
+  --gap:clamp(40px,3.3vw,60px);           /* between spreads */
+  --top:32px;                             /* small pictures sit this far down from the top of a spread */
+  --fs:clamp(14px,calc(.5vw + 7px),16px); /* the one text size */
+  --cap:max(11px,calc(var(--fs) * .78));  /* captions */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:var(--fs)/1.22 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,video{display:block;width:100%;height:auto}
+p{margin:0}
+.soft{color:var(--soft)}
+
+/* the fold. fixed over everything except the digital twin, which lies on top like a pull-out plate */
+.spine{position:fixed;top:0;bottom:0;left:50%;width:88px;margin-left:-44px;z-index:3;pointer-events:none;mix-blend-mode:multiply;
+  background:linear-gradient(90deg,rgba(17,18,20,0) 0,rgba(17,18,20,.03) 28%,rgba(17,18,20,.09) 44%,rgba(17,18,20,.2) 49.4%,rgba(17,18,20,.26) 50%,rgba(17,18,20,.06) 52.5%,rgba(17,18,20,.015) 66%,rgba(17,18,20,0) 100%)}
+
+/* header. no bar, just two lines of text pinned to the corners */
+.bar{position:fixed;top:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:auto 1fr;gap:var(--m);padding:var(--m);pointer-events:none;transition:background-color .25s}
+.bar.on{background:rgba(236,235,231,.93)}   /* once the cover has gone by, a paper band so the corners stay readable over text */
+section[id]{scroll-margin-top:calc(var(--m) * 2 + 1.3em)}
+.bar a{pointer-events:auto;text-decoration:none}
+.mark{font-weight:700;color:var(--orange)}
+.bar nav{justify-self:end;text-align:right}
+.bar nav a:hover{color:var(--orange)}
+.bar nav a:not(:last-child)::after{content:",";color:var(--ink)}
+
+/* spread 1. the cover */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:min(100svh,70vw)}
+.hero img{height:100%;min-height:min(100svh,70vw);object-fit:cover;object-position:50% 62%;background:var(--well)}
+.hero .caption{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:calc(var(--m) * 4.4) var(--m) var(--m) var(--m)}
+.hero h1{margin:0 0 .12em;font-size:clamp(76px,11.5vw,184px);line-height:.8;letter-spacing:-.05em;color:var(--orange);font-weight:700}
+.hero .intro{max-width:36ch}
+
+/* films. full spread, or two thirds of it pushed against one edge and across the fold */
+.film{position:relative;margin-top:var(--gap)}
+.film video{aspect-ratio:16/9;object-fit:cover;background:var(--well)}
+.film.shift{margin-left:33.333%}
+.film.shift.left{margin-left:0;margin-right:33.333%}
+.sound{position:absolute;right:var(--m);bottom:var(--m);z-index:1;font:inherit;padding:7px 14px;border-radius:999px;border:1px solid var(--ink);background:rgba(236,235,231,.88);color:var(--ink);cursor:pointer}
+.sound:hover,.sound[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+/* text rows. name against the fold on the left page, text from the fold on the right page, a hairline above */
+.row{display:grid;grid-template-columns:1fr 1fr;margin:calc(var(--gap) * 1.7) var(--m) 0;padding:9px 0 calc(var(--gap) * .9);border-top:1px solid var(--rule)}
+.row > :first-child{text-align:right;padding-right:var(--m)}
+.row > :nth-child(2){padding-left:var(--m);max-width:calc(54ch + var(--m))}
+h2{font-size:inherit;line-height:inherit;font-weight:700;letter-spacing:0;margin:0;color:var(--orange)}
+.row .n{display:block;color:var(--soft)}
+.line.row{margin-top:var(--m)}
+
+/* picture spreads on a twelve column grid: six columns a page */
+.set{display:grid;grid-template-columns:repeat(12,1fr);align-items:start;row-gap:calc(var(--gap) * 1.3);margin-top:var(--gap)}
+.set figure,.four figure,.log figure{margin:0}
+.set img{aspect-ratio:4/3;object-fit:cover;background:var(--well)}
+figcaption{font-size:var(--cap);line-height:1.25;max-width:46ch}
+figcaption b{display:block;font-weight:700;color:var(--orange)}
+.set figcaption{padding:7px var(--m) 0}
+/* a: full left page, a quarter at the fold, a quarter at the edge lower down */
+.set.a > :nth-child(1){grid-column:1/7;grid-row:1/3}
+.set.a > :nth-child(2){grid-column:7/10;grid-row:1;margin-top:var(--top)}
+.set.a > :nth-child(3){grid-column:10/13;grid-row:2}
+/* b: two thirds of the left page from the edge, a half page against the fold below it, full right page */
+.set.b > :nth-child(1){grid-column:1/5;grid-row:1;margin-top:var(--top)}
+.set.b > :nth-child(2){grid-column:4/7;grid-row:2}
+.set.b > :nth-child(3){grid-column:7/13;grid-row:1/3}
+/* c: two thirds of the left page against the fold, full right page, a half page at the edge below */
+.set.c > :nth-child(1){grid-column:3/7;grid-row:1;margin-top:var(--top)}
+.set.c > :nth-child(2){grid-column:7/13;grid-row:1/3}
+.set.c > :nth-child(3){grid-column:1/4;grid-row:2}
+
+/* indexes. two pictures a page, small gutters, captions under */
+.four,.log{display:grid;grid-template-columns:repeat(4,1fr);column-gap:var(--gx);row-gap:calc(var(--gap) * .8);padding:0 var(--gx);margin-top:var(--gap);align-items:start}
+.four img{aspect-ratio:1/1;object-fit:cover;background:var(--well)}
+.log img{aspect-ratio:16/9;object-fit:contain;background:var(--well)}
+.four figcaption,.log figcaption{padding-top:6px}
+.scene figure img{cursor:zoom-in}
+
+/* digital twin */
+#twin .head{padding-bottom:22px}
+#twin .stage{position:relative;z-index:4;height:min(84vh,900px);min-height:520px;background:#cfcec9;overflow:hidden}
+#twin canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#twin .labels{position:absolute;inset:0;transition:opacity .3s}
+.label{font-size:11.5px;line-height:1.2;padding:3px 7px;background:rgba(236,235,231,.9);border:1px solid var(--line,#d9d9d4);border-radius:3px}
+.label b{font-weight:500}
+.label.focus{background:var(--orange);border-color:var(--orange);color:#fff}
+.leader{fill:none;stroke:#8f9197;stroke-width:.8}
+.leader.focus{stroke:var(--orange);stroke-width:1.4}
+#twin .status{position:absolute;left:var(--m);top:var(--m);pointer-events:none}
+#twin .phase{font-size:22px;font-weight:700;letter-spacing:-.02em}
+#twin .read{font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+#twin .hover{position:absolute;left:50%;top:var(--m);transform:translateX(-50%);font-size:12.5px;color:var(--soft);pointer-events:none}
+#twin .card{position:absolute;right:var(--m);top:var(--m);width:min(340px,calc(100% - 2 * var(--m)));background:rgba(236,235,231,.96);border:1px solid var(--rule);padding:16px 18px 14px;font-size:13px;line-height:1.4;z-index:2}
+#twin .card h3{margin:2px 0 10px;font-size:19px;letter-spacing:-.02em}
+#twin .card dl{display:grid;grid-template-columns:76px 1fr;gap:5px 10px;margin:0 0 10px}
+#twin .card dt{color:var(--soft)}#twin .card dd{margin:0}
+#twin .card p{margin:0 0 6px}
+#twin .card .x{position:absolute;right:10px;top:10px;border:0;background:none;font:inherit;font-size:12px;color:var(--soft);cursor:pointer}
+#twin .card .files a{margin-right:8px}
+.cls{font-size:11px;font-weight:700;letter-spacing:.02em;margin:0;color:var(--orange)}
+.cls.buy{color:#3a6ea5}.cls.cut{color:#55585e}
+#twin .ctl{position:relative;z-index:4;background:var(--paper);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px var(--m);border-bottom:1px solid var(--rule)}
+#twin .ctl label{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--soft)}
+#twin .ctl input[type=range]{width:min(34vw,300px);accent-color:var(--orange)}
+#twin .ctl .grp{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:inherit;font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip.hot{border-color:var(--orange);color:var(--orange)}
+.chip.hot:hover{background:var(--orange);color:#fff}
+.chip.sw{width:26px;height:26px;padding:0;background:var(--c);border-color:#9a9b9e}
+.chip.sw:hover{background:var(--c)}
+.chip.sw[aria-pressed=true]{background:var(--c);outline:2px solid var(--ink);outline-offset:2px}
+
+/* parts list. qty and part on the left page, how it is made on the right */
+#parts table{width:calc(100% - 2 * var(--m));margin:0 var(--m);border-collapse:collapse;table-layout:fixed;font-size:calc(var(--fs) * .9)}
+#parts th{text-align:left;font-weight:400;color:var(--soft);padding:0 12px 8px 0}
+#parts th:nth-child(1){width:3.5%}#parts th:nth-child(2){width:46.5%}#parts th:nth-child(3){width:14%}#parts th:nth-child(4){width:19%}#parts th:nth-child(5){width:10%}#parts th:nth-child(6){width:7%}
+#parts td{padding:9px 12px 9px 0;border-top:1px solid var(--rule);vertical-align:top}
+#parts th:nth-child(2),#parts td:nth-child(2){padding-right:var(--m)}
+#parts th:nth-child(3),#parts td:nth-child(3){padding-left:var(--m)}
+#parts td.q{font-weight:700;font-variant-numeric:tabular-nums}
+#parts td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--soft)}
+#parts td span{display:block;color:var(--soft);max-width:60ch}
+#parts tr.head td{padding-top:28px;font-weight:700;color:var(--orange);border-top:0}
+#parts tr[data-type]{cursor:pointer}
+#parts tr[data-type]:hover td,#parts tr.on td{background:#e2e1dc}
+#parts tr.on td.q{color:var(--orange)}
+#parts tbody.fast tr:last-child td{border-bottom:1px solid var(--rule)}
+#parts .total,#parts .dl{margin-left:calc(50% + var(--m));padding-right:var(--m)}
+#parts .total{margin-top:18px;margin-bottom:8px}
+.btn{display:inline-block;margin:6px 8px 0 0;padding:7px 14px;border:1px solid var(--ink);border-radius:999px;text-decoration:none}
+.btn:hover{background:var(--ink);color:var(--paper)}
+
+/* specifications. the same rows as the text: name against the fold, value past it */
+.specs .row{padding-bottom:10px}
+.specs table{width:calc(100% - 2 * var(--m));margin:0 var(--m);border-collapse:collapse}
+.specs td{padding:9px 0;border-top:1px solid var(--rule);vertical-align:top}
+.specs td:first-child{width:50%;text-align:right;padding-right:var(--m);color:var(--soft)}
+.specs td:last-child{padding-left:var(--m)}
+.specs td:last-child{max-width:54ch}
+.specs tr:last-child td{border-bottom:1px solid var(--rule)}
+
+/* footer. one line along the bottom edge, split at the fold */
+footer{display:grid;grid-template-columns:1fr 1fr;margin-top:calc(var(--gap) * 2.4);padding:var(--m);color:var(--soft)}
+footer p:nth-child(2){grid-column:2;grid-row:1;padding-left:var(--m)}
+footer p:nth-child(3){grid-column:2;grid-row:1;justify-self:end}
+footer b{color:var(--ink)}
+footer a{text-decoration:none}footer a:hover{color:var(--orange)}
+
+/* a picture on its own */
+.zoom{position:fixed;inset:0;z-index:10;background:var(--paper);display:flex;align-items:center;justify-content:center;padding:52px var(--m) 20px}
+.zoom[hidden]{display:none}
+.zoom figure{margin:0;display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.zoom img{width:auto;max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;cursor:e-resize}
+.zoom figcaption{padding-top:8px;max-width:60ch}
+.zx{position:absolute;top:var(--m);right:var(--m);font:inherit;border:0;background:none;color:var(--ink);cursor:pointer;padding:0}
+.zx:hover{color:var(--orange)}
+
+/* the twin on its own: ?solo=1 */
+body.solo > :not(#twin):not(script){display:none}
+body.solo #twin .head{display:none}
+body.solo #twin .stage{height:calc(100vh - 62px);max-height:none}
+
+/* phones and narrow windows. the fold goes, the rows keep their split */
+@media(max-width:760px){
+  :root{--gap:40px}
+  .spine{display:none}
+  .bar nav a:nth-child(-n+3),.bar nav a:nth-child(6){display:none}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero img{height:min(68svh,620px);min-height:380px;object-position:46% 62%}
+  .hero .caption{padding:16px var(--m) 0;gap:22px}
+  .hero h1{font-size:84px}
+  .film.shift,.film.shift.left{margin:var(--gap) 0 0}
+  .row{grid-template-columns:31% 1fr;margin-top:calc(var(--gap) * 1.4);padding-bottom:var(--gap)}
+  .line.row{margin-top:var(--m)}
+  .set{grid-template-columns:1fr 1fr;row-gap:24px;grid-auto-flow:row dense}
+  .set.a > :nth-child(n),.set.b > :nth-child(n),.set.c > :nth-child(n){grid-column:auto;grid-row:auto;margin-top:0}
+  .set.a > :nth-child(1),.set.b > :nth-child(3),.set.c > :nth-child(2){grid-column:1/-1}
+  .four,.log{grid-template-columns:1fr 1fr;row-gap:24px}
+  .sound{right:var(--m);bottom:var(--m)}
+  #twin .head{padding-bottom:18px}
+  #twin .stage{height:min(70vh,640px);min-height:440px}
+  #twin .labels{display:none}
+  #twin .card{left:var(--m);right:var(--m);top:auto;bottom:12px;width:auto}
+  #parts table{table-layout:auto}
+  #parts th,#parts td{width:auto !important}
+  #parts th:nth-child(n+3),#parts td:nth-child(n+3){display:none}
+  #parts tr.head td{display:table-cell}
+  #parts td:first-child{width:36px !important}
+  #parts .total,#parts .dl{margin-left:var(--m)}
+  .specs td:first-child{width:31%}
+  footer{grid-template-columns:1fr;gap:4px}
+  footer p:nth-child(2),footer p:nth-child(3){grid-column:auto;grid-row:auto;justify-self:start;padding-left:0}
+}
+
+/* no book-fold shadow (removed at the owner's request) */
+.spine{display:none !important}
+.mark{display:inline-flex;align-items:center;gap:7px}
+.mark img{width:22px;height:22px;display:block}

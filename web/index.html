@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vertle. a rolling, walking robot</title>
+<meta name="description" content="A ball that rolls up, opens four petals, puts out its head and walks. Twelve servos, printed parts, screws and nuts.">
+<link rel="stylesheet" href="launch.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+
+
+<header class="bar">
+  <a class="mark" href="#top"><img src="media/vertle_mark.svg" alt="" width="22" height="22">vertle.</a>
+  <nav>
+    <a href="#roll">the roll</a>
+    <a href="#walk">the surprise</a>
+    <a href="#how">how it works</a>
+    <a href="#twin">digital twin</a>
+    <a href="#parts">parts list</a>
+    <a href="#log">development</a>
+    <a href="#specs">specs</a>
+  </nav>
+</header>
+
+<!-- spread 1. the cover: picture on the left page, title on the right -->
+<section id="top" class="hero">
+  <img src="media/hero.jpg" alt="vertle standing on its four petals">
+  <div class="caption">
+    <div>
+      <h1>vertle.</h1>
+      <p>rolling, walking robot</p>
+      <p class="soft">a vertical turtle. fast, for a turtle.</p>
+    </div>
+    <p class="intro">it rolls in as a plain ball, 253 mm across. then it stops, turns its legs underneath, opens four petals, stands on them, and two half heads swing round the front and close into one.</p>
+  </div>
+</section>
+
+<!-- spread 2. the main film, across both pages -->
+<section id="film" class="film">
+  <video muted loop playsinline preload="metadata" poster="media/vertle_poster.jpg" data-autoplay>
+    <source src="media/vertle.mp4" type="video/mp4">
+  </video>
+  <button class="sound" type="button" aria-pressed="false">sound on</button>
+</section>
+
+<section id="roll" class="scene">
+  <header class="row">
+    <div class="lab"><h2>the roll</h2><span class="n">scenario 01</span></div>
+    <p>the whole shell turns. two halves roll around a weighted core that hangs from the axle. same speed to go straight, a little difference to steer, opposite ways to spin on the spot.</p>
+  </header>
+  <div class="film shift">
+    <video muted loop playsinline preload="metadata" poster="media/roll_poster.jpg" data-autoplay>
+      <source src="media/roll.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="set a">
+    <figure><img src="media/roll_1.jpg" alt="vertle rolling across a workshop floor"><figcaption><b>0.36 m/s, flat out</b>fast, for a turtle. gentle on purpose: the push comes from a 0.7 kg core, not from the motors.</figcaption></figure>
+    <figure><img src="media/roll_2.jpg" alt="The tyre bands and the seam between the halves"><figcaption><b>two tyre bands</b>crowned rubber, 32 mm apart. the shell behind them never touches the floor.</figcaption></figure>
+    <figure><img src="media/roll_3.jpg" alt="vertle turning"><figcaption><b>orange rings</b>one on each petal, so you can read the roll from across the room.</figcaption></figure>
+  </div>
+</section>
+
+<section id="walk" class="scene">
+  <header class="row">
+    <div class="lab"><h2>the surprise</h2><span class="n">scenario 02</span></div>
+    <p>it brakes, pirouettes until both pairs of legs are underneath, and the drive motors lock. four petals swing out and down, the ball lifts 24 mm off the floor, the head comes out, and it walks.</p>
+  </header>
+  <div class="film shift left">
+    <video muted loop playsinline preload="metadata" poster="media/walk_poster.jpg" data-autoplay>
+      <source src="media/walk.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="set b">
+    <figure><img src="media/walk_1.jpg" alt="The petals opening"><figcaption><b>01 open</b>each petal turns 103 degrees about a hinge low on the body. the gap to the belly stays constant all the way.</figcaption></figure>
+    <figure><img src="media/walk_2.jpg" alt="The two half heads swinging round the front"><figcaption><b>02 head out</b>half a head lives in each side, above the leg servos. each swings 210 degrees on a micro servo and they meet on the centre line. the back of the head is scooped to the curve of the wheel.</figcaption></figure>
+    <figure><img src="media/walk_3.jpg" alt="vertle standing"><figcaption><b>03 stand</b>it stands on the petal rims. the tyres hang clear.</figcaption></figure>
+  </div>
+  <div class="set c">
+    <figure><img src="media/walk_4.jpg" alt="Leg armour close up"><figcaption><b>armour</b>crowned plates lapped like a suit of armour: a leaf-shaped pauldron over the shoulder, a cap on the hip, a thigh cowl over a knee plate, and a paddle-shaped shin that runs past the ankle.</figcaption></figure>
+    <figure><img src="media/walk_5.jpg" alt="vertle taking a step"><figcaption><b>04 walk</b>a crawl: one leg at a time, body shifted first so the other three always hold it.</figcaption></figure>
+    <figure><img src="media/walk_6.jpg" alt="vertle from the front"><figcaption><b>the face</b>a black visor, two orange eyes, and the chevron tread running up behind it.</figcaption></figure>
+  </div>
+</section>
+
+<section id="colours" class="scene">
+  <header class="row">
+    <div class="lab"><h2>four colours</h2><span class="n">options</span></div>
+    <p>olive. white and orange. orange, red and yellow. white and orange with cyan half shells. the tread is the same on all of them: a grey band with black chevron slots, mirrored left and right, so you can see which half is turning which way.</p>
+  </header>
+  <div class="four">
+    <figure><img src="media/way_olive.jpg" alt="vertle in olive"><figcaption><b>olive</b></figcaption></figure>
+    <figure><img src="media/way_droid.jpg" alt="vertle in white and orange"><figcaption><b>white and orange</b></figcaption></figure>
+    <figure><img src="media/way_armour.jpg" alt="vertle in orange, red and yellow"><figcaption><b>orange, red, yellow</b></figcaption></figure>
+    <figure><img src="media/way_cyan.jpg" alt="vertle in white, orange and cyan"><figcaption><b>white, orange, cyan</b></figcaption></figure>
+  </div>
+</section>
+
+<section id="how" class="film">
+  <video muted loop playsinline preload="metadata" poster="media/explainer.jpg" data-autoplay>
+    <source src="media/explainer.mp4" type="video/mp4">
+  </video>
+</section>
+<section class="line row">
+  <div class="lab"><h2>how it works</h2></div>
+  <p>the film above is the simulation itself: the physics of the roll on the left, a cutaway on the right, speed and core swing underneath.</p>
+</section>
+
+<section id="twin">
+  <div class="head row">
+    <div class="lab"><h2>digital twin</h2></div>
+    <p>the model the robot is built from, moved by the simulation's own numbers. drag to orbit. pull it apart, click any part to isolate its design and see how it is made.</p>
+  </div>
+  <div class="stage">
+    <canvas></canvas>
+    <div class="labels"></div>
+    <div class="status"><div class="phase"></div><div class="read"></div></div>
+    <div class="hover"></div>
+    <aside class="card" hidden></aside>
+  </div>
+  <div class="ctl">
+    <button class="chip hot" id="apart" type="button">take apart</button>
+    <label>explode <input id="explode" type="range" min="0" max="1" step="0.001" value="0"></label>
+    <button class="chip" id="xray" type="button" aria-pressed="false">see inside</button>
+    <span class="grp">
+      <button class="chip" id="play" type="button">pause</button>
+      <button class="chip" data-jump="roll" type="button">roll</button>
+      <button class="chip" data-jump="park" type="button">park</button>
+      <button class="chip" data-jump="unfold" type="button">unfold</button>
+      <button class="chip" data-jump="walk" type="button">walk</button>
+      <button class="chip" data-jump="fold" type="button">fold</button>
+    </span>
+    <label>time <input id="scrub" type="range" min="0" max="100" step="0.01" value="0"></label>
+    <span class="grp ways">
+      <button class="chip sw" data-way="olive" type="button" style="--c:#6f6d40" aria-label="olive"></button>
+      <button class="chip sw" data-way="droid" type="button" style="--c:#eeece6" aria-label="white and orange"></button>
+      <button class="chip sw" data-way="armour" type="button" style="--c:#e8791f" aria-label="orange, red and yellow"></button>
+      <button class="chip sw" data-way="cyan" type="button" style="--c:#27b4e4" aria-label="white and orange with cyan"></button>
+    </span>
+  </div>
+</section>
+
+<section id="parts">
+  <header class="row">
+    <div class="lab"><h2>parts list</h2></div>
+    <p class="lede">every part in the model. click a row to pull the robot apart and pick that design out. printed files are drafts: the yoke and petal meshes still need repair before slicing.</p>
+  </header>
+  <table>
+    <thead><tr><th>qty</th><th>part</th><th>made by</th><th>material or spec</th><th>size, mm</th><th>mass</th></tr></thead>
+    <tbody class="list"></tbody>
+    <tbody><tr class="head"><td colspan="6">fasteners. every joint is a screw and a nut</td></tr></tbody>
+    <tbody class="fast"></tbody>
+  </table>
+  <p class="total"></p>
+  <p class="dl"><a class="btn" href="data/parts.csv" download>parts list, csv</a> <a class="btn" href="models/orbot.glb" download>3d model, glb</a></p>
+</section>
+
+<section id="log" class="scene">
+  <header class="row">
+    <div class="lab"><h2>development</h2><span class="n">working pictures</span></div>
+    <p>how it got here, in order. these are checks and drafts from the build, kept as a record.</p>
+  </header>
+  <div class="log">
+    <figure><img loading="lazy" src="media/dev/p03_sheet.jpg" alt="First model: closed, opening, standing"><figcaption><b>01 first model</b>scaled up from a 51 mm print-in-place toy until ten real servos fit. petals split from the belly on a surface of revolution about the hinge so the gap never changes.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p04_sim_sheet.jpg" alt="Collision simulation frames"><figcaption><b>02 collision check</b>every frame of unfold, walk and fold tested triangle against triangle. joint hard stops tested just inside and just outside their limits.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p05_sheet.jpg" alt="Cutaway of the hanging core"><figcaption><b>03 the whole ball rolls</b>version two. the tyres stopped spinning round a fixed body; instead two halves roll around a core that hangs from the axle.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p06_roll_physics.jpg" alt="Path, speed, core swing and motor torque over time"><figcaption><b>04 roll physics</b>a run of the rolling model: spin, go, two arcs, brake, line up. the core swings forward to drive and back to brake.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p08_video_sheet.jpg" alt="Frames from the explainer film"><figcaption><b>05 explainer film</b>outside view beside a cutaway, with the numbers from the same run.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p10_cycles_preview.jpg" alt="First ray-traced previews in two rooms"><figcaption><b>06 two rooms</b>first ray-traced previews: a workshop for the roll, a living room for the surprise.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p13_colourways.jpg" alt="Five colour studies"><figcaption><b>07 colour studies</b>five tries. four were kept.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p14_white_orange_tread.jpg" alt="The chevron tread in white and orange"><figcaption><b>08 tread</b>slots cut through a 1 mm grey band show the black ring underneath.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p17_head_panels.jpg" alt="First head and leg panels"><figcaption><b>09 a head, and leg panels</b>first try: a small head in two halves, flat panels on the spars. every new part went through the same collision checks before it stayed.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p18_armour_head.jpg" alt="Bigger head, faceted armour"><figcaption><b>10 bigger head</b>the head grew and its back was scooped to the wheel. the armour was faceted here.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p19_smooth_armour.jpg" alt="Smooth crowned armour"><figcaption><b>11 smooth armour</b>the plates became crowned surfaces with one soft crease, lapped at the joints.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/brand_sheet_1.jpg" alt="Brand sheet: wordmark, ball symbol, chevron strip, ring, palette"><figcaption><b>13 a name and a mark</b>vertle, for vertical turtle. a ball with two chevron bands and one ring. the chevrons double as speed stripes, which is the joke.</figcaption></figure>
+    <figure><img loading="lazy" src="media/dev/p11_vectary_roll_hero_check.jpg" alt="Model render, enhanced render and composite side by side"><figcaption><b>12 finishing</b>left: the model render. middle: the same frame finished as a photograph. right: the true model laid back over it, to check nothing was redrawn.</figcaption></figure>
+  </div>
+</section>
+
+<section id="specs" class="specs">
+  <header class="row">
+    <div class="lab"><h2>specifications</h2></div>
+  </header>
+  <table>
+    <tr><td>size</td><td>253 mm ball. about 2.5 kg</td></tr>
+    <tr><td>rolling</td><td>two shell halves on eight bearings around a hanging core. 0.36 m/s flat out (fast, for a turtle), slopes to about 8 degrees</td></tr>
+    <tr><td>staying upright</td><td>the tyre bands stand 1.5 mm proud, and the weight hangs 18 mm below the centre, so it rights itself like a weighted toy. sideways tipping has not been simulated</td></tr>
+    <tr><td>drive</td><td>two st3215-hs bus servos in wheel mode, 40-tooth pinions on 154-tooth internal rings</td></tr>
+    <tr><td>legs</td><td>four, two servos each: swing 0 to 48 degrees, lift 0 to 106 degrees, with printed hard stops at both ends</td></tr>
+    <tr><td>head</td><td>two halves on micro servos, 210 degrees of swing, only once the petals are at least 40 degrees open</td></tr>
+    <tr><td>standing</td><td>24 mm under the tyres. the crawl keeps the weight 9 mm inside the three feet on the floor</td></tr>
+    <tr><td>power</td><td>3s lipo, 2200 mah, through a slip ring into each half</td></tr>
+    <tr><td>controller</td><td>esp32 serial bus servo driver, plus a tilt sensor to damp the rocking</td></tr>
+    <tr><td>make</td><td>printed parts, steel keel plates and tail weights, screws and nuts. no glue, no inserts</td></tr>
+    <tr><td>checked</td><td>721 frames of unfold, head out, walk, head in and fold with no part touching another. a full turn of the core inside the shell, clear</td></tr>
+    <tr><td>status</td><td>design model and simulation. not built yet</td></tr>
+  </table>
+</section>
+
+<footer>
+  <p><b>vertle</b> rolling, walking robot</p>
+  <p>ChiLab</p>
+  <p><a href="#twin">digital twin</a> · <a href="#parts">parts list</a></p>
+</footer>
+
+<div class="zoom" hidden><figure><img alt=""><figcaption></figcaption></figure><button class="zx" type="button">close</button></div>
+
+<script type="module" src="twin.js"></script>
+<script>
+const films = document.querySelectorAll('video[data-autoplay]');
+const watch = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting && e.intersectionRatio >= 0.4) e.target.play().catch(() => {});
+    else e.target.pause();
+  }
+}, { threshold: [0, 0.4, 0.8] });
+films.forEach(v => watch.observe(v));
+
+// the header is two lines of text over the cover. past the cover it gets a paper band.
+const bar = document.querySelector('.bar'), cover = document.querySelector('#top img');
+const band = () => bar.classList.toggle('on', scrollY > cover.offsetHeight - bar.offsetHeight);
+addEventListener('scroll', band, { passive: true }); addEventListener('resize', band); band();
+
+const sound = document.querySelector('.sound');
+sound.onclick = () => { const v = document.querySelector('#film video'); v.muted = !v.muted; sound.textContent = v.muted ? 'sound on' : 'sound off'; sound.setAttribute('aria-pressed', String(!v.muted)); if (!v.muted) v.play().catch(() => {}); };
+
+// click a picture to see it on its own. arrows step through, escape closes.
+const zoom = document.querySelector('.zoom'), zimg = zoom.querySelector('img'), zcap = zoom.querySelector('figcaption');
+const pics = [...document.querySelectorAll('.scene figure img')];
+let at = -1;
+const show = (i) => { at = (i + pics.length) % pics.length; const p = pics[at]; zimg.src = p.currentSrc || p.src; zimg.alt = p.alt; const c = p.parentElement.querySelector('figcaption'); zcap.innerHTML = c ? c.innerHTML : ''; zoom.hidden = false; };
+const shut = () => { zoom.hidden = true; at = -1; };
+pics.forEach((p, i) => { p.tabIndex = 0; p.onclick = () => show(i); p.onkeydown = (e) => { if (e.key === 'Enter') show(i); }; });
+zoom.onclick = (e) => { if (e.target === zimg && pics.length > 1) show(at + 1); else shut(); };
+addEventListener('keydown', (e) => { if (zoom.hidden) return; if (e.key === 'Escape') shut(); if (e.key === 'ArrowRight') show(at + 1); if (e.key === 'ArrowLeft') show(at - 1); });
+</script>
+</body>
+</html>

@@ -1,0 +1,2666 @@
+{
+ "parts": [
+  {
+   "id": "tire_L",
+   "type": "tire",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 131.5,
+   "dims": [
+    252.0,
+    252.0,
+    26.0
+   ],
+   "center": [
+    0.0,
+    16.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tire_R",
+   "type": "tire",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 131.5,
+   "dims": [
+    252.0,
+    252.0,
+    26.0
+   ],
+   "center": [
+    0.0,
+    -16.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tread_L",
+   "type": "tread",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 16.5,
+   "dims": [
+    252.6,
+    252.6,
+    22.0
+   ],
+   "center": [
+    0.0,
+    16.0,
+    0.0
+   ]
+  },
+  {
+   "id": "tread_R",
+   "type": "tread",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 16.5,
+   "dims": [
+    252.6,
+    252.6,
+    22.0
+   ],
+   "center": [
+    0.0,
+    -16.0,
+    0.0
+   ]
+  },
+  {
+   "id": "spine",
+   "type": "spine",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 85.7,
+   "dims": [
+    212.0,
+    212.0,
+    4.0
+   ],
+   "center": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "bearing_45_L",
+   "type": "bearing",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    77.07,
+    8.0,
+    77.07
+   ]
+  },
+  {
+   "id": "bearing_45_R",
+   "type": "bearing",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    77.07,
+    -8.0,
+    77.07
+   ]
+  },
+  {
+   "id": "bearing_bolt_45",
+   "type": "bearing_bolt",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 3.7,
+   "dims": [
+    25.0,
+    5.0,
+    5.0
+   ],
+   "center": [
+    77.07,
+    0.0,
+    77.07
+   ]
+  },
+  {
+   "id": "bearing_135_L",
+   "type": "bearing",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    -77.07,
+    8.0,
+    77.07
+   ]
+  },
+  {
+   "id": "bearing_135_R",
+   "type": "bearing",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    -77.07,
+    -8.0,
+    77.07
+   ]
+  },
+  {
+   "id": "bearing_bolt_135",
+   "type": "bearing_bolt",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 3.7,
+   "dims": [
+    25.0,
+    5.0,
+    5.0
+   ],
+   "center": [
+    -77.07,
+    0.0,
+    77.07
+   ]
+  },
+  {
+   "id": "bearing_225_L",
+   "type": "bearing",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    -77.07,
+    8.0,
+    -77.07
+   ]
+  },
+  {
+   "id": "bearing_225_R",
+   "type": "bearing",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    -77.07,
+    -8.0,
+    -77.07
+   ]
+  },
+  {
+   "id": "bearing_bolt_225",
+   "type": "bearing_bolt",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 3.7,
+   "dims": [
+    25.0,
+    5.0,
+    5.0
+   ],
+   "center": [
+    -77.07,
+    0.0,
+    -77.07
+   ]
+  },
+  {
+   "id": "bearing_315_L",
+   "type": "bearing",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    77.07,
+    8.0,
+    -77.07
+   ]
+  },
+  {
+   "id": "bearing_315_R",
+   "type": "bearing",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "center": [
+    77.07,
+    -8.0,
+    -77.07
+   ]
+  },
+  {
+   "id": "bearing_bolt_315",
+   "type": "bearing_bolt",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 3.7,
+   "dims": [
+    25.0,
+    5.0,
+    5.0
+   ],
+   "center": [
+    77.07,
+    0.0,
+    -77.07
+   ]
+  },
+  {
+   "id": "drive_servo_L",
+   "type": "servo_drive",
+   "group": "body",
+   "where": "left",
+   "role": "drive servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    32.5,
+    -10.0,
+    -83.13
+   ]
+  },
+  {
+   "id": "drive_servo_L_horn",
+   "type": "horn",
+   "group": "body",
+   "where": "left",
+   "role": "drive servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    20.0,
+    10.15,
+    -83.13
+   ]
+  },
+  {
+   "id": "pinion_L",
+   "type": "pinion",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 19.8,
+   "dims": [
+    59.6,
+    59.6,
+    14.0
+   ],
+   "center": [
+    20.0,
+    20.0,
+    -83.13
+   ]
+  },
+  {
+   "id": "drive_servo_R",
+   "type": "servo_drive",
+   "group": "body",
+   "where": "right",
+   "role": "drive servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    -32.5,
+    10.0,
+    -83.13
+   ]
+  },
+  {
+   "id": "drive_servo_R_horn",
+   "type": "horn",
+   "group": "body",
+   "where": "right",
+   "role": "drive servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    -20.0,
+    -10.15,
+    -83.13
+   ]
+  },
+  {
+   "id": "pinion_R",
+   "type": "pinion",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 19.8,
+   "dims": [
+    59.6,
+    59.6,
+    14.0
+   ],
+   "center": [
+    -20.0,
+    -20.0,
+    -83.13
+   ]
+  },
+  {
+   "id": "battery",
+   "type": "battery",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 185.0,
+   "dims": [
+    105.0,
+    34.0,
+    24.0
+   ],
+   "center": [
+    0.0,
+    0.0,
+    -56.0
+   ]
+  },
+  {
+   "id": "controller",
+   "type": "controller",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 25.0,
+   "dims": [
+    65.0,
+    30.0,
+    10.0
+   ],
+   "center": [
+    0.0,
+    0.0,
+    48.0
+   ]
+  },
+  {
+   "id": "tray",
+   "type": "tray",
+   "group": "body",
+   "where": "",
+   "role": "",
+   "mass_g": 13.5,
+   "dims": [
+    112.0,
+    38.0,
+    29.2
+   ],
+   "center": [
+    0.0,
+    0.0,
+    -55.6
+   ]
+  },
+  {
+   "id": "keel_L",
+   "type": "keel",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 92.0,
+   "dims": [
+    104.6,
+    38.5,
+    9.0
+   ],
+   "center": [
+    0.0,
+    6.8,
+    -91.25
+   ]
+  },
+  {
+   "id": "slipring_L",
+   "type": "slipring",
+   "group": "body",
+   "where": "left",
+   "role": "",
+   "mass_g": 12.0,
+   "dims": [
+    25.0,
+    12.5,
+    12.5
+   ],
+   "center": [
+    0.0,
+    25.5,
+    0.0
+   ]
+  },
+  {
+   "id": "keel_R",
+   "type": "keel",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 92.0,
+   "dims": [
+    104.6,
+    38.5,
+    9.0
+   ],
+   "center": [
+    0.0,
+    -6.8,
+    -91.25
+   ]
+  },
+  {
+   "id": "slipring_R",
+   "type": "slipring",
+   "group": "body",
+   "where": "right",
+   "role": "",
+   "mass_g": 12.0,
+   "dims": [
+    25.0,
+    12.5,
+    12.5
+   ],
+   "center": [
+    0.0,
+    -25.5,
+    0.0
+   ]
+  },
+  {
+   "id": "pod_L",
+   "type": "pod",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 167.5,
+   "dims": [
+    241.9,
+    241.9,
+    81.1
+   ],
+   "center": [
+    0.0,
+    69.46,
+    0.0
+   ]
+  },
+  {
+   "id": "pod_R",
+   "type": "pod",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 167.5,
+   "dims": [
+    241.9,
+    241.9,
+    81.1
+   ],
+   "center": [
+    0.0,
+    -69.46,
+    0.0
+   ]
+  },
+  {
+   "id": "yaw_servo_FL",
+   "type": "servo_leg",
+   "group": "fix_FL",
+   "where": "front left",
+   "role": "yaw servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    24.0,
+    59.5,
+    29.5
+   ]
+  },
+  {
+   "id": "yaw_servo_FL_horn",
+   "type": "horn",
+   "group": "yaw_FL",
+   "where": "front left",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    36.5,
+    59.5,
+    49.65
+   ]
+  },
+  {
+   "id": "yaw_servo_FL_idler",
+   "type": "idler",
+   "group": "yaw_FL",
+   "where": "front left",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    20.0,
+    20.0,
+    4.2
+   ],
+   "center": [
+    36.5,
+    59.5,
+    9.6
+   ]
+  },
+  {
+   "id": "lift_servo_FL",
+   "type": "servo_leg",
+   "group": "yaw_FL",
+   "where": "front left",
+   "role": "lift servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    36.5,
+    59.5,
+    -55.5
+   ]
+  },
+  {
+   "id": "lift_servo_FL_horn",
+   "type": "horn",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "lift servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    16.35,
+    59.5,
+    -68.0
+   ]
+  },
+  {
+   "id": "yoke_FL",
+   "type": "yoke",
+   "group": "yaw_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 16.5,
+   "dims": [
+    122.5,
+    47.8,
+    36.8
+   ],
+   "center": [
+    32.9,
+    63.89,
+    -6.26
+   ]
+  },
+  {
+   "id": "petal_FL",
+   "type": "petal",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 76.2,
+   "dims": [
+    177.6,
+    119.2,
+    90.0
+   ],
+   "center": [
+    60.34,
+    79.99,
+    31.13
+   ]
+  },
+  {
+   "id": "spar_FL",
+   "type": "spar",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 9.3,
+   "dims": [
+    117.6,
+    112.7,
+    17.0
+   ],
+   "center": [
+    11.5,
+    65.23,
+    -24.65
+   ]
+  },
+  {
+   "id": "spar_thigh_FL",
+   "type": "thigh",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 3.8,
+   "dims": [
+    69.6,
+    64.0,
+    13.0
+   ],
+   "center": [
+    11.7,
+    38.2,
+    -49.5
+   ]
+  },
+  {
+   "id": "spar_shin_FL",
+   "type": "shin",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 5.9,
+   "dims": [
+    62.6,
+    27.6,
+    9.1
+   ],
+   "center": [
+    18.35,
+    41.42,
+    -12.89
+   ]
+  },
+  {
+   "id": "shield_FL",
+   "type": "shield",
+   "group": "yaw_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 6.1,
+   "dims": [
+    63.9,
+    33.1,
+    29.8
+   ],
+   "center": [
+    44.9,
+    66.55,
+    -8.03
+   ]
+  },
+  {
+   "id": "badge_FL",
+   "type": "badge",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 0.6,
+   "dims": [
+    36.3,
+    34.4,
+    33.6
+   ],
+   "center": [
+    63.87,
+    76.16,
+    72.45
+   ]
+  },
+  {
+   "id": "yaw_servo_FR",
+   "type": "servo_leg",
+   "group": "fix_FR",
+   "where": "front right",
+   "role": "yaw servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    24.0,
+    -59.5,
+    29.5
+   ]
+  },
+  {
+   "id": "yaw_servo_FR_horn",
+   "type": "horn",
+   "group": "yaw_FR",
+   "where": "front right",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    36.5,
+    -59.5,
+    49.65
+   ]
+  },
+  {
+   "id": "yaw_servo_FR_idler",
+   "type": "idler",
+   "group": "yaw_FR",
+   "where": "front right",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    20.0,
+    20.0,
+    4.2
+   ],
+   "center": [
+    36.5,
+    -59.5,
+    9.6
+   ]
+  },
+  {
+   "id": "lift_servo_FR",
+   "type": "servo_leg",
+   "group": "yaw_FR",
+   "where": "front right",
+   "role": "lift servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    36.5,
+    -59.5,
+    -55.5
+   ]
+  },
+  {
+   "id": "lift_servo_FR_horn",
+   "type": "horn",
+   "group": "lift_FR",
+   "where": "front right",
+   "role": "lift servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    16.35,
+    -59.5,
+    -68.0
+   ]
+  },
+  {
+   "id": "petal_FR",
+   "type": "petal",
+   "group": "lift_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 76.2,
+   "dims": [
+    177.6,
+    119.2,
+    90.0
+   ],
+   "center": [
+    60.34,
+    -79.99,
+    31.13
+   ]
+  },
+  {
+   "id": "yoke_FR",
+   "type": "yoke",
+   "group": "yaw_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 16.5,
+   "dims": [
+    122.5,
+    47.8,
+    36.8
+   ],
+   "center": [
+    32.9,
+    -63.89,
+    -6.26
+   ]
+  },
+  {
+   "id": "spar_FR",
+   "type": "spar",
+   "group": "lift_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 9.3,
+   "dims": [
+    117.6,
+    112.7,
+    17.0
+   ],
+   "center": [
+    11.5,
+    -65.23,
+    -24.65
+   ]
+  },
+  {
+   "id": "spar_thigh_FR",
+   "type": "thigh",
+   "group": "lift_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 3.8,
+   "dims": [
+    69.6,
+    64.0,
+    13.0
+   ],
+   "center": [
+    11.7,
+    -38.2,
+    -49.5
+   ]
+  },
+  {
+   "id": "spar_shin_FR",
+   "type": "shin",
+   "group": "lift_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 5.9,
+   "dims": [
+    62.6,
+    27.6,
+    9.1
+   ],
+   "center": [
+    18.35,
+    -41.42,
+    -12.89
+   ]
+  },
+  {
+   "id": "shield_FR",
+   "type": "shield",
+   "group": "yaw_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 6.1,
+   "dims": [
+    63.9,
+    33.1,
+    29.8
+   ],
+   "center": [
+    44.9,
+    -66.55,
+    -8.03
+   ]
+  },
+  {
+   "id": "badge_FR",
+   "type": "badge",
+   "group": "lift_FR",
+   "where": "front right",
+   "role": "",
+   "mass_g": 0.6,
+   "dims": [
+    36.3,
+    34.4,
+    33.6
+   ],
+   "center": [
+    63.87,
+    -76.16,
+    72.45
+   ]
+  },
+  {
+   "id": "yaw_servo_RL",
+   "type": "servo_leg",
+   "group": "fix_RL",
+   "where": "rear left",
+   "role": "yaw servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    -24.0,
+    59.5,
+    29.5
+   ]
+  },
+  {
+   "id": "yaw_servo_RL_horn",
+   "type": "horn",
+   "group": "yaw_RL",
+   "where": "rear left",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    -36.5,
+    59.5,
+    49.65
+   ]
+  },
+  {
+   "id": "yaw_servo_RL_idler",
+   "type": "idler",
+   "group": "yaw_RL",
+   "where": "rear left",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    20.0,
+    20.0,
+    4.2
+   ],
+   "center": [
+    -36.5,
+    59.5,
+    9.6
+   ]
+  },
+  {
+   "id": "lift_servo_RL",
+   "type": "servo_leg",
+   "group": "yaw_RL",
+   "where": "rear left",
+   "role": "lift servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    -36.5,
+    59.5,
+    -55.5
+   ]
+  },
+  {
+   "id": "lift_servo_RL_horn",
+   "type": "horn",
+   "group": "lift_RL",
+   "where": "rear left",
+   "role": "lift servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    -16.35,
+    59.5,
+    -68.0
+   ]
+  },
+  {
+   "id": "petal_RL",
+   "type": "petal",
+   "group": "lift_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 76.2,
+   "dims": [
+    177.6,
+    119.2,
+    90.0
+   ],
+   "center": [
+    -60.34,
+    79.99,
+    31.13
+   ]
+  },
+  {
+   "id": "yoke_RL",
+   "type": "yoke",
+   "group": "yaw_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 16.5,
+   "dims": [
+    122.5,
+    47.8,
+    36.8
+   ],
+   "center": [
+    -32.9,
+    63.89,
+    -6.26
+   ]
+  },
+  {
+   "id": "spar_RL",
+   "type": "spar",
+   "group": "lift_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 9.3,
+   "dims": [
+    117.6,
+    112.7,
+    17.0
+   ],
+   "center": [
+    -11.5,
+    65.23,
+    -24.65
+   ]
+  },
+  {
+   "id": "spar_thigh_RL",
+   "type": "thigh",
+   "group": "lift_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 3.8,
+   "dims": [
+    69.6,
+    64.0,
+    13.0
+   ],
+   "center": [
+    -11.7,
+    38.2,
+    -49.5
+   ]
+  },
+  {
+   "id": "spar_shin_RL",
+   "type": "shin",
+   "group": "lift_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 5.9,
+   "dims": [
+    62.6,
+    27.6,
+    9.1
+   ],
+   "center": [
+    -18.35,
+    41.42,
+    -12.89
+   ]
+  },
+  {
+   "id": "shield_RL",
+   "type": "shield",
+   "group": "yaw_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 6.1,
+   "dims": [
+    63.9,
+    33.1,
+    29.8
+   ],
+   "center": [
+    -44.9,
+    66.55,
+    -8.03
+   ]
+  },
+  {
+   "id": "badge_RL",
+   "type": "badge",
+   "group": "lift_RL",
+   "where": "rear left",
+   "role": "",
+   "mass_g": 0.6,
+   "dims": [
+    36.3,
+    34.4,
+    33.6
+   ],
+   "center": [
+    -63.87,
+    76.16,
+    72.45
+   ]
+  },
+  {
+   "id": "yaw_servo_RR",
+   "type": "servo_leg",
+   "group": "fix_RR",
+   "where": "rear right",
+   "role": "yaw servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    -24.0,
+    -59.5,
+    29.5
+   ]
+  },
+  {
+   "id": "yaw_servo_RR_horn",
+   "type": "horn",
+   "group": "yaw_RR",
+   "where": "rear right",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    -36.5,
+    -59.5,
+    49.65
+   ]
+  },
+  {
+   "id": "yaw_servo_RR_idler",
+   "type": "idler",
+   "group": "yaw_RR",
+   "where": "rear right",
+   "role": "yaw servo",
+   "mass_g": 0.0,
+   "dims": [
+    20.0,
+    20.0,
+    4.2
+   ],
+   "center": [
+    -36.5,
+    -59.5,
+    9.6
+   ]
+  },
+  {
+   "id": "lift_servo_RR",
+   "type": "servo_leg",
+   "group": "yaw_RR",
+   "where": "rear right",
+   "role": "lift servo",
+   "mass_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "center": [
+    -36.5,
+    -59.5,
+    -55.5
+   ]
+  },
+  {
+   "id": "lift_servo_RR_horn",
+   "type": "horn",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "lift servo",
+   "mass_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "center": [
+    -16.35,
+    -59.5,
+    -68.0
+   ]
+  },
+  {
+   "id": "petal_RR",
+   "type": "petal",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 76.2,
+   "dims": [
+    177.6,
+    119.2,
+    90.0
+   ],
+   "center": [
+    -60.34,
+    -79.99,
+    31.13
+   ]
+  },
+  {
+   "id": "yoke_RR",
+   "type": "yoke",
+   "group": "yaw_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 16.5,
+   "dims": [
+    122.5,
+    47.8,
+    36.8
+   ],
+   "center": [
+    -32.9,
+    -63.89,
+    -6.26
+   ]
+  },
+  {
+   "id": "spar_RR",
+   "type": "spar",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 9.3,
+   "dims": [
+    117.6,
+    112.7,
+    17.0
+   ],
+   "center": [
+    -11.5,
+    -65.23,
+    -24.65
+   ]
+  },
+  {
+   "id": "spar_thigh_RR",
+   "type": "thigh",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 3.8,
+   "dims": [
+    69.6,
+    64.0,
+    13.0
+   ],
+   "center": [
+    -11.7,
+    -38.2,
+    -49.5
+   ]
+  },
+  {
+   "id": "spar_shin_RR",
+   "type": "shin",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 5.9,
+   "dims": [
+    62.6,
+    27.6,
+    9.1
+   ],
+   "center": [
+    -18.35,
+    -41.42,
+    -12.89
+   ]
+  },
+  {
+   "id": "shield_RR",
+   "type": "shield",
+   "group": "yaw_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 6.1,
+   "dims": [
+    63.9,
+    33.1,
+    29.8
+   ],
+   "center": [
+    -44.9,
+    -66.55,
+    -8.03
+   ]
+  },
+  {
+   "id": "badge_RR",
+   "type": "badge",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 0.6,
+   "dims": [
+    36.3,
+    34.4,
+    33.6
+   ],
+   "center": [
+    -63.87,
+    -76.16,
+    72.45
+   ]
+  },
+  {
+   "id": "head_L",
+   "type": "head",
+   "group": "swing_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 29.9,
+   "dims": [
+    54.0,
+    41.3,
+    31.8
+   ],
+   "center": [
+    21.25,
+    56.61,
+    73.91
+   ]
+  },
+  {
+   "id": "visor_L",
+   "type": "visor",
+   "group": "swing_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 1.6,
+   "dims": [
+    25.3,
+    19.3,
+    8.2
+   ],
+   "center": [
+    6.53,
+    46.0,
+    75.3
+   ]
+  },
+  {
+   "id": "eye_L",
+   "type": "eye",
+   "group": "swing_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 0.1,
+   "dims": [
+    6.6,
+    6.6,
+    6.6
+   ],
+   "center": [
+    6.77,
+    40.51,
+    75.3
+   ]
+  },
+  {
+   "id": "neck_L",
+   "type": "neck",
+   "group": "swing_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 7.2,
+   "dims": [
+    63.7,
+    29.1,
+    12.9
+   ],
+   "center": [
+    59.12,
+    51.65,
+    66.75
+   ]
+  },
+  {
+   "id": "head_servo_L",
+   "type": "headservo",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 14.0,
+   "dims": [
+    30.0,
+    23.0,
+    12.5
+   ],
+   "center": [
+    80.0,
+    47.0,
+    45.0
+   ]
+  },
+  {
+   "id": "head_mount_L",
+   "type": "headmount",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 3.6,
+   "dims": [
+    28.0,
+    21.1,
+    20.0
+   ],
+   "center": [
+    80.0,
+    44.45,
+    20.0
+   ]
+  },
+  {
+   "id": "head_cowl_L",
+   "type": "headcowl",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 16.4,
+   "dims": [
+    36.2,
+    26.4,
+    20.8
+   ],
+   "center": [
+    80.2,
+    44.33,
+    41.6
+   ]
+  },
+  {
+   "id": "sternum_L",
+   "type": "sternum",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 1.5,
+   "dims": [
+    40.5,
+    15.2,
+    3.3
+   ],
+   "center": [
+    0.0,
+    74.05,
+    29.75
+   ]
+  },
+  {
+   "id": "tail_weight_L",
+   "type": "tailweight",
+   "group": "half_L",
+   "where": "left",
+   "role": "",
+   "mass_g": 23.6,
+   "dims": [
+    22.0,
+    22.0,
+    8.0
+   ],
+   "center": [
+    -78.0,
+    38.2,
+    45.0
+   ]
+  },
+  {
+   "id": "head_R",
+   "type": "head",
+   "group": "swing_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 29.9,
+   "dims": [
+    54.0,
+    41.3,
+    31.8
+   ],
+   "center": [
+    21.25,
+    -56.61,
+    73.91
+   ]
+  },
+  {
+   "id": "visor_R",
+   "type": "visor",
+   "group": "swing_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 1.6,
+   "dims": [
+    25.3,
+    19.3,
+    8.2
+   ],
+   "center": [
+    6.53,
+    -46.0,
+    75.3
+   ]
+  },
+  {
+   "id": "eye_R",
+   "type": "eye",
+   "group": "swing_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 0.1,
+   "dims": [
+    6.6,
+    6.6,
+    6.6
+   ],
+   "center": [
+    6.77,
+    -40.51,
+    75.3
+   ]
+  },
+  {
+   "id": "neck_R",
+   "type": "neck",
+   "group": "swing_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 7.2,
+   "dims": [
+    63.7,
+    29.1,
+    12.9
+   ],
+   "center": [
+    59.12,
+    -51.65,
+    66.75
+   ]
+  },
+  {
+   "id": "head_servo_R",
+   "type": "headservo",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 14.0,
+   "dims": [
+    30.0,
+    23.0,
+    12.5
+   ],
+   "center": [
+    80.0,
+    -47.0,
+    45.0
+   ]
+  },
+  {
+   "id": "head_mount_R",
+   "type": "headmount",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 3.6,
+   "dims": [
+    28.0,
+    21.1,
+    20.0
+   ],
+   "center": [
+    80.0,
+    -44.45,
+    20.0
+   ]
+  },
+  {
+   "id": "head_cowl_R",
+   "type": "headcowl",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 16.4,
+   "dims": [
+    36.2,
+    26.4,
+    20.8
+   ],
+   "center": [
+    80.2,
+    -44.33,
+    41.6
+   ]
+  },
+  {
+   "id": "sternum_R",
+   "type": "sternum",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 1.5,
+   "dims": [
+    40.5,
+    15.2,
+    3.3
+   ],
+   "center": [
+    0.0,
+    -74.05,
+    29.75
+   ]
+  },
+  {
+   "id": "tail_weight_R",
+   "type": "tailweight",
+   "group": "half_R",
+   "where": "right",
+   "role": "",
+   "mass_g": 23.6,
+   "dims": [
+    22.0,
+    22.0,
+    8.0
+   ],
+   "center": [
+    -78.0,
+    -38.2,
+    45.0
+   ]
+  },
+  {
+   "id": "mark_FL",
+   "type": "marking",
+   "group": "lift_FL",
+   "where": "front left",
+   "role": "",
+   "mass_g": 2.2,
+   "dims": [
+    33.0,
+    20.1,
+    16.5
+   ],
+   "center": [
+    75.43,
+    97.89,
+    3.96
+   ]
+  },
+  {
+   "id": "mark_RR",
+   "type": "marking",
+   "group": "lift_RR",
+   "where": "rear right",
+   "role": "",
+   "mass_g": 2.2,
+   "dims": [
+    33.0,
+    20.1,
+    16.5
+   ],
+   "center": [
+    -75.43,
+    -97.89,
+    3.96
+   ]
+  }
+ ],
+ "types": {
+  "petal": {
+   "label": "Petal shell",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print, 0.2 mm, shell side up on tree supports",
+   "note": "Outer skin and foot. Two as drawn, two mirrored. Bolts to the spar flange with three M3 screws.",
+   "qty": 4,
+   "each_g": 76.2,
+   "dims": [
+    177.6,
+    119.2,
+    90.0
+   ],
+   "ids": [
+    "petal_FL",
+    "petal_FR",
+    "petal_RL",
+    "petal_RR"
+   ],
+   "files": [
+    "stl/petal_FL.stl",
+    "stl/petal_FR.stl"
+   ]
+  },
+  "badge": {
+   "label": "Petal ring inlay",
+   "cls": "print",
+   "material": "PETG, orange",
+   "process": "3D print flat, press fit",
+   "note": "Second-colour ring so the roll reads from across the room.",
+   "qty": 4,
+   "each_g": 0.6,
+   "dims": [
+    36.3,
+    34.4,
+    33.6
+   ],
+   "ids": [
+    "badge_FL",
+    "badge_FR",
+    "badge_RL",
+    "badge_RR"
+   ],
+   "files": [
+    "stl/badge_FL.stl"
+   ]
+  },
+  "spar": {
+   "label": "Leg spar",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print on its side, 4 walls, 40% fill",
+   "note": "Carries the petal from the lift-servo horn. Its elbow passes through the fender window when the petal is closed.",
+   "qty": 4,
+   "each_g": 9.3,
+   "dims": [
+    117.6,
+    112.7,
+    17.0
+   ],
+   "ids": [
+    "spar_FL",
+    "spar_FR",
+    "spar_RL",
+    "spar_RR"
+   ],
+   "files": [
+    "stl/spar_FL.stl",
+    "stl/spar_FR.stl"
+   ]
+  },
+  "yoke": {
+   "label": "Yaw yoke",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print, 4 walls, 40% fill",
+   "note": "Hangs from the yaw-servo horn and carries the lift servo. Its tab rides in the pylon slot: that slot is the yaw hard stop.",
+   "qty": 4,
+   "each_g": 16.5,
+   "dims": [
+    122.5,
+    47.8,
+    36.8
+   ],
+   "ids": [
+    "yoke_FL",
+    "yoke_FR",
+    "yoke_RL",
+    "yoke_RR"
+   ],
+   "files": [
+    "stl/yoke_FL.stl",
+    "stl/yoke_FR.stl"
+   ]
+  },
+  "pod": {
+   "label": "Half shell (fender, belly, pylon)",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print, fender face down",
+   "note": "The structure of one rolling half: fender wall, belly skin, tyre flange and the pylon that holds two yaw servos. One as drawn, one mirrored.",
+   "qty": 2,
+   "each_g": 167.5,
+   "dims": [
+    241.9,
+    241.9,
+    81.1
+   ],
+   "ids": [
+    "pod_L",
+    "pod_R"
+   ],
+   "files": [
+    "stl/pod_L.stl",
+    "stl/pod_R.stl"
+   ]
+  },
+  "tire": {
+   "label": "Tyre ring with internal gear",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print as a ring",
+   "note": "Runs on four bearings in its groove. 154-tooth internal ring, module 1.5 (teeth not yet modelled). Bolts to the fender flange.",
+   "qty": 2,
+   "each_g": 131.5,
+   "dims": [
+    252.0,
+    252.0,
+    26.0
+   ],
+   "ids": [
+    "tire_L",
+    "tire_R"
+   ],
+   "files": [
+    "stl/tire_L.stl"
+   ]
+  },
+  "tread": {
+   "label": "Tread band, angled grooves",
+   "cls": "print",
+   "material": "TPU 95A",
+   "process": "3D print as a ring, stretch over the tyre ring",
+   "note": "45 degree slots through a 1 mm band, black ring showing through. Left and right are mirror images, so the pair reads as a chevron and shows which half is turning which way.",
+   "qty": 2,
+   "each_g": 16.5,
+   "dims": [
+    252.6,
+    252.6,
+    22.0
+   ],
+   "ids": [
+    "tread_L",
+    "tread_R"
+   ],
+   "files": [
+    "stl/tread_L.stl",
+    "stl/tread_R.stl"
+   ]
+  },
+  "head": {
+   "label": "Half head",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print, flat face down",
+   "note": "Two mirror halves. Each swings 210 degrees round the front on its own micro servo and they close on the centre line into one head. Stows above the yaw servos when the ball is closed.",
+   "qty": 2,
+   "each_g": 29.9,
+   "dims": [
+    54.0,
+    41.3,
+    31.8
+   ],
+   "ids": [
+    "head_L",
+    "head_R"
+   ],
+   "files": [
+    "stl/head_L.stl",
+    "stl/head_R.stl"
+   ]
+  },
+  "neck": {
+   "label": "Neck",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print, flat side down",
+   "note": "A slim low link at the pivot (it has to pass under the shell and beside the fender) rising into a rounded neck that runs into the underside of the half head.",
+   "qty": 2,
+   "each_g": 7.2,
+   "dims": [
+    63.7,
+    29.1,
+    12.9
+   ],
+   "ids": [
+    "neck_L",
+    "neck_R"
+   ],
+   "files": [
+    "stl/neck_L.stl",
+    "stl/neck_R.stl"
+   ]
+  },
+  "visor": {
+   "label": "Visor",
+   "cls": "print",
+   "material": "PETG, black",
+   "process": "3D print, press fit",
+   "note": "Black band across the face. Room behind it for a distance sensor.",
+   "qty": 2,
+   "each_g": 1.6,
+   "dims": [
+    25.3,
+    19.3,
+    8.2
+   ],
+   "ids": [
+    "visor_L",
+    "visor_R"
+   ],
+   "files": [
+    "stl/visor_L.stl"
+   ]
+  },
+  "eye": {
+   "label": "Eye lens",
+   "cls": "print",
+   "material": "PETG, orange, over a 3 mm LED",
+   "process": "3D print",
+   "note": "One per half.",
+   "qty": 2,
+   "each_g": 0.1,
+   "dims": [
+    6.6,
+    6.6,
+    6.6
+   ],
+   "ids": [
+    "eye_L",
+    "eye_R"
+   ]
+  },
+  "headservo": {
+   "label": "Micro servo, metal gear (head)",
+   "cls": "buy",
+   "material": "MG90S class, 22.8 x 12.4 x 28 mm, 5 V",
+   "process": "buy",
+   "note": "One per half. Fed from 12 V through a small 5 V regulator in each half.",
+   "qty": 2,
+   "each_g": 14.0,
+   "dims": [
+    30.0,
+    23.0,
+    12.5
+   ],
+   "ids": [
+    "head_servo_L",
+    "head_servo_R"
+   ]
+  },
+  "headcowl": {
+   "label": "Head-servo cowl",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print",
+   "note": "Encloses the micro servo and its shelf. Its outer face follows the inside of the shell, so it fills the space and nothing bare shows.",
+   "qty": 2,
+   "each_g": 16.4,
+   "dims": [
+    36.2,
+    26.4,
+    20.8
+   ],
+   "ids": [
+    "head_cowl_L",
+    "head_cowl_R"
+   ],
+   "files": [
+    "stl/head_cowl_L.stl",
+    "stl/head_cowl_R.stl"
+   ]
+  },
+  "sternum": {
+   "label": "Sternum strip",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print flat",
+   "note": "Rounded strip down the middle of each inner face, over the place where the two yaw servos meet.",
+   "qty": 2,
+   "each_g": 1.5,
+   "dims": [
+    40.5,
+    15.2,
+    3.3
+   ],
+   "ids": [
+    "sternum_L",
+    "sternum_R"
+   ],
+   "files": [
+    "stl/sternum_L.stl"
+   ]
+  },
+  "marking": {
+   "label": "Stencilled marking",
+   "cls": "print",
+   "material": "paint through a stencil, or cut vinyl",
+   "process": "stencil",
+   "note": "VERTLE // SN: 0001 and a dot-matrix block, on the front left and rear right petals.",
+   "qty": 2,
+   "each_g": 2.2,
+   "dims": [
+    33.0,
+    20.1,
+    16.5
+   ],
+   "ids": [
+    "mark_FL",
+    "mark_RR"
+   ]
+  },
+  "headmount": {
+   "label": "Head-servo shelf",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print",
+   "note": "Screws to the fender.",
+   "qty": 2,
+   "each_g": 3.6,
+   "dims": [
+    28.0,
+    21.1,
+    20.0
+   ],
+   "ids": [
+    "head_mount_L",
+    "head_mount_R"
+   ],
+   "files": [
+    "stl/head_mount_L.stl",
+    "stl/head_mount_R.stl"
+   ]
+  },
+  "tailweight": {
+   "label": "Tail weight",
+   "cls": "cut",
+   "material": "mild steel, 22 mm disc, 8 mm",
+   "process": "saw or laser cut",
+   "note": "Balances the head and its servo so each half stays even about the axle while rolling.",
+   "qty": 2,
+   "each_g": 23.6,
+   "dims": [
+    22.0,
+    22.0,
+    8.0
+   ],
+   "ids": [
+    "tail_weight_L",
+    "tail_weight_R"
+   ]
+  },
+  "thigh": {
+   "label": "Thigh panel",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print flat",
+   "note": "Body panel on the upper spar. Thickens it outward only, so the inner edge still clears the belly rim.",
+   "qty": 4,
+   "each_g": 3.8,
+   "dims": [
+    69.6,
+    64.0,
+    13.0
+   ],
+   "ids": [
+    "spar_thigh_FL",
+    "spar_thigh_FR",
+    "spar_thigh_RL",
+    "spar_thigh_RR"
+   ],
+   "files": [
+    "stl/spar_thigh_FL.stl",
+    "stl/spar_thigh_FR.stl"
+   ]
+  },
+  "shin": {
+   "label": "Shin panel",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print flat",
+   "note": "Body panel on the lower spar, down to the ankle.",
+   "qty": 4,
+   "each_g": 5.9,
+   "dims": [
+    62.6,
+    27.6,
+    9.1
+   ],
+   "ids": [
+    "spar_shin_FL",
+    "spar_shin_FR",
+    "spar_shin_RL",
+    "spar_shin_RR"
+   ],
+   "files": [
+    "stl/spar_shin_FL.stl",
+    "stl/spar_shin_FR.stl"
+   ]
+  },
+  "shield": {
+   "label": "Shoulder shield",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print",
+   "note": "Rides on the yoke and covers the yaw and lift servos from outside and from the front.",
+   "qty": 4,
+   "each_g": 6.1,
+   "dims": [
+    63.9,
+    33.1,
+    29.8
+   ],
+   "ids": [
+    "shield_FL",
+    "shield_FR",
+    "shield_RL",
+    "shield_RR"
+   ],
+   "files": [
+    "stl/shield_FL.stl",
+    "stl/shield_FR.stl"
+   ]
+  },
+  "spine": {
+   "label": "Spine plate",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print flat, 100% fill",
+   "note": "The hanging core is built on this plate: bearing ears, drive-servo windows, keel bolts.",
+   "qty": 1,
+   "each_g": 85.7,
+   "dims": [
+    212.0,
+    212.0,
+    4.0
+   ],
+   "ids": [
+    "spine"
+   ],
+   "files": [
+    "stl/spine.stl"
+   ]
+  },
+  "tray": {
+   "label": "Battery tray",
+   "cls": "print",
+   "material": "PETG",
+   "process": "3D print",
+   "note": "Holds the battery under the axle.",
+   "qty": 1,
+   "each_g": 13.5,
+   "dims": [
+    112.0,
+    38.0,
+    29.2
+   ],
+   "ids": [
+    "tray"
+   ],
+   "files": [
+    "stl/tray.stl"
+   ]
+  },
+  "pinion": {
+   "label": "Drive pinion, 40 tooth",
+   "cls": "print",
+   "material": "PETG or nylon",
+   "process": "3D print, 100% fill",
+   "note": "Module 1.5. Screws to the drive-servo horn.",
+   "qty": 2,
+   "each_g": 19.8,
+   "dims": [
+    59.6,
+    59.6,
+    14.0
+   ],
+   "ids": [
+    "pinion_L",
+    "pinion_R"
+   ],
+   "files": [
+    "stl/pinion_L.stl"
+   ]
+  },
+  "servo_leg": {
+   "label": "ST3215 bus servo (legs)",
+   "cls": "buy",
+   "material": "Waveshare ST3215, 12 V, 30 kg.cm, 45 rpm",
+   "process": "buy",
+   "note": "Four yaw, four lift. 45.2 x 24.7 x 35 mm, serial bus, position feedback.",
+   "qty": 8,
+   "each_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "ids": [
+    "yaw_servo_FL",
+    "lift_servo_FL",
+    "yaw_servo_FR",
+    "lift_servo_FR",
+    "yaw_servo_RL",
+    "lift_servo_RL",
+    "yaw_servo_RR",
+    "lift_servo_RR"
+   ]
+  },
+  "servo_drive": {
+   "label": "ST3215-HS bus servo (drive)",
+   "cls": "buy",
+   "material": "Waveshare ST3215-HS, 12 V, 20 kg.cm, 106 rpm",
+   "process": "buy",
+   "note": "Wheel mode. One per rolling half. Same case as the leg servo.",
+   "qty": 2,
+   "each_g": 55.0,
+   "dims": [
+    45.2,
+    35.0,
+    24.7
+   ],
+   "ids": [
+    "drive_servo_L",
+    "drive_servo_R"
+   ]
+  },
+  "horn": {
+   "label": "Servo horn, 25 mm metal",
+   "cls": "buy",
+   "material": "comes with each servo",
+   "process": "buy",
+   "note": "Four M3 on a 14 mm circle.",
+   "qty": 10,
+   "each_g": 0.0,
+   "dims": [
+    25.0,
+    25.0,
+    4.7
+   ],
+   "ids": [
+    "drive_servo_L_horn",
+    "drive_servo_R_horn",
+    "yaw_servo_FL_horn",
+    "lift_servo_FL_horn",
+    "yaw_servo_FR_horn",
+    "lift_servo_FR_horn",
+    "yaw_servo_RL_horn",
+    "lift_servo_RL_horn",
+    "yaw_servo_RR_horn",
+    "lift_servo_RR_horn"
+   ],
+   "mass_note": "counted in the servo"
+  },
+  "idler": {
+   "label": "Servo rear idler horn",
+   "cls": "buy",
+   "material": "comes with each servo",
+   "process": "buy",
+   "note": "Supports the yoke on the back of the yaw servo.",
+   "qty": 4,
+   "each_g": 0.0,
+   "dims": [
+    20.0,
+    20.0,
+    4.2
+   ],
+   "ids": [
+    "yaw_servo_FL_idler",
+    "yaw_servo_FR_idler",
+    "yaw_servo_RL_idler",
+    "yaw_servo_RR_idler"
+   ],
+   "mass_note": "counted in the servo"
+  },
+  "bearing": {
+   "label": "625-2RS ball bearing",
+   "cls": "buy",
+   "material": "5 x 16 x 5 mm",
+   "process": "buy",
+   "note": "Eight carry the two tyre rings on the spine ears.",
+   "qty": 8,
+   "each_g": 3.5,
+   "dims": [
+    16.0,
+    16.0,
+    5.0
+   ],
+   "ids": [
+    "bearing_45_L",
+    "bearing_45_R",
+    "bearing_135_L",
+    "bearing_135_R",
+    "bearing_225_L",
+    "bearing_225_R",
+    "bearing_315_L",
+    "bearing_315_R"
+   ]
+  },
+  "bearing_bolt": {
+   "label": "Bearing axle, M5 x 30",
+   "cls": "buy",
+   "material": "button screw and nyloc nut",
+   "process": "buy",
+   "note": "One through each spine ear, a bearing each side.",
+   "qty": 4,
+   "each_g": 3.7,
+   "dims": [
+    25.0,
+    5.0,
+    5.0
+   ],
+   "ids": [
+    "bearing_bolt_45",
+    "bearing_bolt_135",
+    "bearing_bolt_225",
+    "bearing_bolt_315"
+   ]
+  },
+  "battery": {
+   "label": "Battery, 3S LiPo 2200 mAh",
+   "cls": "buy",
+   "material": "about 105 x 34 x 24 mm, XT60",
+   "process": "buy",
+   "note": "Sits low in the core; part of the pendulum weight.",
+   "qty": 1,
+   "each_g": 185.0,
+   "dims": [
+    105.0,
+    34.0,
+    24.0
+   ],
+   "ids": [
+    "battery"
+   ]
+  },
+  "controller": {
+   "label": "Servo driver board with ESP32",
+   "cls": "buy",
+   "material": "Waveshare serial bus servo driver",
+   "process": "buy",
+   "note": "Add an IMU (MPU6050 or similar) for swing damping.",
+   "qty": 1,
+   "each_g": 25.0,
+   "dims": [
+    65.0,
+    30.0,
+    10.0
+   ],
+   "ids": [
+    "controller"
+   ]
+  },
+  "keel": {
+   "label": "Steel keel stack",
+   "cls": "cut",
+   "material": "mild steel, 3 x 3 mm plates each side",
+   "process": "laser cut",
+   "note": "Ballast as low as it will go. Six plates in all, clamped through the spine with three M4 screws.",
+   "qty": 2,
+   "each_g": 92.0,
+   "dims": [
+    104.6,
+    38.5,
+    9.0
+   ],
+   "ids": [
+    "keel_L",
+    "keel_R"
+   ],
+   "files": [
+    "stl/keel_L.stl"
+   ]
+  },
+  "slipring": {
+   "label": "Capsule slip ring, 12.5 mm, 6 wire",
+   "cls": "buy",
+   "material": "2 A per circuit",
+   "process": "buy",
+   "note": "Carries 12 V and the servo bus from the core into each rolling half.",
+   "qty": 2,
+   "each_g": 12.0,
+   "dims": [
+    25.0,
+    12.5,
+    12.5
+   ],
+   "ids": [
+    "slipring_L",
+    "slipring_R"
+   ]
+  }
+ },
+ "fasteners": [
+  {
+   "qty": 3,
+   "spec": "M4 x 30 socket screw + nyloc nut",
+   "joint": "steel keel plates clamped through the spine"
+  },
+  {
+   "qty": 2,
+   "spec": "capsule slip ring 12.5 mm, 6 wire",
+   "joint": "power + servo bus from the core to each rolling half, on the axle line"
+  },
+  {
+   "qty": 4,
+   "spec": "M5 x 30 button screw + nyloc nut",
+   "joint": "tyre support bearings (625-2RS x8) on spine ears"
+  },
+  {
+   "qty": 8,
+   "spec": "M2 x 6 self-tapping",
+   "joint": "drive servos to spine windows (servo case bosses)"
+  },
+  {
+   "qty": 16,
+   "spec": "M3 x 16 socket screw + M3 nut (captive in tyre ring)",
+   "joint": "tyre ring to fender flange, 8 per half"
+  },
+  {
+   "qty": 8,
+   "spec": "M2 x 8 self-tapping",
+   "joint": "pylon top plates to yaw-servo case bosses"
+  },
+  {
+   "qty": 8,
+   "spec": "M3 x 8 button + M3 nut",
+   "joint": "shoulder shields to the yoke webs, 2 per leg"
+  },
+  {
+   "qty": 16,
+   "spec": "M2.5 x 8 self-tapping",
+   "joint": "thigh and shin panels to the spars, 2 each"
+  },
+  {
+   "qty": 12,
+   "spec": "M3 x 10 countersunk + M3 hex nut (captive in flange)",
+   "joint": "petal shell to spar flange, 3 per leg"
+  },
+  {
+   "qty": 16,
+   "spec": "M3 x 6 button (horn kit)",
+   "joint": "spar hub to lift-servo horn, 4 per leg"
+  },
+  {
+   "qty": 16,
+   "spec": "M3 x 6 button (horn kit)",
+   "joint": "yoke top plate to yaw-servo horn, 4 per leg"
+  },
+  {
+   "qty": 8,
+   "spec": "M2 x 8 self-tapping",
+   "joint": "yoke cheek ears to lift-servo case bosses, 2 per leg"
+  },
+  {
+   "qty": 4,
+   "spec": "M3 x 8 button + M3 nut",
+   "joint": "head-servo shelves to the fenders, 2 per half"
+  },
+  {
+   "qty": 4,
+   "spec": "M2 x 8 self-tapping",
+   "joint": "micro servos to their shelves"
+  },
+  {
+   "qty": 2,
+   "spec": "M3 x 10 countersunk + M3 nut",
+   "joint": "tail weights to the fenders"
+  }
+ ],
+ "facts": {
+  "diameter_mm": 253.0,
+  "mass_g": 2539,
+  "parts": 100,
+  "designs": 33,
+  "servos": 12,
+  "head_swing": 210.0,
+  "head_pivot": [
+   86.0,
+   47.0
+  ],
+  "top_speed": 0.364,
+  "slope": 7.6,
+  "clearance": 23.8,
+  "lift_max": 106.0,
+  "yaw_max": 48.0,
+  "lift_torque": 0.964,
+  "margin": 7.701,
+  "interlock": {
+   "0": 0,
+   "6": 27,
+   "12": 27,
+   "18": 33,
+   "24": 45,
+   "30": 51,
+   "36": 57,
+   "42": 66,
+   "48": 78
+  },
+  "collisions": 0,
+  "frames": 721,
+  "roll_run": {
+   "peak_speed_m_s": 0.365,
+   "peak_core_swing_deg": 20.7,
+   "peak_ring_torque_Nm": 0.213,
+   "peak_torque_fraction_of_stall": 0.028,
+   "time_at_torque_limit_s": 0.18,
+   "friction_needed": 0.132,
+   "friction_available": 0.7,
+   "peak_lateral_accel_m_s2": 0.196,
+   "lateral_accel_limit_m_s2": 1.24,
+   "park_error_deg": [
+    0.0,
+    0.0
+   ],
+   "final_core_swing_deg": 0.05,
+   "brake_to_settled_s": 5.93,
+   "settled_at_s": 19.2265,
+   "align_start_s": 14.868,
+   "distance_m": 3.18,
+   "heading_change_deg": -0.0,
+   "shell_turns": [
+    4.0,
+    4.0
+   ]
+  }
+ },
+ "joints": {
+  "XW": 36.5,
+  "YW": 59.5,
+  "ZH": -68.0,
+  "R": 126.5,
+  "legs": {
+   "FL": [
+    1,
+    1
+   ],
+   "FR": [
+    1,
+    -1
+   ],
+   "RL": [
+    -1,
+    1
+   ],
+   "RR": [
+    -1,
+    -1
+   ]
+  }
+ }
+}
